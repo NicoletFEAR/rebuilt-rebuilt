@@ -8,6 +8,7 @@ import com.nicoletfear.lib.CanId;
 import com.nicoletfear.robot.subsystems.drivebase.SwerveModuleName;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
@@ -55,11 +56,16 @@ class DeviceIdsTest {
     @Test
     void swerveDevicesUseTheDrivebaseBus() {
         for (SwerveModuleName module : MODULES) {
-            assertSame(DeviceIds.DRIVEBASE_BUS, DeviceIds.DRIVE.get(module).bus());
-            assertSame(DeviceIds.DRIVEBASE_BUS, DeviceIds.TURN.get(module).bus());
             assertSame(
                     DeviceIds.DRIVEBASE_BUS,
-                    DeviceIds.SWERVE_ABS_ENCODER.get(module).bus());
+                    Objects.requireNonNull(DeviceIds.DRIVE.get(module)).bus());
+            assertSame(
+                    DeviceIds.DRIVEBASE_BUS,
+                    Objects.requireNonNull(DeviceIds.TURN.get(module)).bus());
+            assertSame(
+                    DeviceIds.DRIVEBASE_BUS,
+                    Objects.requireNonNull(DeviceIds.SWERVE_ABS_ENCODER.get(module))
+                            .bus());
         }
     }
 

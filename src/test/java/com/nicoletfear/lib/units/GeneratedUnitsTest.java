@@ -57,7 +57,7 @@ class GeneratedUnitsTest {
                     (Quantity) unit.getClass().getMethod("of", double.class).invoke(unit, value);
             assertEquals(value, quantity.in(unit), ToleranceConstants.EPSILON);
         } catch (ReflectiveOperationException e) {
-            throw new AssertionError("Could not round-trip " + unit.getClass().getName(), e);
+            throw new LinkageError("Could not round-trip " + unit.getClass().getName(), e);
         }
     }
 

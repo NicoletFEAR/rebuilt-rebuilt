@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.nicoletfear.lib.testutil.RecordingLoggableOutput;
+import java.util.Objects;
 import org.junit.jupiter.api.Test;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
@@ -49,7 +50,7 @@ class StateTest {
         RuntimeException exception =
                 assertThrows(RuntimeException.class, () -> new UnsupportedRecordState("not loggable").log("Test/Bad"));
 
-        assertTrue(exception.getMessage().contains("Failed to extract field"));
+        assertTrue(Objects.requireNonNull(exception.getMessage()).contains("Failed to extract field"));
         assertTrue(exception.getCause() instanceof RuntimeException);
     }
 
@@ -58,6 +59,6 @@ class StateTest {
         RuntimeException exception =
                 assertThrows(RuntimeException.class, () -> new RecordState(null, null).log("Test/Null"));
 
-        assertTrue(exception.getMessage().contains("Failed to extract field"));
+        assertTrue(Objects.requireNonNull(exception.getMessage()).contains("Failed to extract field"));
     }
 }

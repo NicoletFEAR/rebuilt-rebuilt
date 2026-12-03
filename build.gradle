@@ -5,6 +5,7 @@ plugins {
     id 'com.diffplug.spotless' version '8.10.2'
     id 'net.ltgt.errorprone' version '5.2.0'
     id 'net.ltgt.nullaway' version '3.3.0'
+    id 'info.solidsoft.pitest' version '1.19.0'
 }
 
 java {
@@ -254,6 +255,15 @@ gradle.taskGraph.whenReady { taskGraph ->
     if (taskGraph.hasTask(":deploy")) {
         test.enabled = false
     }
+}
+
+pitest {
+    junit5PluginVersion = '1.5.1'
+    targetClasses = ['com.nicoletfear.*']
+    targetTests = ['com.nicoletfear.*']
+    mutationThreshold = 80
+    threads = 4
+    enableDefaultIncrementalAnalysis = true
 }
 
 // Configure string concat to always inline compile
