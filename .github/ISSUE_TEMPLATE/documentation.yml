@@ -1,0 +1,43 @@
+name: Documentation
+description: Report a typo, missing info, or unclear documentation.
+title: "[Docs]: "
+labels: ["documentation", "triage"]
+assignees: []
+body:
+  - type: input
+    id: location
+    attributes:
+      label: File path
+      description: Path to the file that needs updating.
+      placeholder: e.g., src/main/java/com/nicoletfear/lib/ClassName.java
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: What type of issue is this?
+      options:
+        - Typo or broken link
+        - Unclear or confusing explanation
+        - Outdated or inaccurate information
+        - Missing documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs to be changed?
+      description: Describe the current issue and what you expected to see instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed fix
+      description: If you have specific wording or examples in mind, share them here.
+    validations:
+      required: false

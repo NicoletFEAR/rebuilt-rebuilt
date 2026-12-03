@@ -11,8 +11,7 @@ updates:
     commit-message:
       prefix: "ci(deps)"
     labels:
-      - dependencies
-      - github-actions
+      - chore
     groups:
       github-actions:
         patterns:
@@ -28,8 +27,7 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     labels:
-      - dependencies
-      - gradle
+      - chore
     ignore:
       # WPILib and vendor versions are upgraded together with the vendordep
       # descriptors and the GradleRIO plugin, not independently.
