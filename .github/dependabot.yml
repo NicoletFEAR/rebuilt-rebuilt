@@ -34,6 +34,9 @@ updates:
       - dependency-name: "org.wpilib*"
       - dependency-name: "com.ctre.phoenix6*"
       - dependency-name: "org.littletonrobotics.akit*"
+      # Don't update Gradle beyond maximum version supported by GradleRIO plugin
+      - dependency-name: "gradle-wrapper"
+        versions: [">=9.5.0"]
     groups:
       test-dependencies:
         patterns:

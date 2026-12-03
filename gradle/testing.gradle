@@ -3,14 +3,14 @@
 // `test` is the fast feedback loop. `mutationTest` is intentionally not part of
 // `check` because it is expensive; CI runs it on a schedule and on demand.
 
-def java25Launcher = javaToolchains.launcherFor {
+def javaLauncher = javaToolchains.launcherFor {
     languageVersion = JavaLanguageVersion.of(libs.versions.java.get())
 }
 
 tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
-    javaLauncher = java25Launcher
+    javaLauncher = javaLauncher
 
     testLogging {
         events = ['skipped', 'failed']

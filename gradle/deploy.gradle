@@ -1,7 +1,7 @@
 // WPILib deployment, simulation, and runnable application configuration.
 
 def robotMainClass = 'com.nicoletfear.robot.Main'
-def java25Launcher = javaToolchains.launcherFor {
+def javaLauncher = javaToolchains.launcherFor {
     languageVersion = JavaLanguageVersion.of(libs.versions.java.get())
 }
 
@@ -39,7 +39,7 @@ tasks.register('replayWatch', JavaExec) {
     description = 'Replays an AdvantageKit log in the desktop simulator.'
     mainClass = 'org.littletonrobotics.junction.ReplayWatch'
     classpath = sourceSets.main.runtimeClasspath
-    javaLauncher = java25Launcher
+    javaLauncher = javaLauncher
 }
 
 // Set to true to use debug JNI during simulation.
