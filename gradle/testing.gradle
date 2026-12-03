@@ -124,7 +124,7 @@ def mutationTest = tasks.register('mutationTest', JavaExec) {
     description = 'Runs PIT mutation testing and writes an HTML/XML report.'
 
     dependsOn tasks.named('testClasses')
-    javaLauncher = java25Launcher
+    javaLauncher = javaLauncher
     classpath = configurations.pitest + sourceSets.test.runtimeClasspath
     mainClass = 'org.pitest.mutationtest.commandline.MutationCoverageReport'
 
