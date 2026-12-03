@@ -1,0 +1,118 @@
+// WPILib deployment, simulation, and runnable application configuration.
+
+def robotMainClass = 'com.nicoletfear.robot.Main'
+def java25Launcher = javaToolchains.launcherFor {
+    languageVersion = JavaLanguageVersion.of(libs.versions.java.get())
+}
+
+// Define targets (SystemCore) and artifacts (deployable files).
+// This is added by GradleRIO's backing project DeployUtils.
+deploy {
+    targets {
+        systemcore(getTargetTypeClass('SystemCore')) {
+            // Team number is loaded from .wpilib/wpilib_preferences.json or the command line.
+            team = project.wpilib.getTeamOrDefault(4786)
+            // Use the default SystemCore host name. This must be called after setting team.
+            useDefaultSystemcoreHostName()
+            debug = project.wpilib.getDebugOrDefault(false)
+
+            artifacts {
+                wpilibJava(getArtifactTypeClass('WPILibJavaArtifact')) {
+                    // Debug JNI drastically impacts performance; keep release JNI for matches.
+                    debugJni = false
+                }
+
+                wpilibStaticFileDeploy(getArtifactTypeClass('FileTreeArtifact')) {
+                    files = project.fileTree('src/main/deploy')
+                    directory = '/home/systemcore/deploy'
+                    deleteOldFiles = true
+                }
+            }
+        }
+    }
+}
+
+def deployArtifact = deploy.targets.systemcore.artifacts.wpilibJava
+
+tasks.register('replayWatch', JavaExec) {
+    group = 'application'
+    description = 'Replays an AdvantageKit log in the desktop simulator.'
+    mainClass = 'org.littletonrobotics.junction.ReplayWatch'
+    classpath = sourceSets.main.runtimeClasspath
+    javaLauncher = java25Launcher
+}
+
+// Set to true to use debug JNI during simulation.
+wpi.java.runSimWithDebugJni = false
+
+// Simulation configuration (for example, environment variables).
+wpi.sim.addGui().defaultEnabled = System.getenv('REPLAY') == null
+wpi.sim.addDriverstation()
+
+application.mainClass = robotMainClass
+
+// Fat jar: bundle runtime dependencies and backup sources so the robot has
+// everything it needs to run and can reproduce the exact build.
+jar {
+    from {
+        configurations.runtimeClasspath.collect {
+            it.isDirectory() ? it : zipTree(it)
+        }
+    }
+    from('src') { into 'backup/src' }
+    from('vendordeps') { into 'backup/vendordeps' }
+    from('tools') { into 'backup/tools' }
+    from('gradle') { into 'backup/gradle' }
+    from('build.gradle') { into 'backup' }
+    from('settings.gradle') { into 'backup' }
+    from('gradle.properties') { into 'backup' }
+    from('README.md') { into 'backup' }
+    from('LICENSE') { into 'backup' }
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+
+    manifest {
+        attributes(
+                'Implementation-Title': project.name,
+                'Implementation-Version': project.version,
+                'Implementation-Vendor': 'Nicolet FEAR Robotics',
+                'Main-Class': robotMainClass
+        )
+    }
+}
+
+// Configure jar and deploy tasks.
+deployArtifact.configureApplication(application)
+wpi.java.configureApplication(application)
+wpi.java.configureTestTasks(tasks.named('test', Test).get())
+
+// When deploying at competition, speed can be critical, and reproducibility can
+// be essential. So, this option allows disabling tests and committing all uncommitted
+// changes automatically when deploying at competition, helping with each of those goals.
+// Run with `-PcompetitionDeploy=true`.
+def competitionDeploy = providers.gradleProperty('competitionDeploy')
+        .map { it.toBoolean() }
+        .getOrElse(false)
+
+gradle.taskGraph.whenReady { taskGraph ->
+    if (competitionDeploy && taskGraph.hasTask(':deploy')) {
+        tasks.named('test').get().enabled = false
+        def branchPrefix = 'comp'
+        def branch = 'git branch --show-current'.execute().text.trim()
+        def formatter = new java.text.SimpleDateFormat('yyyy-MM-dd HH:mm:ss z')
+        formatter.setTimeZone(java.util.TimeZone.getTimeZone('America/Chicago'))
+        def commitMessage = "Update at '${formatter.format(new Date())}'"
+
+        exec {
+            workingDir(projectDir)
+            executable 'git'
+            args 'add', '-A'
+        }
+
+        exec {
+            workingDir(projectDir)
+            executable 'git'
+            args 'commit', '-m', commitMessage
+            ignoreExitValue = true
+        }
+    }
+}

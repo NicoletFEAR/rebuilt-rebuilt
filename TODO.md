@@ -1,6 +1,6 @@
-# Fixes
+# CHANGE THIS INTO GITHUB ISSUES
 * Confirm javadocs for VisionIO are accurate with Big S
-* Refactor test IO implementations into the actual codebase
+* Refactor test IO implementations into the actual codebase so they can be used for manual testing
 * Convert IO interfaces to abstract classes if they have associated config objects
 * Add current limits, inversion, soft limits to MotorConfig
 * Add motor type to MotorConfig
@@ -13,10 +13,17 @@
 * Implement support for CANdle with no connected LEDs
 * Implement RemoteCANcoder for absolute encoder modules
 * Create AllianceRelativeRotation2d and replace our alliance-relative Rotation2ds with it
-
-# Features
-* Add unit tests, coverage checks, and mutation testing
+* Document the units generator and revise its README
+* Determine whether we need a NOTICE file, and confirm that our full official name is Nicolet FEAR Robotics
+* Create README.md perhaps
+* Add pull request and issue process to the end of DEVELOPMENT.md, with discussion on pull request naming conventions
+* Add units generation to errorprone
+* Remove '-Xdoclint:none' from javadoc task configuration
+* Add commands to command palette for check, spotlessApply, competition deploy, test, replay, and mutationTest
+  under Nicolet FEAR
+* Make units generation use Java 25
 * Auto-aim
+* Add capability to represent multiple robots and test bench
 * Add replay IO
 * Get actual setpoints in here
 * Add a class to manage voltage and track which battery is being used through Elastic dropdown

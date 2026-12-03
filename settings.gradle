@@ -2,7 +2,10 @@ import org.gradle.internal.os.OperatingSystem
 
 pluginManagement {
     repositories {
-        String wpilibYear = '2027_alpha7'
+        // The local WPILib installation is used when present. CI resolves the same
+        // artifacts from the remote WPILib Maven repositories added by GradleRIO.
+        // Override with WPILIB_YEAR when testing a different WPILib installation.
+        String wpilibYear = System.getenv('WPILIB_YEAR') ?: '2027_alpha8'
         File wpilibHome
         def os = OperatingSystem.current()
         if (os.isWindows()) {
@@ -33,6 +36,8 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
+rootProject.name = 'rebuilt-rebuilt'
 
 Properties props = System.getProperties();
 props.setProperty("org.gradle.internal.native.headers.unresolved.dependencies.ignore", "true");

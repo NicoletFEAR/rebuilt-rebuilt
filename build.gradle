@@ -1,175 +1,36 @@
 plugins {
     id 'java'
     id 'application'
-    id 'org.wpilib.GradleRIO' version '2027.0.0-alpha-8'
-    id 'com.diffplug.spotless' version '8.10.2'
-    id 'net.ltgt.errorprone' version '5.2.0'
-    id 'net.ltgt.nullaway' version '3.3.0'
-    id 'info.solidsoft.pitest' version '1.19.0'
+    id 'jacoco'
+    alias(libs.plugins.wpilib)
+    alias(libs.plugins.spotless)
+    alias(libs.plugins.errorprone)
+    alias(libs.plugins.nullaway)
 }
+
+group = 'com.nicoletfear'
+version = providers.gradleProperty('projectVersion').getOrElse('2027.0.0-SNAPSHOT')
+description = 'FRC Team 4786 Nicolet FEAR robot code for the 2027 season'
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
-}
-
-def runCommand(String... args) {
-    try {
-        return providers.exec {
-            commandLine args
-        }.standardOutput.asText.get().trim()
-    } catch (Exception e) {
-        return 'unknown'
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(libs.versions.java.get())
     }
 }
 
-def projectGroup = provider { project.group }
-def projectName = provider { project.name }
-def projectVersion = provider { project.version.toString() }
-def gitShaShort = provider { runCommand('git', 'rev-parse', '--short', 'HEAD') }
-def gitSha = provider { runCommand('git', 'rev-parse', 'HEAD') }
-def gitDate = provider {
-    runCommand('git', 'log', '-1', '--format=%cd', '--date=iso')
-}
-def gitBranch = provider {
-    runCommand('git', 'rev-parse', '--abbrev-ref', 'HEAD')
-}
-def buildDate = provider { java.time.Instant.now().toString() }
-def buildUnixTime = provider {
-    Long.toString(java.time.Instant.now().toEpochMilli())
-}
-def status = provider {
-    Boolean.toString(!runCommand('git', 'status', '--porcelain').isEmpty())
-}
+// Build logic is split by concern. Keep this file focused on project identity,
+// dependencies, and the order in which conventions are applied.
+apply from: 'gradle/versioning.gradle'
+apply from: 'gradle/units.gradle'
+apply from: 'gradle/deploy.gradle'
+apply from: 'gradle/testing.gradle'
+apply from: 'gradle/quality.gradle'
 
-def createVersionFile = tasks.register('createVersionFile') {
-    dependsOn tasks.named('compDeploy')
-
-    inputs.property('projectGroup', projectGroup)
-    inputs.property('projectName', projectName)
-    inputs.property('projectVersion', projectVersion)
-    inputs.property('gitShaShort', gitShaShort)
-    inputs.property('gitSha', gitSha)
-    inputs.property('gitDate', gitDate)
-    inputs.property('gitBranch', gitBranch)
-    inputs.property('buildDate', buildDate)
-    inputs.property('buildUnixTime', buildUnixTime)
-    inputs.property('status', status)
-
-    def outputDir = layout.buildDirectory.dir('generated/sources/version/java')
-    outputs.dir(outputDir)
-
-    doLast {
-        def versionFile = outputDir.get().file('com/nicoletfear/robot/constants/BuildConstants.java').asFile
-        versionFile.parentFile.mkdirs()
-        versionFile.text = """\
-            package com.nicoletfear.robot.constants;
-
-            public final class BuildConstants {
-                public static final String PROJECT_GROUP = "${projectGroup.get()}";
-                public static final String PROJECT_NAME = "${projectName.get()}";
-                public static final String PROJECT_VERSION = "${projectVersion.get()}";
-                public static final String GIT_SHA_SHORT = "${gitShaShort.get()}";
-                public static final String GIT_SHA = "${gitSha.get()}";
-                public static final String GIT_DATE = "${gitDate.get()}";
-                public static final String GIT_BRANCH = "${gitBranch.get()}";
-                public static final String BUILD_DATE = "${buildDate.get()}";
-                public static final long BUILD_UNIX_TIME = ${buildUnixTime.get()}L;
-                public static final String STATUS = "${status.get()}";
-
-                private BuildConstants() {}
-            }
-        """.stripIndent()
-    }
-}
-
-sourceSets {
-    unitsGenerator {
-        java {
-            srcDir 'tools/units-generator/src/main/java'
-        }
-    }
-}
-
-// The generator is a standalone JVM tool with no access to robot APIs, so build it against
-// Java 21 instead of the robot's source/target compatibility. This keeps it runnable on
-// whatever JVM runs Gradle.
-tasks.named('compileUnitsGeneratorJava') {
-    options.release = 21
-}
-
-def generateUnits = tasks.register('generateUnits', JavaExec) {
-    inputs.file('src/main/resources/units.json')
-    inputs.files(sourceSets.unitsGenerator.allSource)
-    outputs.dir(layout.buildDirectory.dir('generated/sources/units/java'))
-
-    classpath = sourceSets.unitsGenerator.runtimeClasspath
-    mainClass = 'com.nicoletfear.lib.unitsgen.GenerateUnits'
-    args 'src/main/resources/units.json', layout.buildDirectory.dir('generated/sources/units/java').get().asFile.absolutePath
-}
-
-sourceSets {
-    main {
-        java {
-            srcDir(tasks.named('createVersionFile'))
-            srcDir(tasks.named('generateUnits'))
-        }
-    }
-}
-
-def ROBOT_MAIN_CLASS = 'com.nicoletfear.robot.Main'
-
-// Define my targets (SystemCore) and artifacts (deployable files)
-// This is added by GradleRIO's backing project DeployUtils.
-deploy {
-    targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
-            // Team number is loaded either from the .wpilib/wpilib_preferences.json
-            // or from command line.
-            team = project.wpilib.getTeamOrDefault(4786)
-            // Use the default systemcore host name. This must be called after setting team
-            // as happens on the line above
-            useDefaultSystemcoreHostName()
-            debug = project.wpilib.getDebugOrDefault(false)
-
-            artifacts {
-                // First part is artifact name, 2nd is artifact type
-                // getTargetTypeClass is a shortcut to get the class type using a string
-
-                wpilibJava(getArtifactTypeClass('WPILibJavaArtifact')) {
-                    // Set to true to use debug including JNI, which will drastically impact performance.
-                    debugJni = false
-                }
-
-                // Static files artifact
-                wpilibStaticFileDeploy(getArtifactTypeClass('FileTreeArtifact')) {
-                    files = project.fileTree('src/main/deploy')
-                    directory = '/home/systemcore/deploy'
-                    deleteOldFiles = true
-                }
-            }
-        }
-    }
-}
-
-def deployArtifact = deploy.targets.systemcore.artifacts.wpilibJava
-
-task(replayWatch, type: JavaExec) {
-    mainClass = 'org.littletonrobotics.junction.ReplayWatch'
-    classpath = sourceSets.main.runtimeClasspath
-}
-
-// Set to true to use debug for simulation including JNI
-wpi.java.runSimWithDebugJni = false
-
-// Set this to true to enable desktop support.
-def includeDesktopSupport = true
-
-// Defining my dependencies. In this case, WPILib (+ friends), and vendor libraries.
-// Also defines JUnit 5.
 dependencies {
-    unitsGeneratorImplementation 'com.google.code.gson:gson:2.13.2'
+    // Standalone units generator (compiled for Java 21, not the robot runtime).
+    unitsGeneratorImplementation libs.gson
 
+    // WPILib and vendor libraries.
     annotationProcessor wpi.java.deps.wpilibAnnotations()
     implementation wpi.java.deps.wpilib()
     implementation wpi.java.vendor.java()
@@ -188,170 +49,22 @@ dependencies {
     nativeRelease wpi.java.vendor.jniRelease(wpi.platforms.desktop)
     simulationRelease wpi.sim.enableRelease()
 
-    def akitJson = new groovy.json.JsonSlurper().parseText(new File(projectDir.getAbsolutePath() + '/vendordeps/AdvantageKit.json').text)
-    annotationProcessor "org.littletonrobotics.akit:akit-autolog:$akitJson.version"
+    // AdvantageKit annotation processor version is sourced from its vendordep.
+    def akitJson = new groovy.json.JsonSlurper().parseText(file('vendordeps/AdvantageKit.json').text)
+    annotationProcessor "org.littletonrobotics.akit:akit-autolog:${akitJson.version}"
 
-    testImplementation 'com.tngtech.archunit:archunit-junit5:1.5.1'
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Null-safety annotations and compile-time analysis.
+    implementation libs.jspecify
+    errorprone libs.errorprone.core
+    errorprone libs.nullaway.core
 
+    // Logging backend for desktop tests and simulation.
+    implementation libs.slf4j.simple
+
+    // Tests.
+    testImplementation libs.archunit.junit5
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly libs.junit.platform.launcher
     testImplementation sourceSets.unitsGenerator.output
-    testImplementation 'com.google.code.gson:gson:2.13.2'
-
-    implementation 'org.jspecify:jspecify:1.0.1'
-    errorprone 'com.google.errorprone:error_prone_core:2.53.0'
-    errorprone 'com.uber.nullaway:nullaway:0.14.4'
-
-    implementation 'org.slf4j:slf4j-simple:2.0.20'
-}
-
-test {
-    useJUnitPlatform()
-    systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
-}
-
-nullaway {
-    annotatedPackages.add 'com.nicoletfear'
-    jspecifyMode = true
-}
-
-// Simulation configuration (e.g. environment variables).
-wpi.sim.addGui().defaultEnabled = System.getenv('REPLAY') == null
-wpi.sim.addDriverstation()
-
-application.mainClass = ROBOT_MAIN_CLASS
-
-// Setting up my Jar File. In this case, adding all libraries into the main jar ('fat jar')
-// in order to make them all available at runtime. Also adding the manifest so WPILib
-// knows where to look for our Robot Class.
-jar {
-    from {
-        configurations.runtimeClasspath.collect {
-            it.isDirectory() ? it : zipTree(it)
-        }
-    }
-    from('src') { into 'backup/src' }
-    from('vendordeps') { into 'backup/vendordeps' }
-    from('build.gradle') { into 'backup' }
-    duplicatesStrategy = DuplicatesStrategy.INCLUDE
-}
-
-// Configure jar and deploy tasks
-deployArtifact.configureApplication(application)
-wpi.java.configureApplication(application)
-wpi.java.configureTestTasks(test)
-
-// Makes Gradle not log passed tests
-// Must be after the `wpi.java.configureTestTasks(test)` line, since that
-// line configures it to log passed tests
-test {
-    testLogging {
-        events = ["skipped", "failed"]
-    }
-}
-
-// Skips tests when deploying for extra speed
-gradle.taskGraph.whenReady { taskGraph ->
-    if (taskGraph.hasTask(":deploy")) {
-        test.enabled = false
-    }
-}
-
-pitest {
-    junit5PluginVersion = '1.5.1'
-    targetClasses = ['com.nicoletfear.*']
-    targetTests = ['com.nicoletfear.*']
-    mutationThreshold = 80
-    threads = 4
-    enableDefaultIncrementalAnalysis = true
-}
-
-// Configure string concat to always inline compile
-tasks.withType(JavaCompile) {
-    options.compilerArgs.add '-XDstringConcat=inline'
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.errorprone {
-        // Generated code should be excluded from checks because AdvantageKit's
-        // AutoLog annotation has a warning for every file it generates that we
-        // can't get rid of because we can't modify the library.
-        // Also, the units generation code can be excluded because it never runs
-        // on the robot, so it doesn't need to be perfect.
-        excludedPaths = '(.*/build/generated/.*|.*/com/nicoletfear/lib/unitsgen/.*)'
-        disableWarningsInGeneratedCode = true
-    }
-}
-
-def compDeploy = tasks.register('compDeploy') {
-    def taskNamesProvider = project.provider {
-        project.gradle.startParameter.taskNames
-    }
-
-    doLast {
-        if (taskNamesProvider.get().any({
-            it.toLowerCase().contains('deploy')
-        })) {
-            def branchPrefix = 'comp'
-            def branch = 'git branch --show-current'.execute().text.trim()
-            def formatter = new java.text.SimpleDateFormat('yyyy-MM-dd HH:mm:ss z')
-            formatter.setTimeZone(java.util.TimeZone.getTimeZone('America/Chicago'))
-            def commitMessage = "Update at \'${formatter.format(new Date())}\'"
-
-            if (branch.startsWith(branchPrefix)) {
-                exec {
-                    workingDir(projectDir)
-                    executable 'git'
-                    args 'add', '-A'
-                }
-                exec {
-                    workingDir(projectDir)
-                    executable 'git'
-                    args 'commit', '-m', commitMessage
-                    ignoreExitValue = true
-                }
-            }
-        }
-    }
-}
-
-project.compileJava.dependsOn(spotlessApply)
-spotless {
-    java {
-        target fileTree('.') {
-            include '**/*.java'
-            exclude '**/build/**'
-        }
-        palantirJavaFormat()
-        removeUnusedImports()
-        trimTrailingWhitespace()
-        endWithNewline()
-    }
-    groovyGradle {
-        target fileTree('.') {
-            include '**/*.gradle'
-            exclude '**/build/**'
-        }
-        greclipse()
-        leadingTabsToSpaces(4)
-        trimTrailingWhitespace()
-        endWithNewline()
-    }
-    json {
-        target fileTree('.') {
-            include '**/*.json'
-            exclude '**/build/**'
-        }
-        gson()
-        leadingTabsToSpaces(4)
-    }
-    format 'misc', {
-        target fileTree('.') {
-            include '**/*.md', '**/*.gitignore'
-            exclude '**/build/**'
-        }
-        trimTrailingWhitespace()
-        leadingTabsToSpaces(4)
-        endWithNewline()
-    }
+    testImplementation libs.gson
 }

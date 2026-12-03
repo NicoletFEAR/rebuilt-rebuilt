@@ -12,8 +12,7 @@ import org.wpilib.math.geometry.Pose2d;
  * produced it.
  *
  * <p>Instances of this class are shared between the drive subsystem (which produces odometry
- * measurements) and other consumers of the robot's pose. Lombok's {@link Data} annotation provides
- * the getters and setters for {@link #estimatedPose} and {@link #lastTimestamp}.
+ * measurements) and other consumers of the robot's pose.
  */
 public final class RobotState {
 

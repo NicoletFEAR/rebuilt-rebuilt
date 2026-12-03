@@ -1,0 +1,26 @@
+# Optional local git hooks. Install with:
+#   pre-commit install
+#
+# The Spotless hook is the same formatter CI enforces, so this prevents most
+# formatting failures before they reach a pull request.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=2048"]
+
+  - repo: local
+    hooks:
+      - id: spotless-apply
+        name: Spotless apply
+        entry: ./gradlew spotlessApply
+        language: system
+        pass_filenames: false
+        files: '\.(java|gradle|json|md|ya?ml|toml|properties)$'

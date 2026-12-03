@@ -1,0 +1,167 @@
+// Test execution, coverage, and mutation testing.
+//
+// `test` is the fast feedback loop. `mutationTest` is intentionally not part of
+// `check` because it is expensive; CI runs it on a schedule and on demand.
+
+def java25Launcher = javaToolchains.launcherFor {
+    languageVersion = JavaLanguageVersion.of(libs.versions.java.get())
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
+    javaLauncher = java25Launcher
+
+    testLogging {
+        events = ['skipped', 'failed']
+        exceptionFormat = 'full'
+    }
+
+    reports {
+        junitXml.required = true
+        html.required = true
+    }
+}
+
+// ---------------------------------------------------------------------------
+// JaCoCo coverage
+// ---------------------------------------------------------------------------
+
+jacoco {
+    toolVersion = libs.versions.jacoco.get()
+}
+
+def coverageExcludes = [
+    'com/nicoletfear/robot/constants/BuildConstants*',
+    'com/nicoletfear/robot/Main*',
+    'com/nicoletfear/lib/unitsgen/**',
+    '**/*AutoLogged*'
+]
+
+def coverageClassDirectories = files(sourceSets.main.output).asFileTree.matching {
+    exclude coverageExcludes
+}
+
+tasks.named('jacocoTestReport', JacocoReport) {
+    dependsOn tasks.named('test')
+    classDirectories.setFrom(coverageClassDirectories)
+    reports {
+        xml.required = true
+        html.required = true
+        csv.required = false
+    }
+}
+
+tasks.named('jacocoTestCoverageVerification', JacocoCoverageVerification) {
+    dependsOn tasks.named('test')
+    classDirectories.setFrom(coverageClassDirectories)
+    violationRules {
+        rule {
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.30
+            }
+        }
+    }
+}
+
+// The reusable library is held to a higher bar than the hardware-facing robot
+// package. Raise this threshold as the library test suite grows.
+def libCoverageClassDirectories = files(sourceSets.main.output).asFileTree.matching {
+    include 'com/nicoletfear/lib/**'
+    exclude coverageExcludes
+}
+
+tasks.register('jacocoLibCoverageVerification', JacocoCoverageVerification) {
+    group = 'verification'
+    description = 'Verifies line coverage for the reusable lib package.'
+    dependsOn tasks.named('test')
+    executionData.setFrom(layout.buildDirectory.file('jacoco/test.exec'))
+    classDirectories.setFrom(libCoverageClassDirectories)
+    violationRules {
+        rule {
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.40
+            }
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('jacocoTestCoverageVerification')
+    dependsOn tasks.named('jacocoLibCoverageVerification')
+    // Generate the human-readable report as part of the normal gate so CI can
+    // upload it without running a separate task.
+    dependsOn tasks.named('jacocoTestReport')
+}
+
+// ---------------------------------------------------------------------------
+// PIT mutation testing
+// ---------------------------------------------------------------------------
+
+configurations {
+    pitest {
+        canBeConsumed = false
+        canBeResolved = true
+    }
+}
+
+dependencies {
+    pitest libs.pitest.command.line
+    pitest libs.pitest.junit5.plugin
+}
+
+def pitestReportDir = layout.buildDirectory.dir('reports/pitest')
+def mutationTargetClasses = providers.gradleProperty('mutationTargetClasses')
+        .getOrElse('com.nicoletfear.lib.*,com.nicoletfear.robot.*')
+def mutationThreshold = providers.gradleProperty('mutationThreshold').getOrElse('15')
+
+def mutationTest = tasks.register('mutationTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs PIT mutation testing and writes an HTML/XML report.'
+
+    dependsOn tasks.named('testClasses')
+    javaLauncher = java25Launcher
+    classpath = configurations.pitest + sourceSets.test.runtimeClasspath
+    mainClass = 'org.pitest.mutationtest.commandline.MutationCoverageReport'
+
+    def testTask = tasks.named('test', Test).get()
+    jvmArgs = testTask.jvmArgs
+    systemProperties = testTask.systemProperties
+    environment = testTask.environment
+    workingDir = testTask.workingDir
+
+    def classPath = [
+        sourceSets.main.output.asPath,
+        sourceSets.test.output.asPath,
+        configurations.testRuntimeClasspath.asPath
+    ].join(File.pathSeparator)
+
+    // WPILib loads JNI libraries from build/jni/release. PIT starts its own
+    // minion JVMs, so the library path must be forwarded explicitly.
+    def nativeLibraryDir = layout.buildDirectory.dir('jni/release').get().asFile.absolutePath
+
+    args(
+            '--reportDir', pitestReportDir.get().asFile.absolutePath,
+            '--targetClasses', mutationTargetClasses,
+            '--targetTests', 'com.nicoletfear.*Test',
+            '--excludedClasses', 'com.nicoletfear.robot.constants.BuildConstants,com.nicoletfear.robot.Main',
+            '--sourceDirs', sourceSets.main.java.srcDirs.collect {
+                it.absolutePath
+            }.join(','),
+            '--classPath', classPath,
+            '--jvmArgs', "-Djava.library.path=${nativeLibraryDir}",
+            '--mutationThreshold', mutationThreshold,
+            '--outputFormats', 'HTML,XML',
+            '--timestampedReports', 'false',
+            '--threads', '4',
+            '--mutators', 'DEFAULTS',
+            '--testPlugin', 'junit5',
+            '--failWhenNoMutations', 'false'
+    )
+
+    outputs.dir(pitestReportDir)
+}

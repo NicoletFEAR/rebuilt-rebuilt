@@ -1,0 +1,24 @@
+# Normalize text files to LF; keep Windows scripts CRLF.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+gradlew text eol=lf
+
+# Binary assets
+*.jar binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.wpilog binary
+*.wpilog.gz binary
+*.so binary
+*.dll binary
+*.dylib binary
+
+# Generated and vendored content
+vendordeps/*.json linguist-vendored
+gradle/wrapper/gradle-wrapper.jar binary

@@ -1,0 +1,50 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci(deps)"
+    labels:
+      - dependencies
+      - github-actions
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - dependencies
+      - gradle
+    ignore:
+      # WPILib and vendor versions are upgraded together with the vendordep
+      # descriptors and the GradleRIO plugin, not independently.
+      - dependency-name: "org.wpilib*"
+      - dependency-name: "com.ctre.phoenix6*"
+      - dependency-name: "org.littletonrobotics.akit*"
+    groups:
+      test-dependencies:
+        patterns:
+          - "org.junit*"
+          - "com.tngtech.archunit*"
+          - "org.pitest*"
+      build-plugins:
+        patterns:
+          - "com.diffplug.spotless*"
+          - "net.ltgt.*"
+          - "com.google.errorprone*"
+          - "com.uber.nullaway*"

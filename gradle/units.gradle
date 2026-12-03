@@ -1,0 +1,49 @@
+// Generates the type-safe units library from src/main/resources/units.json.
+//
+// units.json is the single source of truth for generated quantities and units. The
+// generator is a standalone JVM tool, so it is compiled for Java 21 even though the
+// robot code targets Java 25.
+
+sourceSets {
+    unitsGenerator {
+        java {
+            srcDir 'tools/units-generator/src/main/java'
+        }
+    }
+}
+
+tasks.named('compileUnitsGeneratorJava') {
+    options.release = 21
+}
+
+def unitsOutputDir = layout.buildDirectory.dir('generated/sources/units/java')
+
+def generateUnits = tasks.register('generateUnits', JavaExec) {
+    group = 'build'
+    description = 'Generates the units library from units.json.'
+
+    inputs.file('src/main/resources/units.json')
+    inputs.files(sourceSets.unitsGenerator.allSource)
+    outputs.dir(unitsOutputDir)
+
+    outputs.upToDateWhen { false }
+
+    classpath = sourceSets.unitsGenerator.runtimeClasspath
+    mainClass = 'com.nicoletfear.lib.unitsgen.GenerateUnits'
+    args 'src/main/resources/units.json', unitsOutputDir.get().asFile.absolutePath
+
+    // Delete the entire output tree before regenerating. Deleting only the package
+    // directory leaves stale packages (for example, after a package rename) in the
+    // source set, which produces confusing compile errors.
+    doFirst {
+        delete unitsOutputDir.get().asFile
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir(generateUnits)
+        }
+    }
+}
