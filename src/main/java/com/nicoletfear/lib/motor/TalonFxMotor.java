@@ -18,6 +18,7 @@ import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.nicoletfear.lib.Configurator;
+import com.nicoletfear.lib.DeviceConstants;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.AngleUnit;
 import com.nicoletfear.lib.units.AngularAccelerationUnit;
@@ -119,7 +120,7 @@ public class TalonFxMotor extends MotorIO {
                 statorCurrentSignal,
                 supplyCurrentSignal,
                 temperatureSignal);
-        signals.setUpdateFrequencyForAll(Hertz.raw(100.0));
+        signals.setUpdateFrequencyForAll(DeviceConstants.STATUS_SIGNAL_UPDATE_FREQUENCY.in(Hertz));
         motor.optimizeBusUtilization();
     }
 
@@ -208,7 +209,8 @@ public class TalonFxMotor extends MotorIO {
      */
     @Override
     public void setVoltage(Voltage voltage) {
-        motor.setControl(voltageControl.withOutput(
-                voltage.clamp(Volts.of(-12.0), Volts.of(12.0)).in(Volts)));
+        motor.setControl(
+                voltageControl.withOutput(voltage.clamp(DeviceConstants.MIN_VOLTAGE, DeviceConstants.MAX_VOLTAGE)
+                        .in(Volts)));
     }
 }

@@ -7,6 +7,7 @@ import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.hardware.CANrange;
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.Configurator;
+import com.nicoletfear.lib.DeviceConstants;
 
 /**
  * Real hardware implementation of {@link BeamBreakIO} using a CTRE CANrange sensor.
@@ -47,7 +48,7 @@ public class CanRangeBeamBreak implements BeamBreakIO {
         Configurator.applyCanRangeConfiguration(canRange, config.getCanRangeConfiguration());
 
         trippedSignal = canRange.getIsDetected();
-        trippedSignal.setUpdateFrequency(Hertz.raw(100));
+        trippedSignal.setUpdateFrequency(DeviceConstants.STATUS_SIGNAL_UPDATE_FREQUENCY.in(Hertz));
         canRange.optimizeBusUtilization();
     }
 

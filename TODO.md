@@ -1,10 +1,4 @@
-# CHANGE THIS INTO GITHUB ISSUES
-* Confirm javadocs for VisionIO are accurate with Big S
-* Refactor test IO implementations into the actual codebase so they can be used for manual testing
 * Convert IO interfaces to abstract classes if they have associated config objects
-* Add current limits, inversion, soft limits to MotorConfig
-* Add motor type to MotorConfig
-* Add MotionMagic parameters to MotorConfig
 * Fix absolute encoders
 * Make the modules with absolute encoders set the motors' relative positions to the absolute encoder's position at start-up
 * Refactor Rotation2d safe creation out of Utils once we have a folder for field geometry

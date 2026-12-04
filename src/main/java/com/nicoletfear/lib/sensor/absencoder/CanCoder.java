@@ -7,6 +7,7 @@ import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.StatusSignalCollection;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.nicoletfear.lib.Configurator;
+import com.nicoletfear.lib.DeviceConstants;
 import com.nicoletfear.lib.units.AngleUnit;
 import com.nicoletfear.lib.units.AngularVelocityUnit;
 import org.wpilib.units.measure.Angle;
@@ -44,7 +45,7 @@ public class CanCoder implements AbsEncoderIO {
         velocitySignal = absEncoder.getVelocity();
 
         signals.addSignals(positionSignal, velocitySignal);
-        signals.setUpdateFrequencyForAll(Hertz.raw(100.0));
+        signals.setUpdateFrequencyForAll(DeviceConstants.STATUS_SIGNAL_UPDATE_FREQUENCY.in(Hertz));
         absEncoder.optimizeBusUtilization();
     }
 

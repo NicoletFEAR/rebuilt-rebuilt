@@ -7,6 +7,7 @@ import com.ctre.phoenix6.StatusSignalCollection;
 import com.ctre.phoenix6.controls.SolidColor;
 import com.ctre.phoenix6.hardware.CANdle;
 import com.ctre.phoenix6.signals.RGBWColor;
+import com.nicoletfear.lib.DeviceConstants;
 import com.nicoletfear.lib.units.TemperatureUnit;
 import com.nicoletfear.lib.units.VoltageUnit;
 import org.wpilib.units.measure.Temperature;
@@ -39,7 +40,7 @@ public class Candle implements LedIO {
         voltageSignal = led.getSupplyVoltage();
         temperatureSignal = led.getDeviceTemp();
         signals.addSignals(voltageSignal, temperatureSignal);
-        signals.setUpdateFrequencyForAll(Hertz.raw(100));
+        signals.setUpdateFrequencyForAll(DeviceConstants.STATUS_SIGNAL_UPDATE_FREQUENCY.in(Hertz));
         led.optimizeBusUtilization();
     }
 

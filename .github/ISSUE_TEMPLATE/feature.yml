@@ -34,7 +34,7 @@ body:
     attributes:
       label: Acceptance criteria
       description: How will we know this is done? Prefer testable criteria.
-      placeholder: |
+      value: |
         - [ ] Behavior X is implemented
         - [ ] Unit test covers Y
         - [ ] Documentation is updated

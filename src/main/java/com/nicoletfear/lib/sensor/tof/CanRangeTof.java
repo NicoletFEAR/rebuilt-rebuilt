@@ -6,6 +6,7 @@ import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.hardware.CANrange;
 import com.nicoletfear.lib.CanId;
+import com.nicoletfear.lib.DeviceConstants;
 import com.nicoletfear.lib.units.DistanceUnit;
 import org.wpilib.units.measure.Distance;
 
@@ -36,7 +37,7 @@ public class CanRangeTof implements TofIO {
         canRange = new CANrange(id.id(), id.bus());
 
         distanceSignal = canRange.getDistance();
-        distanceSignal.setUpdateFrequency(Hertz.raw(100));
+        distanceSignal.setUpdateFrequency(DeviceConstants.STATUS_SIGNAL_UPDATE_FREQUENCY.in(Hertz));
         canRange.optimizeBusUtilization();
     }
 
