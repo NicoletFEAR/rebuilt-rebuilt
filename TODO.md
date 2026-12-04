@@ -10,12 +10,12 @@
 * Document the units generator and revise its README
 * Determine whether we need a NOTICE file, and confirm that our full official name is Nicolet FEAR Robotics
 * Create README.md perhaps
-* Add pull request and issue process to the end of DEVELOPMENT.md, with discussion on pull request naming conventions
+* Add priorities to GitHub Issues
+* Create new documentation on contribution process, including forks, pull request and issue process, discussion on pull request naming conventions, label meanings, priorities (once added)
 * Add units generation to errorprone
 * Remove '-Xdoclint:none' from javadoc task configuration
 * Add commands to command palette for check, spotlessApply, competition deploy, test, replay, and mutationTest
   under Nicolet FEAR
-* Make units generation use Java 25
 * Auto-aim
 * Add capability to represent multiple robots and test bench
 * Add replay IO

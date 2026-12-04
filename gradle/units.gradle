@@ -1,8 +1,5 @@
 // Generates the type-safe units library from src/main/resources/units.json.
-//
-// units.json is the single source of truth for generated quantities and units. The
-// generator is a standalone JVM tool, so it is compiled for Java 21 even though the
-// robot code targets Java 25.
+// units.json is the single source of truth for generated quantities and units.
 
 sourceSets {
     unitsGenerator {
@@ -10,10 +7,6 @@ sourceSets {
             srcDir 'tools/units-generator/src/main/java'
         }
     }
-}
-
-tasks.named('compileUnitsGeneratorJava') {
-    options.release = 21
 }
 
 def unitsOutputDir = layout.buildDirectory.dir('generated/sources/units/java')
