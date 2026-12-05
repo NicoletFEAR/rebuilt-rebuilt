@@ -54,4 +54,23 @@ public interface State extends LoggableOutputs {
             Logger.recordOutput(key + "/Name", StringHelpers.screamingSnakeCaseToWords(e.name()));
         }
     }
+
+    /**
+     * Determines if this state should be treated as the same as another state, for the purpose
+     * of determining when a state has transitioned. If both states are records, then they are
+     * considered the same if their type is the same. Otherwise, e.g. for an enum state, whether
+     * they are the same is defined by reference equality.
+     *
+     * @param other state which could be the same as this state
+     * @return whether the states are the same
+     */
+    default boolean isSameState(State other) {
+        Class<? extends State> c = getClass();
+
+        if (this instanceof Record) {
+            return c == other.getClass();
+        } else {
+            return this == other;
+        }
+    }
 }
