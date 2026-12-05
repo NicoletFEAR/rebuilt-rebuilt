@@ -19,7 +19,7 @@ import com.nicoletfear.lib.DeviceConstants;
  * <p>The detection status is updated at 100 Hz to provide frequent sensor updates while optimizing
  * CAN bus utilization.
  */
-public class CanRangeBeamBreak implements BeamBreakIO {
+public class CanRangeBeamBreak extends BeamBreakIO {
 
     /** Physical CANrange sensor. */
     private final CANrange canRange;
@@ -38,6 +38,8 @@ public class CanRangeBeamBreak implements BeamBreakIO {
      *     {@link BeamBreakDevice.CanRange}.
      */
     public CanRangeBeamBreak(BeamBreakConfig config) {
+        super(config);
+
         canRange = switch (config.device()) {
             case BeamBreakDevice.CanRange(CanId id) -> new CANrange(id.id(), id.bus());
             case BeamBreakDevice.DigitalInput _ ->

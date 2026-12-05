@@ -10,10 +10,18 @@ import org.wpilib.util.Color;
 
 /**
  * Interface for communicating with an LED controller.
- *
- * <p>Currently only defines the logged inputs; no control methods are declared yet.
  */
-public interface LedIO {
+public abstract class LedIO {
+
+    private final LedConfig config;
+
+    public LedIO(LedConfig config) {
+        this.config = config;
+    }
+
+    public LedConfig getConfig() {
+        return config;
+    }
 
     /**
      * Stores the inputs and status reported by an LED controller.
@@ -43,14 +51,14 @@ public interface LedIO {
      *
      * @param inputs the input object whose data will be updated
      */
-    void updateInputs(LedIOInputs inputs);
+    public abstract void updateInputs(LedIOInputs inputs);
 
     /**
      * Sets the color of all connected LEDs to the provided color.
      *
      * @param color color for the connected LEDs
      */
-    void setColor(Color color);
+    public abstract void setColor(Color color);
 
     /**
      * Sets the color of a specific built-in LED, intended for displaying robot status information.
@@ -58,5 +66,5 @@ public interface LedIO {
      * @param index the LED to set
      * @param color color for the LED
      */
-    void setStatusColor(int index, Color color);
+    public abstract void setStatusColor(int index, Color color);
 }

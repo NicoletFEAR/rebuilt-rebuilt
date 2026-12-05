@@ -12,7 +12,7 @@ import org.wpilib.hardware.discrete.DigitalInput;
  * <p>Unlike CAN-based sensors, a {@link DigitalInput} does not provide a connection status, so this
  * implementation always reports the sensor as connected.
  */
-public class DigitalInputBeamBreak implements BeamBreakIO {
+public class DigitalInputBeamBreak extends BeamBreakIO {
 
     /** Digital input connected to the beam break sensor. */
     private final DigitalInput beamBreak;
@@ -25,6 +25,8 @@ public class DigitalInputBeamBreak implements BeamBreakIO {
      *     {@link BeamBreakDevice.DigitalInput}.
      */
     public DigitalInputBeamBreak(BeamBreakConfig config) {
+        super(config);
+
         beamBreak = switch (config.device()) {
             case BeamBreakDevice.CanRange _ ->
                 throw new IllegalArgumentException(

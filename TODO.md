@@ -1,4 +1,3 @@
-* Convert IO interfaces to abstract classes if they have associated config objects
 * Fix absolute encoders
 * Make the modules with absolute encoders set the motors' relative positions to the absolute encoder's position at start-up
 * Refactor Rotation2d safe creation out of Utils once we have a folder for field geometry

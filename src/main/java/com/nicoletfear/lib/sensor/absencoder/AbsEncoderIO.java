@@ -13,7 +13,28 @@ import org.wpilib.framework.RobotBase;
  *
  * <p>Can be used to create a real or simulated absolute encoder.
  */
-public interface AbsEncoderIO {
+public abstract class AbsEncoderIO {
+
+    /** Configuration associated with thisabsolute encoder. */
+    private final AbsEncoderConfig config;
+
+    /**
+     * Creates an absolute encoder IO interface using the provided configuration.
+     *
+     * @param config configuration for the absolute encoder
+     */
+    public AbsEncoderIO(AbsEncoderConfig config) {
+        this.config = config;
+    }
+
+    /**
+     * Get the configuration for this absolute encoder.
+     *
+     * @return the absolute encoder's configuration
+     */
+    public AbsEncoderConfig getConfig() {
+        return config;
+    }
 
     /**
      * Creates a real CANcoder or a simulated CANcoder depending on whether the robot is being
@@ -22,7 +43,7 @@ public interface AbsEncoderIO {
      * @param config configuration for the absolute encoder
      * @return the correct absolute encoder implementation
      */
-    static AbsEncoderIO buildAbsEncoder(AbsEncoderConfig config) {
+    public static AbsEncoderIO buildAbsEncoder(AbsEncoderConfig config) {
         return RobotBase.isReal() ? new CanCoder(config) : new SimCanCoder(config);
     }
 
@@ -53,8 +74,8 @@ public interface AbsEncoderIO {
      *
      * @param inputs the input object whose data will be updated
      */
-    void updateInputs(AbsEncoderIOInputs inputs);
+    public abstract void updateInputs(AbsEncoderIOInputs inputs);
 
     /** Sets the current position as its zero/home position. */
-    void setZeroPoint();
+    public abstract void setZeroPoint();
 }

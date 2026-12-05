@@ -15,7 +15,7 @@ import org.wpilib.units.measure.Voltage;
 import org.wpilib.util.Color;
 
 /** Implementation of {@link LedIO} using a CTRE CANdle. */
-public class Candle implements LedIO {
+public class Candle extends LedIO {
 
     private CANdle led;
 
@@ -33,6 +33,7 @@ public class Candle implements LedIO {
      * @param config configuration for the CANdle
      */
     public Candle(LedConfig config) {
+        super(config);
         led = new CANdle(config.id().id(), config.id().bus());
         colorControl = new SolidColor(8, 7 + config.ledCount());
         statusColorControl = new SolidColor(0, 0);

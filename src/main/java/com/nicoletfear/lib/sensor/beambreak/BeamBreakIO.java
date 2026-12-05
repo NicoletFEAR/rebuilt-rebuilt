@@ -13,7 +13,28 @@ import org.wpilib.framework.RobotBase;
  * <p>Implementations of this interface are responsible for updating the sensor's connection status
  * and whether the beam is currently tripped.
  */
-public interface BeamBreakIO {
+public abstract class BeamBreakIO {
+
+    /** Configuration associated with this beam break. */
+    private final BeamBreakConfig config;
+
+    /**
+     * Creates a beam break IO interface using the provided configuration.
+     *
+     * @param config configuration for the beam break
+     */
+    public BeamBreakIO(BeamBreakConfig config) {
+        this.config = config;
+    }
+
+    /**
+     * Get the configuration for this beam break.
+     *
+     * @return the beam break's configuration
+     */
+    public BeamBreakConfig getConfig() {
+        return config;
+    }
 
     /**
      * Creates the correct beam break based on the device type in the provided configuration and
@@ -22,7 +43,7 @@ public interface BeamBreakIO {
      * @param config configuration for the beam break
      * @return the correct beam break implementation
      */
-    static BeamBreakIO buildBeamBreak(BeamBreakConfig config) {
+    public static BeamBreakIO buildBeamBreak(BeamBreakConfig config) {
         return switch (config.device()) {
             case BeamBreakDevice.CanRange _ ->
                 RobotBase.isReal() ? new CanRangeBeamBreak(config) : new SimCanRangeBeamBreak(config);
@@ -56,5 +77,5 @@ public interface BeamBreakIO {
      *
      * @param inputs object that should be populated with the sensor's current inputs
      */
-    void updateInputs(BeamBreakIOInputs inputs);
+    public abstract void updateInputs(BeamBreakIOInputs inputs);
 }

@@ -20,7 +20,7 @@ import org.wpilib.units.measure.AngularVelocity;
  * physical CANcoder. The position and velocity signals are updated at 100 Hz, and CAN bus
  * utilization is optimized.
  */
-public class CanCoder implements AbsEncoderIO {
+public class CanCoder extends AbsEncoderIO {
     private final CANcoder absEncoder;
 
     /** Position and velocity signals from the CANcoder. */
@@ -38,6 +38,7 @@ public class CanCoder implements AbsEncoderIO {
      * @param config configuration for the CANcoder
      */
     public CanCoder(AbsEncoderConfig config) {
+        super(config);
         absEncoder = new CANcoder(config.id().id(), config.id().bus());
         Configurator.applyCanCoderConfiguration(absEncoder, config.getCanCoderConfiguration());
 

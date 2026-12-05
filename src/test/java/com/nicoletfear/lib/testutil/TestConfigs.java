@@ -1,10 +1,13 @@
 package com.nicoletfear.lib.testutil;
 
+import static com.nicoletfear.lib.units.AngleUnit.Radians;
+
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
+import com.nicoletfear.lib.sensor.absencoder.AbsEncoderConfig;
 
 /** Shared, hardware-free values for tests. */
 public final class TestConfigs {
@@ -27,5 +30,9 @@ public final class TestConfigs {
 
     public static MotorConfig followerConfig(int id) {
         return new MotorConfig(canId(id), 1.0, feedforward(), MotorAlignmentValue.Opposed);
+    }
+
+    public static AbsEncoderConfig absEncoderConfig(int id) {
+        return new AbsEncoderConfig(canId(id), Radians.of(0.0));
     }
 }
