@@ -1,4 +1,4 @@
-name: Dependency graph
+name: Dependency Graph
 
 on:
   push:

@@ -1,4 +1,4 @@
-name: Gradle wrapper validation
+name: Gradle Wrapper Validation
 
 on:
   push:

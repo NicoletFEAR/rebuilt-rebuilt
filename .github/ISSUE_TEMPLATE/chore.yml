@@ -1,7 +1,8 @@
 name: Chore
 description: Propose a change that doesn't directly affect robot capability, like a refactoring or a dependency update.
 title: "[Chore]: "
-labels: ["chore", "triage"]
+type: "Chore"
+labels: ["triage"]
 assignees: []
 body:
   - type: dropdown

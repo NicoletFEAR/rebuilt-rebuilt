@@ -14,9 +14,6 @@
 * Create new documentation on contribution process, including forks, pull request and issue process, discussion on pull request naming conventions, label meanings, priorities (once added)
 * Add units generation to errorprone
 * Remove '-Xdoclint:none' from javadoc task configuration
-* Add commands to command palette for check, spotlessApply, competition deploy, test, replay, and mutationTest
-  under Nicolet FEAR
-* Auto-aim
 * Add capability to represent multiple robots and test bench
 * Add replay IO
 * Get actual setpoints in here

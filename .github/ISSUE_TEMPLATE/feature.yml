@@ -1,7 +1,8 @@
 name: Feature
 description: Suggest an improvement.
 title: "[Feature]: "
-labels: ["feature", "triage"]
+type: "Feature"
+labels: ["triage"]
 assignees: []
 body:
   - type: textarea

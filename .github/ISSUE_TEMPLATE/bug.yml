@@ -1,7 +1,8 @@
 name: Bug
 description: Report something that should work right now but doesn't.
 title: "[Bug]: "
-labels: ["bug", "triage"]
+type: "Bug"
+labels: ["triage"]
 assignees: []
 body:
   - type: textarea
