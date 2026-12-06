@@ -52,6 +52,7 @@ public final class MultiAngularPositionModule extends AngularPositionModule {
                             .orElseThrow(() -> new IllegalArgumentException(
                                     "Every follower config must have the `alignment` field set")));
             followerInputs[i] = new MotorIOInputsAutoLogged();
+            this.followers[i].updateInputs(followerInputs[i]);
         }
     }
 

@@ -20,7 +20,7 @@ public final class AbsEncoderAngularPositionModule extends AngularPositionModule
     private final AbsEncoderIO absEncoder;
 
     /** Logged inputs containing the current state and position of the absolute encoder. */
-    private final AbsEncoderIOInputsAutoLogged encoderInputs = new AbsEncoderIOInputsAutoLogged();
+    private final AbsEncoderIOInputsAutoLogged absEncoderInputs = new AbsEncoderIOInputsAutoLogged();
 
     /**
      * Creates an angular position module using an absolute encoder for position feedback.
@@ -32,6 +32,8 @@ public final class AbsEncoderAngularPositionModule extends AngularPositionModule
     public AbsEncoderAngularPositionModule(String name, MotorIO motor, AbsEncoderIO absEncoder) {
         super(name, motor);
         this.absEncoder = absEncoder;
+        this.absEncoder.updateInputs(absEncoderInputs);
+        motor.setEncoderPosition(absEncoderInputs.position);
     }
 
     /**
@@ -43,8 +45,8 @@ public final class AbsEncoderAngularPositionModule extends AngularPositionModule
     @Override
     public void updateInputs() {
         super.updateInputs();
-        absEncoder.updateInputs(encoderInputs);
-        Logger.processInputs(name + " Abs Encoder", encoderInputs);
+        absEncoder.updateInputs(absEncoderInputs);
+        Logger.processInputs(name + " Abs Encoder", absEncoderInputs);
     }
 
     /**
@@ -57,8 +59,8 @@ public final class AbsEncoderAngularPositionModule extends AngularPositionModule
      */
     @Override
     public Angle getPosition() {
-        if (encoderInputs.connected) {
-            return encoderInputs.position;
+        if (absEncoderInputs.connected) {
+            return absEncoderInputs.position;
         } else {
             return super.getPosition();
         }

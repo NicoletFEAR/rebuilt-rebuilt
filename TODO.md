@@ -1,5 +1,3 @@
-* Fix absolute encoders
-* Make the modules with absolute encoders set the motors' relative positions to the absolute encoder's position at start-up
 * Refactor Rotation2d safe creation out of Utils once we have a folder for field geometry
 * Introduce constant for status signal update period
 * Introduce constant for maximum motor voltage
@@ -9,7 +7,6 @@
 * Document the units generator and revise its README
 * Determine whether we need a NOTICE file, and confirm that our full official name is Nicolet FEAR Robotics
 * Create README.md perhaps
-* Add priorities to GitHub Issues
 * Create new documentation on contribution process, including forks, pull request and issue process, discussion on pull request naming conventions, label meanings, priorities (once added)
 * Add units generation to errorprone
 * Remove '-Xdoclint:none' from javadoc task configuration

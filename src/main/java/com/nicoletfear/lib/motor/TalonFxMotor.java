@@ -203,7 +203,8 @@ public class TalonFxMotor extends MotorIO {
     }
 
     /**
-     * Sets the voltage output of the motor, and then clamps it to be between -12 and 12 volts.
+     * Sets the voltage output of the motor, and then clamps it to be between within the voltage
+     * limits of {@link DeviceConstants}.
      *
      * @param voltage voltage to apply to the motor
      */
@@ -212,5 +213,16 @@ public class TalonFxMotor extends MotorIO {
         motor.setControl(
                 voltageControl.withOutput(voltage.clamp(DeviceConstants.MIN_VOLTAGE, DeviceConstants.MAX_VOLTAGE)
                         .in(Volts)));
+    }
+
+    /**
+     * Sets the motor's built-in relative encoder to the position, typically used on start-up to match
+     * an absolute encoder.
+     *
+     * @param position position to which to set the relative encoder
+     */
+    @Override
+    public void setEncoderPosition(Angle position) {
+        motor.setPosition(position.in(Rotations));
     }
 }

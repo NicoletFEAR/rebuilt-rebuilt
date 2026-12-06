@@ -42,6 +42,9 @@ class MotorIOTest {
 
         @Override
         public void setVoltage(Voltage voltage) {}
+
+        @Override
+        public void setEncoderPosition(Angle position) {}
     }
 
     @Test

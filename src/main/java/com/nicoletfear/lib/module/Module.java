@@ -25,7 +25,8 @@ public abstract class Module {
     protected final String name;
 
     /**
-     * Creates a module using the provided motor and configuration.
+     * Creates a module using the provided motor and configuration, then updates inputs
+     * so that subclass constructors can depend on the motor's initial inputs.
      *
      * @param name name used to identify and log this module
      * @param motor interface used to communicate with the motor
@@ -33,6 +34,7 @@ public abstract class Module {
     public Module(String name, MotorIO motor) {
         this.name = name;
         this.motor = motor;
+        this.motor.updateInputs(inputs);
     }
 
     /**

@@ -114,4 +114,9 @@ public class FakeMotorIO extends MotorIO {
         voltageCalls++;
         this.voltage = voltage;
     }
+
+    @Override
+    public void setEncoderPosition(Angle position) {
+        dynamicPosition = position;
+    }
 }

@@ -135,7 +135,9 @@ public abstract class MotorIO {
     public abstract void follow(MotorIO leader, MotorAlignmentValue alignment);
 
     /**
-     * Sets the desired angular position of the motor rotor. This should be used when the desired
+     * Sets the desired angular position of the motor rotor.
+     * 
+     * <p>This should be used when the desired
      * position is a known setpoint so that the motor can run a motion profile effectively.
      *
      * @param position desired rotor position
@@ -145,7 +147,9 @@ public abstract class MotorIO {
     }
 
     /**
-     * Sets the desired angular position of the motor rotor. This should be used when the desired
+     * Sets the desired angular position of the motor rotor.
+     * 
+     * <p>This should be used when the desired
      * position changes over time (like in an auto-aiming launcher hood) to avoid the delay of a
      * motion profile.
      *
@@ -154,7 +158,9 @@ public abstract class MotorIO {
     public abstract void setDynamicPosition(Angle position);
 
     /**
-     * Sets the desired angular velocity of the motor rotor. This should be used when the desired
+     * Sets the desired angular velocity of the motor rotor.
+     * 
+     * <p>This should be used when the desired
      * velocity is a known setpoint so that the motor can run a motion profile effectively.
      *
      * @param velocity desired rotor angular velocity
@@ -164,7 +170,9 @@ public abstract class MotorIO {
     }
 
     /**
-     * Sets the desired angular velocity of the motor rotor. This should be used when the desired
+     * Sets the desired angular velocity of the motor rotor.
+     * 
+     * <p>This should be used when the desired
      * velocity changes over time (like with a swerve module drive motor) to avoid the delay of a
      * motion profile.
      *
@@ -178,4 +186,12 @@ public abstract class MotorIO {
      * @param voltage voltage to apply to the motor
      */
     public abstract void setVoltage(Voltage voltage);
+
+    /**
+     * Sets the motor relative encoder to be at the desired position. This should be used when
+     * mapping a relative encoder to an absolute encoder at start-up, but not anywhere else.
+     *
+     * @param position position to which to set the relative encoder
+     */
+    public abstract void setEncoderPosition(Angle position);
 }
