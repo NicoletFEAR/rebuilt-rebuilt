@@ -40,14 +40,14 @@ public class CanRangeBeamBreak extends BeamBreakIO {
     public CanRangeBeamBreak(BeamBreakConfig config) {
         super(config);
 
-        canRange = switch (config.device()) {
+        canRange = switch (this.config.device()) {
             case BeamBreakDevice.CanRange(CanId id) -> new CANrange(id.id(), id.bus());
             case BeamBreakDevice.DigitalInput _ ->
                 throw new IllegalArgumentException(
                         "Configuration for a CANrange beam break cannot specify a digital input");
         };
 
-        Configurator.applyCanRangeConfiguration(canRange, config.getCanRangeConfiguration());
+        Configurator.applyCanRangeConfiguration(canRange, this.config.getCanRangeConfiguration());
 
         trippedSignal = canRange.getIsDetected();
         trippedSignal.setUpdateFrequency(DeviceConstants.STATUS_SIGNAL_UPDATE_FREQUENCY.in(Hertz));

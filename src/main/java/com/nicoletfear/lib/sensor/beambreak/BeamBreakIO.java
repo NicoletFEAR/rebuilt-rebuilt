@@ -16,7 +16,7 @@ import org.wpilib.framework.RobotBase;
 public abstract class BeamBreakIO {
 
     /** Configuration associated with this beam break. */
-    private final BeamBreakConfig config;
+    protected final BeamBreakConfig config;
 
     /**
      * Creates a beam break IO interface using the provided configuration.

@@ -101,8 +101,8 @@ public class TalonFxMotor extends MotorIO {
      */
     public TalonFxMotor(MotorConfig config) {
         super(config);
-        motor = new TalonFX(config.id().id(), config.id().bus());
-        Configurator.applyTalonFxConfiguration(motor, config.getTalonFXConfiguration());
+        motor = new TalonFX(this.config.id().id(), this.config.id().bus());
+        Configurator.applyTalonFxConfiguration(motor, this.config.getTalonFXConfiguration());
 
         positionSignal = motor.getRotorPosition();
         velocitySignal = motor.getRotorVelocity();
@@ -153,8 +153,7 @@ public class TalonFxMotor extends MotorIO {
      */
     @Override
     public void follow(MotorIO leader, MotorAlignmentValue alignment) {
-        motor.setControl(
-                followerControl.withLeaderID(leader.getConfig().id().id()).withMotorAlignment(alignment));
+        motor.setControl(followerControl.withLeaderID(leader.config.id().id()).withMotorAlignment(alignment));
     }
 
     /**

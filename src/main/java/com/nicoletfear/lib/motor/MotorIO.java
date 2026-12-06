@@ -30,7 +30,7 @@ import org.wpilib.framework.RobotBase;
 public abstract class MotorIO {
 
     /** Configuration associated with this motor. */
-    private final MotorConfig config;
+    protected final MotorConfig config;
 
     /**
      * Creates a motor IO interface using the provided motor configuration.
@@ -136,7 +136,7 @@ public abstract class MotorIO {
 
     /**
      * Sets the desired angular position of the motor rotor.
-     * 
+     *
      * <p>This should be used when the desired
      * position is a known setpoint so that the motor can run a motion profile effectively.
      *
@@ -148,7 +148,7 @@ public abstract class MotorIO {
 
     /**
      * Sets the desired angular position of the motor rotor.
-     * 
+     *
      * <p>This should be used when the desired
      * position changes over time (like in an auto-aiming launcher hood) to avoid the delay of a
      * motion profile.
@@ -159,7 +159,7 @@ public abstract class MotorIO {
 
     /**
      * Sets the desired angular velocity of the motor rotor.
-     * 
+     *
      * <p>This should be used when the desired
      * velocity is a known setpoint so that the motor can run a motion profile effectively.
      *
@@ -171,7 +171,7 @@ public abstract class MotorIO {
 
     /**
      * Sets the desired angular velocity of the motor rotor.
-     * 
+     *
      * <p>This should be used when the desired
      * velocity changes over time (like with a swerve module drive motor) to avoid the delay of a
      * motion profile.

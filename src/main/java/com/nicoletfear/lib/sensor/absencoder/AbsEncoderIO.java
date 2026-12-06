@@ -16,7 +16,7 @@ import org.wpilib.framework.RobotBase;
 public abstract class AbsEncoderIO {
 
     /** Configuration associated with thisabsolute encoder. */
-    private final AbsEncoderConfig config;
+    protected final AbsEncoderConfig config;
 
     /**
      * Creates an absolute encoder IO interface using the provided configuration.

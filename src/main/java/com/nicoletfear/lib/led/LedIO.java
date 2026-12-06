@@ -13,12 +13,23 @@ import org.wpilib.util.Color;
  */
 public abstract class LedIO {
 
-    private final LedConfig config;
+    /** Configuration associated with this LED controller. */
+    protected final LedConfig config;
 
+    /**
+     * Creates an LED controller IO interface using the provided configuration.
+     *
+     * @param config configuration for the LED controller
+     */
     public LedIO(LedConfig config) {
         this.config = config;
     }
 
+    /**
+     * Get the configuration for this LED controller.
+     *
+     * @return the LED controller's configuration
+     */
     public LedConfig getConfig() {
         return config;
     }

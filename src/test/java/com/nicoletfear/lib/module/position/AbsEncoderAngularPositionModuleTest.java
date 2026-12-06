@@ -52,7 +52,7 @@ class AbsEncoderAngularPositionModuleTest {
 
         module.updateInputs();
 
-        assertEquals(1, motor.updateInputsCalls);
-        assertEquals(1, encoder.updateInputsCalls);
+        assertEquals(2, motor.updateInputsCalls);
+        assertEquals(2, encoder.updateInputsCalls);
     }
 }

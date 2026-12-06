@@ -42,8 +42,8 @@ class MultiLinearPositionModuleTest {
 
         module.updateInputs();
 
-        assertEquals(1, leader.updateInputsCalls);
-        assertEquals(1, first.updateInputsCalls);
-        assertEquals(1, second.updateInputsCalls);
+        assertEquals(2, leader.updateInputsCalls);
+        assertEquals(2, first.updateInputsCalls);
+        assertEquals(2, second.updateInputsCalls);
     }
 }

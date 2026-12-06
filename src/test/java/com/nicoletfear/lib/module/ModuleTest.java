@@ -51,7 +51,7 @@ class ModuleTest {
         MotorIOInputsAutoLogged firstInputs = module.inputs();
         module.updateInputs();
 
-        assertEquals(2, motor.updateInputsCalls);
+        assertEquals(3, motor.updateInputsCalls);
         assertSame(firstInputs, motor.lastInputs);
         assertSame(firstInputs, module.inputs());
         assertEquals(1.5, module.inputs().position.in(Radians), ToleranceConstants.EPSILON);

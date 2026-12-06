@@ -62,12 +62,12 @@ public abstract class StateMachine<S extends State> {
      */
     public void setState(S state) {
         if (!state.equals(this.state)) {
-            this.state = state;
-
             if (!state.isSameState(this.state)) {
                 enteredTimestamp = Seconds.timestamp(Timer.getTimestamp());
                 previousState = this.state;
             }
+
+            this.state = state;
         }
     }
 }

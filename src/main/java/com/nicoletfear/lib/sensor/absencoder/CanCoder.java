@@ -39,8 +39,8 @@ public class CanCoder extends AbsEncoderIO {
      */
     public CanCoder(AbsEncoderConfig config) {
         super(config);
-        absEncoder = new CANcoder(config.id().id(), config.id().bus());
-        Configurator.applyCanCoderConfiguration(absEncoder, config.getCanCoderConfiguration());
+        absEncoder = new CANcoder(this.config.id().id(), this.config.id().bus());
+        Configurator.applyCanCoderConfiguration(absEncoder, this.config.getCanCoderConfiguration());
 
         positionSignal = absEncoder.getAbsolutePosition();
         velocitySignal = absEncoder.getVelocity();

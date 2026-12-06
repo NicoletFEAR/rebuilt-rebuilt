@@ -34,8 +34,8 @@ public class Candle extends LedIO {
      */
     public Candle(LedConfig config) {
         super(config);
-        led = new CANdle(config.id().id(), config.id().bus());
-        colorControl = new SolidColor(8, 7 + config.ledCount());
+        led = new CANdle(this.config.id().id(), this.config.id().bus());
+        colorControl = new SolidColor(8, 7 + this.config.ledCount());
         statusColorControl = new SolidColor(0, 0);
 
         voltageSignal = led.getSupplyVoltage();
@@ -65,7 +65,9 @@ public class Candle extends LedIO {
      */
     @Override
     public void setColor(Color color) {
-        led.setControl(colorControl.withColor(new RGBWColor(color)));
+        if (this.config.ledCount() > 0) {
+            led.setControl(colorControl.withColor(new RGBWColor(color)));
+        }
     }
 
     /**

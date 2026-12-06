@@ -27,7 +27,7 @@ public class DigitalInputBeamBreak extends BeamBreakIO {
     public DigitalInputBeamBreak(BeamBreakConfig config) {
         super(config);
 
-        beamBreak = switch (config.device()) {
+        beamBreak = switch (this.config.device()) {
             case BeamBreakDevice.CanRange _ ->
                 throw new IllegalArgumentException(
                         "Configuration for a digital input beam break cannot specify a CANrange");
