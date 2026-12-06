@@ -30,5 +30,4 @@
 - [ ] I added or updated tests for behavior changes.
 - [ ] I updated documentation where needed.
 - [ ] I did not lower a coverage or mutation threshold without review.
-- [ ] I did not commit secrets, credentials, or private information.
 - [ ] The PR title follows [Conventional Commits](www.conventionalcommits.org/en/v1.0.0/).
