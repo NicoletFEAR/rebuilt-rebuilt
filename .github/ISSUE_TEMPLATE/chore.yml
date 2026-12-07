@@ -34,14 +34,3 @@ body:
       description: Explain the context, benefit, or technical debt being addressed.
     validations:
       required: true
-
-  - type: textarea
-    id: acceptance
-    attributes:
-      label: Acceptance criteria
-      description: Define what "done" looks like for this task.
-      value: |
-        - [ ] Unit test covers X
-        - [ ] Code is organized in Y way
-    validations:
-      required: true
