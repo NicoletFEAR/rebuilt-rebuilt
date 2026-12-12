@@ -6,12 +6,12 @@ import com.nicoletfear.lib.units.Timestamp;
 import org.wpilib.system.Timer;
 
 /**
- * Base class for state machines that track a current state, the previous state, and the time at
- * which the current state was entered.
+ * Base class for state machines that track a current state, the previous state, and the time at which the current state
+ * was entered.
  *
- * <p>Subclasses typically define a nested sealed interface or enum implementing {@link State},
- * implement a {@code periodic()} method that decides on the next state and executes the behavior
- * for the current state, and call {@link #logState()} to log the state machine's status.
+ * <p>Subclasses typically define a nested sealed interface or enum implementing {@link State}, implement a
+ * {@code periodic()} method that decides on the next state and executes the behavior for the current state, and call
+ * {@link #logState()} to log the state machine's status.
  *
  * @param <S> the type of state this machine holds
  */
@@ -32,8 +32,7 @@ public abstract class StateMachine<S extends State> {
     /**
      * Creates a state machine in the given initial state.
      *
-     * <p>The previous state is initialized to the initial state, and the entered timestamp is set to
-     * the current time.
+     * <p>The previous state is initialized to the initial state, and the entered timestamp is set to the current time.
      *
      * @param name name used to identify and log this state machine
      * @param initialState the state to start in
@@ -55,8 +54,8 @@ public abstract class StateMachine<S extends State> {
     /**
      * Transitions to the given state.
      *
-     * <p>The entered timestamp is set to the current time and the given state becomes both the
-     * current state and, on the next transition, the previous state.
+     * <p>The entered timestamp is set to the current time and the given state becomes both the current state and, on
+     * the next transition, the previous state.
      *
      * @param state the state to transition to
      */

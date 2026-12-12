@@ -15,13 +15,13 @@ import java.util.Optional;
 /**
  * Stores the configuration values used to configure a motor.
  *
- * <p>This record contains the motor's CAN ID, neutral mode, sensor to mechanism ratio, feedback and
- * feedforward gains, and optional follower alignment. The configuration can be converted into a
- * CTRE Phoenix 6 {@link TalonFXConfiguration} using {@link #getTalonFXConfiguration()}.
+ * <p>This record contains the motor's CAN ID, neutral mode, sensor to mechanism ratio, feedback and feedforward gains,
+ * and optional follower alignment. The configuration can be converted into a CTRE Phoenix 6
+ * {@link TalonFXConfiguration} using {@link #getTalonFXConfiguration()}.
  *
  * @param id CAN ID and CAN bus of the motor
- * @param sensorToMechanismRatio number of radians of sensor rotation associated with 1 radian of
- *     mechanism rotation or 1 meter of mechanism movement
+ * @param sensorToMechanismRatio number of radians of sensor rotation associated with 1 radian of mechanism rotation or
+ *     1 meter of mechanism movement
  * @param neutralMode neutral behavior of the motor when no output is applied
  * @param feedforwardValues PID and feedforward gains for the motor
  * @param alignment optional alignment used when configuring the motor as a follower
@@ -36,16 +36,33 @@ public record MotorConfig(
     /**
      * Creates a motor configuration using the default neutral mode and no follower alignment.
      *
-     * <p>The default neutral mode is {@link NeutralModeValue#Coast} and the motor is configured
-     * without a follower alignment.
+     * <p>The default neutral mode is {@link NeutralModeValue#Coast} and the motor is configured without a follower
+     * alignment.
      *
      * @param id CAN ID and CAN bus of the motor
-     * @param sensorToMechanismRatio number of radians of sensor rotation associated with 1 radian of
-     *     mechanism rotation or 1 meter of mechanism movement
+     * @param sensorToMechanismRatio number of radians of sensor rotation associated with 1 radian of mechanism rotation
+     *     or 1 meter of mechanism movement
      * @param feedforwardValues PID and feedforward gains for the motor
      */
     public MotorConfig(CanId id, double sensorToMechanismRatio, FeedforwardValues feedforwardValues) {
         this(id, sensorToMechanismRatio, NeutralModeValue.Coast, feedforwardValues, Optional.empty());
+    }
+
+    /**
+     * Creates a motor configuration using no follower alignment.
+     *
+     * @param id CAN ID and CAN bus of the motor
+     * @param sensorToMechanismRatio number of radians of sensor rotation associated with 1 radian of mechanism rotation
+     *     or 1 meter of mechanism movement
+     * @param neutralMode neutral behavior of the motor when no output is applied
+     * @param feedforwardValues PID and feedforward gains for the motor
+     */
+    public MotorConfig(
+            CanId id,
+            double sensorToMechanismRatio,
+            NeutralModeValue neutralMode,
+            FeedforwardValues feedforwardValues) {
+        this(id, sensorToMechanismRatio, neutralMode, feedforwardValues, Optional.empty());
     }
 
     /**
@@ -54,8 +71,8 @@ public record MotorConfig(
      * <p>The default neutral mode is {@link NeutralModeValue#Coast}.
      *
      * @param id CAN ID and CAN bus of the motor
-     * @param sensorToMechanismRatio number of radians of sensor rotation associated with 1 radian of
-     *     mechanism rotation or 1 meter of mechanism movement
+     * @param sensorToMechanismRatio number of radians of sensor rotation associated with 1 radian of mechanism rotation
+     *     or 1 meter of mechanism movement
      * @param feedforwardValues PID and feedforward gains for the motor
      * @param alignment alignment to use when configuring the motor as a follower
      */
@@ -70,9 +87,9 @@ public record MotorConfig(
     /**
      * Creates a CTRE Phoenix 6 configuration using the values stored in this motor configuration.
      *
-     * <p>The returned configuration sets the motor's neutral mode, sensor to mechanism ratio, Slot 0
-     * PID and feedforward gains, and Motion Magic cruise velocity and acceleration (hardcoded to 100
-     * rotations per second and 100 rotations per second squared).
+     * <p>The returned configuration sets the motor's neutral mode, sensor to mechanism ratio, Slot 0 PID and
+     * feedforward gains, and Motion Magic cruise velocity and acceleration (hardcoded to 100 rotations per second and
+     * 100 rotations per second squared).
      *
      * @return a configured {@link TalonFXConfiguration}
      */
@@ -87,8 +104,7 @@ public record MotorConfig(
     }
 
     /**
-     * Creates a new motor configuration with all the values of the current one except for a different
-     * ID.
+     * Creates a new motor configuration with all the values of the current one except for a different ID.
      *
      * @param id new ID
      */
@@ -97,8 +113,8 @@ public record MotorConfig(
     }
 
     /**
-     * Creates a new motor configuration with all the values of the current one except for a different
-     * sensor to mechanism ratio.
+     * Creates a new motor configuration with all the values of the current one except for a different sensor to
+     * mechanism ratio.
      *
      * @param sensorToMechanismRatio new sensor to mechanism ratio
      */
@@ -107,8 +123,7 @@ public record MotorConfig(
     }
 
     /**
-     * Creates a new motor configuration with all the values of the current one except for a different
-     * neutral mode.
+     * Creates a new motor configuration with all the values of the current one except for a different neutral mode.
      *
      * @param neutralMode new neutral mode
      */
@@ -117,8 +132,7 @@ public record MotorConfig(
     }
 
     /**
-     * Creates a new motor configuration with all the values of the current one except for different
-     * feedforward values.
+     * Creates a new motor configuration with all the values of the current one except for different feedforward values.
      *
      * @param feedforwardValues new feedforward values
      */
@@ -127,8 +141,7 @@ public record MotorConfig(
     }
 
     /**
-     * Creates a new motor configuration with all the values of the current one except for a different
-     * alignment.
+     * Creates a new motor configuration with all the values of the current one except for a different alignment.
      *
      * @param alignment new alignment to use
      */
@@ -136,10 +149,7 @@ public record MotorConfig(
         return new MotorConfig(id, sensorToMechanismRatio, neutralMode, feedforwardValues, Optional.of(alignment));
     }
 
-    /**
-     * Creates a new motor configuration with all the values of the current one, except with no
-     * alignment.
-     */
+    /** Creates a new motor configuration with all the values of the current one, except with no alignment. */
     public MotorConfig withoutAlignment() {
         return new MotorConfig(id, sensorToMechanismRatio, neutralMode, feedforwardValues, Optional.empty());
     }

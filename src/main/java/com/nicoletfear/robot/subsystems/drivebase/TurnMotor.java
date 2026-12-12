@@ -3,6 +3,7 @@ package com.nicoletfear.robot.subsystems.drivebase;
 import static com.nicoletfear.lib.units.AngleUnit.Rotations;
 import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.module.position.AbsEncoderAngularPositionModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
@@ -18,9 +19,9 @@ import org.wpilib.math.geometry.Rotation2d;
 /**
  * Turn (azimuth) motor component of a swerve module.
  *
- * <p>Wraps an {@link AbsEncoderAngularPositionModule} in a state machine that either holds zero
- * voltage or commands an angular position setpoint. Position feedback comes from the absolute
- * encoder when it is connected, falling back to the motor's relative position otherwise.
+ * <p>Wraps an {@link AbsEncoderAngularPositionModule} in a state machine that either holds zero voltage or commands an
+ * angular position setpoint. Position feedback comes from the absolute encoder when it is connected, falling back to
+ * the motor's relative position otherwise.
  */
 final class TurnMotor extends StateMachine<TurnMotor.TurnMotorState> {
     private final AbsEncoderAngularPositionModule module;
@@ -37,6 +38,7 @@ final class TurnMotor extends StateMachine<TurnMotor.TurnMotorState> {
                 MotorIO.buildMotor(new MotorConfig(
                         name.turn(),
                         TurnMotorConstants.SENSOR_TO_MECHANISM_RATIO,
+                        NeutralModeValue.Brake,
                         TurnMotorConstants.FEEDFORWARD_VALUES)),
                 AbsEncoderIO.buildAbsEncoder(new AbsEncoderConfig(name.absEncoder(), name.offset())));
     }
@@ -69,6 +71,7 @@ final class TurnMotor extends StateMachine<TurnMotor.TurnMotorState> {
     /** Logs any desired outputs from the turn motor. */
     void logOutputs() {
         logState();
+        module.log(name);
     }
 
     /** Returns the current rotation of the turn mechanism. */
@@ -82,11 +85,12 @@ final class TurnMotor extends StateMachine<TurnMotor.TurnMotorState> {
         private static final double SENSOR_TO_MECHANISM_RATIO = 150.0 / 7.0;
 
         /** Feedforward and feedback gains for the turn motors. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.1, 0.0, 0.0, 0.1, 0.1, 0.1);
+        private static final FeedforwardValues FEEDFORWARD_VALUES =
+                new FeedforwardValues(10.0, 0.0, 0.0, 0.0, 0.0, 0.0);
 
         /**
-         * Absolute encoder offset for each turn mechanism. Use {@link SwerveModuleName#offset()}
-         * instead of referencing this directly.
+         * Absolute encoder offset for each turn mechanism. Use {@link SwerveModuleName#offset()} instead of referencing
+         * this directly.
          */
         static final HashMap<SwerveModuleName, Angle> OFFSET = new HashMap<>();
 

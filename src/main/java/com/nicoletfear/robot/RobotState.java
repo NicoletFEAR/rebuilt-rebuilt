@@ -8,11 +8,10 @@ import org.littletonrobotics.junction.Logger;
 import org.wpilib.math.geometry.Pose2d;
 
 /**
- * Holds the robot's estimated field-relative pose and the timestamp of the measurement that
- * produced it.
+ * Holds the robot's estimated field-relative pose and the timestamp of the measurement that produced it.
  *
- * <p>Instances of this class are shared between the drive subsystem (which produces odometry
- * measurements) and other consumers of the robot's pose.
+ * <p>Instances of this class are shared between the drive subsystem (which produces odometry measurements) and other
+ * consumers of the robot's pose.
  */
 public final class RobotState {
 
@@ -25,8 +24,8 @@ public final class RobotState {
     /**
      * Records an odometry measurement.
      *
-     * <p>The measurement is applied only if its timestamp is after {@link #lastTimestamp}; older
-     * measurements are ignored.
+     * <p>The measurement is applied only if its timestamp is after {@link #lastTimestamp}; older measurements are
+     * ignored.
      *
      * @param measurement the odometry measurement to record
      */

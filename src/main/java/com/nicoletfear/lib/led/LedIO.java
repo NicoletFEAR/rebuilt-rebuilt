@@ -8,9 +8,7 @@ import com.nicoletfear.lib.units.Voltage;
 import org.littletonrobotics.junction.AutoLog;
 import org.wpilib.util.Color;
 
-/**
- * Interface for communicating with an LED controller.
- */
+/** Interface for communicating with an LED controller. */
 public abstract class LedIO {
 
     /** Configuration associated with this LED controller. */
@@ -37,8 +35,8 @@ public abstract class LedIO {
     /**
      * Stores the inputs and status reported by an LED controller.
      *
-     * <p>This class is annotated with {@link AutoLog}, allowing AdvantageKit to automatically
-     * generate an {@code LedIOInputsAutoLogged} class for logging these inputs.
+     * <p>This class is annotated with {@link AutoLog}, allowing AdvantageKit to automatically generate an
+     * {@code LedIOInputsAutoLogged} class for logging these inputs.
      */
     @AutoLog
     public static class LedIOInputs {
@@ -56,9 +54,8 @@ public abstract class LedIO {
     /**
      * Updates the provided inputs with the latest LED controller data.
      *
-     * <p>This is done instead of simply returning a new inputs object so that we can reuse inputs
-     * objects, and don't have to waste time each loop period allocating a bunch of new inputs
-     * objects.
+     * <p>This is done instead of simply returning a new inputs object so that we can reuse inputs objects, and don't
+     * have to waste time each loop period allocating a bunch of new inputs objects.
      *
      * @param inputs the input object whose data will be updated
      */

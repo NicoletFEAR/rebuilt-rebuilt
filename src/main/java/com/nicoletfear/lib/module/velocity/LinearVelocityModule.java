@@ -13,10 +13,12 @@ import com.nicoletfear.lib.units.Velocity;
 /**
  * A module that controls and measures the linear velocity of a mechanism.
  *
- * <p>This module extends {@link Module} and provides functionality for setting and retrieving the
- * mechanism's linear velocity.
+ * <p>This module extends {@link Module} and provides functionality for setting and retrieving the mechanism's linear
+ * velocity.
  */
 public final class LinearVelocityModule extends Module {
+
+    private Velocity desiredVelocity = MetersPerSecond.of(0.0);
 
     /**
      * Creates a linear velocity module.
@@ -31,32 +33,33 @@ public final class LinearVelocityModule extends Module {
     /**
      * Sets the desired linear velocity of the mechanism for a known, static velocity.
      *
-     * <p>The motor may follow a motion profile to reach the velocity. Use {@code setDynamicVelocity}
-     * for velocities that change continuously.
+     * <p>The motor may follow a motion profile to reach the velocity. Use {@code setDynamicVelocity} for velocities
+     * that change continuously.
      *
-     * <p>The requested mechanism velocity is converted from meters per second to sensor angular
-     * velocity before being sent to the motor.
+     * <p>The requested mechanism velocity is converted from meters per second to sensor angular velocity before being
+     * sent to the motor.
      *
      * @param velocity desired mechanism linear velocity
      */
     public void setVelocitySetpoint(Velocity velocity) {
-        motor.setVelocitySetpoint(RadiansPerSecond.of(velocity.in(MetersPerSecond)));
+        desiredVelocity = velocity;
+        motor.setVelocitySetpoint(RadiansPerSecond.of(desiredVelocity.in(MetersPerSecond)));
     }
 
     /**
      * Sets the desired linear velocity of the mechanism for a continuously changing velocity.
      *
-     * <p>This variant is intended for velocity setpoints that change over time; the motor adjusts
-     * without the delay of a motion profile. Use {@code setVelocitySetpoint} for known static
-     * velocities.
+     * <p>This variant is intended for velocity setpoints that change over time; the motor adjusts without the delay of
+     * a motion profile. Use {@code setVelocitySetpoint} for known static velocities.
      *
-     * <p>The requested mechanism velocity is converted from meters per second to sensor angular
-     * velocity before being sent to the motor.
+     * <p>The requested mechanism velocity is converted from meters per second to sensor angular velocity before being
+     * sent to the motor.
      *
      * @param velocity desired mechanism linear velocity
      */
     public void setDynamicVelocity(Velocity velocity) {
-        motor.setDynamicVelocity(RadiansPerSecond.of(velocity.in(MetersPerSecond)));
+        desiredVelocity = velocity;
+        motor.setDynamicVelocity(RadiansPerSecond.of(desiredVelocity.in(MetersPerSecond)));
     }
 
     /**
@@ -79,5 +82,16 @@ public final class LinearVelocityModule extends Module {
      */
     public Velocity getVelocity() {
         return MetersPerSecond.of(inputs.velocity.in(RadiansPerSecond));
+    }
+
+    /**
+     * Logs the velocity and desired velocity of the module to AdvantageScope.
+     *
+     * @param key key at which to log the data
+     */
+    @Override
+    public void log(String key) {
+        getVelocity().log(key + "/Velocity");
+        desiredVelocity.log(key + "/Desired Velocity");
     }
 }

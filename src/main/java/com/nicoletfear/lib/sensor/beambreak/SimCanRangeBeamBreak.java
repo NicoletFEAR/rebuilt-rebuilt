@@ -3,9 +3,9 @@ package com.nicoletfear.lib.sensor.beambreak;
 /**
  * Simulation implementation of {@link CanRangeBeamBreak} for a CANrange beam break sensor.
  *
- * <p>This class extends {@link CanRangeBeamBreak} so that it can be used anywhere a CANrange beam
- * break sensor is expected. During simulation, the sensor is reported as disconnected because there
- * is no physical CANrange sensor connected.
+ * <p>This class extends {@link CanRangeBeamBreak} so that it can be used anywhere a CANrange beam break sensor is
+ * expected. During simulation, the sensor is reported as disconnected because there is no physical CANrange sensor
+ * connected.
  */
 public final class SimCanRangeBeamBreak extends CanRangeBeamBreak {
 
@@ -21,8 +21,8 @@ public final class SimCanRangeBeamBreak extends CanRangeBeamBreak {
     /**
      * Updates the simulated beam break sensor inputs.
      *
-     * <p>The simulated sensor is reported as disconnected because no physical CANrange sensor is
-     * present during simulation.
+     * <p>The simulated sensor is reported as disconnected because no physical CANrange sensor is present during
+     * simulation.
      *
      * @param inputs object that should be populated with the sensor's current inputs
      */

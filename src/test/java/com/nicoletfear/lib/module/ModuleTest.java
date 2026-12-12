@@ -26,6 +26,9 @@ class ModuleTest {
         String name() {
             return name;
         }
+
+        @Override
+        public void log(String key) {}
     }
 
     @Test

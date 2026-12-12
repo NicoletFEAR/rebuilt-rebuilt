@@ -1,8 +1,10 @@
 package com.nicoletfear.robot.subsystems.drivebase;
 
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
+import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.module.velocity.LinearVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
@@ -16,8 +18,8 @@ import com.nicoletfear.robot.subsystems.drivebase.Drivebase.DrivebaseConstants;
 /**
  * Drive motor component of a swerve module.
  *
- * <p>Wraps a {@link LinearVelocityModule} in a state machine that either holds zero voltage or
- * commands a linear velocity setpoint.
+ * <p>Wraps a {@link LinearVelocityModule} in a state machine that either holds zero voltage or commands a linear
+ * velocity setpoint.
  */
 final class DriveMotor extends StateMachine<DriveMotor.DriveMotorState> {
     private final LinearVelocityModule module;
@@ -34,16 +36,21 @@ final class DriveMotor extends StateMachine<DriveMotor.DriveMotorState> {
                 MotorIO.buildMotor(new MotorConfig(
                         name.drive(),
                         DriveMotorConstants.SENSOR_TO_MECHANISM_RATIO,
+                        NeutralModeValue.Brake,
                         DriveMotorConstants.FEEDFORWARD_VALUES)));
     }
 
     /** States of the drive motor. */
-    static sealed interface DriveMotorState extends State permits DriveMotorState.Off, DriveMotorState.Drive {
+    static sealed interface DriveMotorState extends State
+            permits DriveMotorState.Off, DriveMotorState.Drive, DriveMotorState.Tune {
         /** Drive motor is off (zero voltage). */
         static record Off() implements DriveMotorState {}
 
         /** Drive motor is commanded to a linear velocity setpoint. */
         static record Drive(Velocity velocity) implements DriveMotorState {}
+
+        /** Drive motor runs at the given proportion of its maximum velocity, for tuning purposes. */
+        static record Tune(double velocity) implements DriveMotorState {}
 
         /** Shared constant for the {@link Off} record to avoid unnecessary allocations. */
         static final Off OFF = new Off();
@@ -59,12 +66,15 @@ final class DriveMotor extends StateMachine<DriveMotor.DriveMotorState> {
         switch (state) {
             case DriveMotorState.Off() -> module.setVoltage(Volts.of(0.0));
             case DriveMotorState.Drive(Velocity velocity) -> module.setDynamicVelocity(velocity);
+            case DriveMotorState.Tune(double velocity) ->
+                module.setDynamicVelocity(DriveMotorConstants.MAX_VELOCITY.times(velocity));
         }
     }
 
     /** Logs any desired outputs from the drive motor. */
     void logOutputs() {
         logState();
+        module.log(name);
     }
 
     /** Returns the current position of the drive mechanism. */
@@ -78,13 +88,16 @@ final class DriveMotor extends StateMachine<DriveMotor.DriveMotorState> {
     }
 
     /** Constants for the swerve module drive motors. */
-    private static final class DriveMotorConstants {
+    static final class DriveMotorConstants {
         /** Sensor-to-mechanism ratio for the drive motors. */
         private static final double SENSOR_TO_MECHANISM_RATIO =
                 425.0 / 63.0 / DrivebaseConstants.WHEEL_RADIUS.in(Meters);
 
         /** Feedforward and feedback gains for the drive motors. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.1, 0.0, 0.0, 0.1, 0.1, 0.1);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.0, 0.0, 0.0, 0.0, 2.5, 0.0);
+
+        /** Maximum translational speed of the drive base. */
+        static final Velocity MAX_VELOCITY = MetersPerSecond.of(4.8);
 
         private DriveMotorConstants() {
             /* Keep this constructor empty. */

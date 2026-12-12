@@ -17,9 +17,9 @@ import com.nicoletfear.lib.units.Angle;
 public record AbsEncoderConfig(CanId id, Angle offset) {
 
     /**
-     * Gets the CTRE CANcoderConfiguration according to this object's fields. Sets a default
-     * discontinuity point at 1 rotation, meaning the interval of potential outputs is [0, 1).
-     * Additionally, sets the sensor direction to be counter-clockwise positive.
+     * Gets the CTRE CANcoderConfiguration according to this object's fields. Sets a default discontinuity point at 1
+     * rotation, meaning the interval of potential outputs is [0, 1). Additionally, sets the sensor direction to be
+     * counter-clockwise positive.
      *
      * @return the configuration of the CANcoder
      */

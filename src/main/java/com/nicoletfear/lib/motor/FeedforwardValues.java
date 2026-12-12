@@ -3,12 +3,11 @@ package com.nicoletfear.lib.motor;
 import com.ctre.phoenix6.configs.Slot0Configs;
 
 /**
- * Stores the feedforward and feedback gains used to configure a motor's Phoenix 6 Slot 0
- * configuration.
+ * Stores the feedforward and feedback gains used to configure a motor's Phoenix 6 Slot 0 configuration.
  *
- * <p>This record contains the PID gains ({@code p}, {@code i}, and {@code d}) along with the
- * feedforward gains ({@code s}, {@code v}, {@code a}, and {@code g}). These values can be converted
- * into a CTRE {@link Slot0Configs} object using {@link #getSlot0Configs()}. *
+ * <p>This record contains the PID gains ({@code p}, {@code i}, and {@code d}) along with the feedforward gains
+ * ({@code s}, {@code v}, {@code a}, and {@code g}). These values can be converted into a CTRE {@link Slot0Configs}
+ * object using {@link #getSlot0Configs()}. *
  *
  * @param p proportional gain
  * @param i integral gain
@@ -35,8 +34,7 @@ public record FeedforwardValues(double p, double i, double d, double s, double v
     }
 
     /**
-     * Converts these feedforward and feedback values into a CTRE Phoenix 6 {@link Slot0Configs}
-     * configuration.
+     * Converts these feedforward and feedback values into a CTRE Phoenix 6 {@link Slot0Configs} configuration.
      *
      * @return a {@link Slot0Configs} containing the configured PID and feedforward gains
      */

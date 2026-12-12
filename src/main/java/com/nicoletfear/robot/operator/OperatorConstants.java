@@ -4,8 +4,8 @@ package com.nicoletfear.robot.operator;
 public final class OperatorConstants {
 
     /**
-     * Deadband applied to the driver gamepad's axes and triggers. 0.1 is a good value because it
-     * eliminates tiny accidental brushes but still allows precise control when desired.
+     * Deadband applied to the driver gamepad's axes and triggers. 0.1 is a good value because it eliminates tiny
+     * accidental brushes but still allows precise control when desired.
      */
     public static final double DEADBAND = 0.1;
 

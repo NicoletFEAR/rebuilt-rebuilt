@@ -46,8 +46,8 @@ tasks.register('replayWatch', JavaExec) {
 wpi.java.runSimWithDebugJni = false
 
 // Simulation configuration (for example, environment variables).
-wpi.sim.addGui().defaultEnabled = System.getenv('REPLAY') == null
-wpi.sim.addDriverstation()
+wpi.sim.addGui().defaultEnabled = false
+wpi.sim.addDriverstation().defaultEnabled = true
 
 application.mainClass = robotMainClass
 

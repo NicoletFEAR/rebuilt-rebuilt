@@ -15,8 +15,7 @@ import java.util.function.Consumer;
 /**
  * A {@link MotorIO} implementation that records every command instead of touching hardware.
  *
- * <p>Tests can set {@link #inputUpdater} to populate the inputs object passed to {@link
- * #updateInputs(MotorIOInputs)}.
+ * <p>Tests can set {@link #inputUpdater} to populate the inputs object passed to {@link #updateInputs(MotorIOInputs)}.
  */
 public class FakeMotorIO extends MotorIO {
     /** Populates the inputs object during {@link #updateInputs(MotorIOInputs)}. */

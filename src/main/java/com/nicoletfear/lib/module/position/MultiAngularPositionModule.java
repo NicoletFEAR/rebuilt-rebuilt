@@ -7,12 +7,11 @@ import org.littletonrobotics.junction.Logger;
 /**
  * An angular position module that controls a leader motor and one or more follower motors.
  *
- * <p>This module extends {@link AngularPositionModule} and uses one motor as the leader while
- * configuring the provided follower motors to follow it. Follower motor inputs are also updated and
- * logged periodically.
+ * <p>This module extends {@link AngularPositionModule} and uses one motor as the leader while configuring the provided
+ * follower motors to follow it. Follower motor inputs are also updated and logged periodically.
  *
- * <p>Each follower must have an {@code alignment} value configured in its motor configuration. The
- * alignment determines how the follower should operate relative to the leader.
+ * <p>Each follower must have an {@code alignment} value configured in its motor configuration. The alignment determines
+ * how the follower should operate relative to the leader.
  */
 public final class MultiAngularPositionModule extends AngularPositionModule {
 
@@ -28,14 +27,13 @@ public final class MultiAngularPositionModule extends AngularPositionModule {
     /**
      * Creates a multi-motor angular position module.
      *
-     * <p>The provided follower motors are configured to follow the leader motor. Each follower must
-     * have an {@code alignment} value defined in its configuration.
+     * <p>The provided follower motors are configured to follow the leader motor. Each follower must have an
+     * {@code alignment} value defined in its configuration.
      *
      * @param name name used to identify and log this module
      * @param leader motor IO interface for the leader motor
      * @param followers motor IO interfaces for the follower motors
-     * @throws IllegalArgumentException if a follower does not have an {@code alignment} value
-     *     configured
+     * @throws IllegalArgumentException if a follower does not have an {@code alignment} value configured
      */
     public MultiAngularPositionModule(String name, MotorIO leader, MotorIO[] followers) {
         super(name, leader);
@@ -59,9 +57,8 @@ public final class MultiAngularPositionModule extends AngularPositionModule {
     /**
      * Updates and logs the inputs for the leader and all follower motors.
      *
-     * <p>The leader motor inputs are updated by the parent implementation. This method additionally
-     * updates each follower's inputs and logs them using the module's configured rotor-to-mechanism
-     * ratio.
+     * <p>The leader motor inputs are updated by the parent implementation. This method additionally updates each
+     * follower's inputs and logs them using the module's configured rotor-to-mechanism ratio.
      */
     @Override
     public void updateInputs() {

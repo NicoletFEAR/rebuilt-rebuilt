@@ -37,8 +37,7 @@ public abstract class AbsEncoderIO {
     }
 
     /**
-     * Creates a real CANcoder or a simulated CANcoder depending on whether the robot is being
-     * simulated or not.
+     * Creates a real CANcoder or a simulated CANcoder depending on whether the robot is being simulated or not.
      *
      * @param config configuration for the absolute encoder
      * @return the correct absolute encoder implementation
@@ -68,9 +67,8 @@ public abstract class AbsEncoderIO {
     /**
      * Updates the provided inputs with the latest absolute encoder data.
      *
-     * <p>This is done instead of simply returning a new inputs object so that we can reuse inputs
-     * objects, and don't have to waste time each loop period allocating a bunch of new inputs
-     * objects.
+     * <p>This is done instead of simply returning a new inputs object so that we can reuse inputs objects, and don't
+     * have to waste time each loop period allocating a bunch of new inputs objects.
      *
      * @param inputs the input object whose data will be updated
      */

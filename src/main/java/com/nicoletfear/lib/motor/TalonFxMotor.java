@@ -35,9 +35,9 @@ import org.wpilib.units.measure.Temperature;
 /**
  * Real hardware implementation of {@link MotorIO} for a CTRE TalonFX motor controller.
  *
- * <p>This class provides an interface between the library's motor abstraction and a physical
- * TalonFX. It handles retrieving motor status information, configuring follower motors, and
- * controlling the motor using position, velocity, and voltage control modes.
+ * <p>This class provides an interface between the library's motor abstraction and a physical TalonFX. It handles
+ * retrieving motor status information, configuring follower motors, and controlling the motor using position, velocity,
+ * and voltage control modes.
  *
  * <p>Motor status signals are updated at 100 Hz and are optimized for reduced CAN bus utilization.
  */
@@ -84,16 +84,16 @@ public class TalonFxMotor extends MotorIO {
     private final VoltageOut voltageControl = new VoltageOut(Volts.raw(0.0));
 
     /** CTRE position control request. */
-    private final PositionVoltage positionControl = new PositionVoltage(Radians.raw(0.0));
+    private final PositionVoltage positionControl = new PositionVoltage(Radians.raw(0.0)).withSlot(0);
 
     /** CTRE velocity control request. */
-    private final VelocityVoltage velocityControl = new VelocityVoltage(RadiansPerSecond.raw(0.0));
+    private final VelocityVoltage velocityControl = new VelocityVoltage(RadiansPerSecond.raw(0.0)).withSlot(0);
 
     /**
      * Creates a real TalonFX motor using the provided configuration.
      *
-     * <p>The TalonFX is initialized using the CAN ID, CAN bus, neutral mode, and Slot 0 configuration
-     * specified by the {@link MotorConfig}.
+     * <p>The TalonFX is initialized using the CAN ID, CAN bus, neutral mode, and Slot 0 configuration specified by the
+     * {@link MotorConfig}.
      *
      * <p>The motor's status signals are configured to update at 100 Hz.
      *
@@ -127,8 +127,8 @@ public class TalonFxMotor extends MotorIO {
     /**
      * Updates the provided inputs with the motor's current status.
      *
-     * <p>The motor's status signals are refreshed and their values are copied into the provided
-     * {@link MotorIOInputs} object.
+     * <p>The motor's status signals are refreshed and their values are copied into the provided {@link MotorIOInputs}
+     * object.
      *
      * @param inputs object to populate with the motor's current inputs
      */
@@ -157,8 +157,8 @@ public class TalonFxMotor extends MotorIO {
     }
 
     /**
-     * Sets the desired rotor position using CTRE Motion Magic position control. This is best for
-     * optimizing the path to a known, static setpoint.
+     * Sets the desired rotor position using CTRE Motion Magic position control. This is best for optimizing the path to
+     * a known, static setpoint.
      *
      * @param position desired rotor position
      */
@@ -168,8 +168,8 @@ public class TalonFxMotor extends MotorIO {
     }
 
     /**
-     * Sets the desired rotor position using a simple PositionVoltage control. This is better for
-     * moving setpoints because the position will adjust without the delay of a Motion Magic profile.
+     * Sets the desired rotor position using a simple PositionVoltage control. This is better for moving setpoints
+     * because the position will adjust without the delay of a Motion Magic profile.
      *
      * @param position desired rotor position
      */
@@ -179,8 +179,8 @@ public class TalonFxMotor extends MotorIO {
     }
 
     /**
-     * Sets the desired rotor angular velocity using CTRE Motion Magic velocity control. This is best
-     * for optimizing the path to a known, static velocity.
+     * Sets the desired rotor angular velocity using CTRE Motion Magic velocity control. This is best for optimizing the
+     * path to a known, static velocity.
      *
      * @param velocity desired rotor angular velocity
      */
@@ -190,9 +190,8 @@ public class TalonFxMotor extends MotorIO {
     }
 
     /**
-     * Sets the desired rotor angular velocity using a simple VelocityVoltage control. This is better
-     * for moving setpoints because the position will adjust without the delay of a Motion Magic
-     * profile.
+     * Sets the desired rotor angular velocity using a simple VelocityVoltage control. This is better for moving
+     * setpoints because the position will adjust without the delay of a Motion Magic profile.
      *
      * @param velocity desired rotor angular velocity
      */
@@ -202,8 +201,8 @@ public class TalonFxMotor extends MotorIO {
     }
 
     /**
-     * Sets the voltage output of the motor, and then clamps it to be between within the voltage
-     * limits of {@link DeviceConstants}.
+     * Sets the voltage output of the motor, and then clamps it to be between within the voltage limits of
+     * {@link DeviceConstants}.
      *
      * @param voltage voltage to apply to the motor
      */
@@ -215,8 +214,8 @@ public class TalonFxMotor extends MotorIO {
     }
 
     /**
-     * Sets the motor's built-in relative encoder to the position, typically used on start-up to match
-     * an absolute encoder.
+     * Sets the motor's built-in relative encoder to the position, typically used on start-up to match an absolute
+     * encoder.
      *
      * @param position position to which to set the relative encoder
      */

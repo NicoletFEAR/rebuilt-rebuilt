@@ -15,8 +15,8 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
 /**
  * Intake wheels.
  *
- * <p>The wheels are driven by an {@link AngularVelocityModule}; each state maps to either zero
- * voltage or a velocity setpoint defined in {@link WheelConstants}.
+ * <p>The wheels are driven by an {@link AngularVelocityModule}; each state maps to either zero voltage or a velocity
+ * setpoint defined in {@link WheelConstants}.
  */
 final class Wheels extends StateMachine<Wheels.WheelState> {
     private final AngularVelocityModule module;
@@ -33,11 +33,34 @@ final class Wheels extends StateMachine<Wheels.WheelState> {
     }
 
     /** States of the wheels. */
-    enum WheelState implements State {
-        OFF,
-        JOSTLE,
-        INTAKE,
-        EXTAKE,
+    static sealed interface WheelState extends State
+            permits WheelState.Off, WheelState.Jostle, WheelState.Intake, WheelState.Extake, WheelState.Tune {
+        /** Wheels are off. */
+        static record Off() implements WheelState {}
+
+        /** Wheels are going at the right speed to jostle the balls while launching. */
+        static record Jostle() implements WheelState {}
+
+        /** Wheels are spinning to intake balls. */
+        static record Intake() implements WheelState {}
+
+        /** Wheels are spinning to extake balls. */
+        static record Extake() implements WheelState {}
+
+        /** Wheels spin at the given velocity (as a proportion of maximum velocity) for tuning purposes. */
+        static record Tune(double velocity) implements WheelState {}
+
+        /** Shared constant for the {@link Off} record to avoid unnecessary allocations. */
+        static final Off OFF = new Off();
+
+        /** Shared constant for the {@link Jostle} record to avoid unnecessary allocations. */
+        static final Jostle JOSTLE = new Jostle();
+
+        /** Shared constant for the {@link Intake} record to avoid unnecessary allocations. */
+        static final Intake INTAKE = new Intake();
+
+        /** Shared constant for the {@link Extake} record to avoid unnecessary allocations. */
+        static final Extake EXTAKE = new Extake();
     }
 
     /** Updates the motor inputs. */
@@ -48,26 +71,32 @@ final class Wheels extends StateMachine<Wheels.WheelState> {
     /** Applies the behavior for the current state. */
     void execute() {
         switch (state) {
-            case OFF -> module.setVoltage(Volts.of(0.0));
-            case JOSTLE -> module.setVelocitySetpoint(WheelConstants.JOSTLE_VELOCITY);
-            case INTAKE -> module.setVelocitySetpoint(WheelConstants.INTAKE_VELOCITY);
-            case EXTAKE -> module.setVelocitySetpoint(WheelConstants.EXTAKE_VELOCITY);
+            case WheelState.Off() -> module.setVoltage(Volts.of(0.0));
+            case WheelState.Jostle() -> module.setVelocitySetpoint(WheelConstants.JOSTLE_VELOCITY);
+            case WheelState.Intake() -> module.setVelocitySetpoint(WheelConstants.INTAKE_VELOCITY);
+            case WheelState.Extake() -> module.setVelocitySetpoint(WheelConstants.EXTAKE_VELOCITY);
+            case WheelState.Tune(double velocity) ->
+                module.setDynamicVelocity(WheelConstants.MAX_VELOCITY.times(velocity));
         }
     }
 
     /** Logs any desired outputs from the wheels. */
     void logOutputs() {
         logState();
+        module.log(name);
     }
 
     /** Constants for the intake wheels. */
     private static final class WheelConstants {
 
         /** Feedforward and feedback gains for the wheel motor. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.1, 0.0, 0.0, 0.1, 0.1, 0.1);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.0, 0.0, 0.0, 0.0, 2.5, 0.0);
 
         /** Sensor-to-mechanism ratio for the wheels. */
         private static final double ROTOR_TO_MECHANISM_RATIO = 0.6;
+
+        /** Maximum angular velocity of the wheels. */
+        private static final AngularVelocity MAX_VELOCITY = RadiansPerSecond.of(Math.PI * 100.0);
 
         /** Velocity commanded in the {@link WheelState#JOSTLE} state. */
         private static final AngularVelocity JOSTLE_VELOCITY = RadiansPerSecond.of(Math.PI * 15.0);

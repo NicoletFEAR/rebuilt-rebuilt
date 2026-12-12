@@ -14,8 +14,7 @@ public class Timestamp {
     }
 
     /**
-     * Logs the timestamp's value in seconds to {@code key}/Value, and the unit (always seconds) to
-     * {@code key}/Unit.
+     * Logs the timestamp's value in seconds to {@code key}/Value, and the unit (always seconds) to {@code key}/Unit.
      *
      * @param key the key at which to log the timestamp
      */

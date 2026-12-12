@@ -16,9 +16,8 @@ import org.wpilib.units.measure.AngularVelocity;
 /**
  * Real hardware implementation of {@link AbsEncoderIO} using a CTRE CANcoder.
  *
- * <p>This class provides an interface between the library's absolute encoder abstraction and a
- * physical CANcoder. The position and velocity signals are updated at 100 Hz, and CAN bus
- * utilization is optimized.
+ * <p>This class provides an interface between the library's absolute encoder abstraction and a physical CANcoder. The
+ * position and velocity signals are updated at 100 Hz, and CAN bus utilization is optimized.
  */
 public class CanCoder extends AbsEncoderIO {
     private final CANcoder absEncoder;

@@ -10,8 +10,8 @@ import org.littletonrobotics.junction.Logger;
  *
  * <p>This class provides common functionality for motor control and input updates.
  *
- * <p>Specific module types, such as position and velocity modules, extend this class to add
- * functionality for controlling a particular type of mechanism.
+ * <p>Specific module types, such as position and velocity modules, extend this class to add functionality for
+ * controlling a particular type of mechanism.
  */
 public abstract class Module {
 
@@ -25,8 +25,8 @@ public abstract class Module {
     protected final String name;
 
     /**
-     * Creates a module using the provided motor and configuration, then updates inputs
-     * so that subclass constructors can depend on the motor's initial inputs.
+     * Creates a module using the provided motor and configuration, then updates inputs so that subclass constructors
+     * can depend on the motor's initial inputs.
      *
      * @param name name used to identify and log this module
      * @param motor interface used to communicate with the motor
@@ -40,8 +40,7 @@ public abstract class Module {
     /**
      * Updates the motor inputs and logs the current state of the module.
      *
-     * <p>The motor inputs are updated through the {@link MotorIO} interface and then sent to the
-     * AdvantageKit logger.
+     * <p>The motor inputs are updated through the {@link MotorIO} interface and then sent to the AdvantageKit logger.
      */
     public void updateInputs() {
         motor.updateInputs(inputs);
@@ -56,4 +55,11 @@ public abstract class Module {
     public void setVoltage(Voltage voltage) {
         motor.setVoltage(voltage);
     }
+
+    /**
+     * Logs useful data from the module, like desired velocity or desired position.
+     *
+     * @param key key at which to log the data
+     */
+    public abstract void log(String key);
 }

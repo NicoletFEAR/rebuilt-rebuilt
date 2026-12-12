@@ -27,8 +27,8 @@ public class Candle extends LedIO {
     private final SolidColor statusColorControl;
 
     /**
-     * Creates a CANdle object based on the provided configuration. Status signals are set to update
-     * at 100 Hz and optimized for reduced CAN bus utilization.
+     * Creates a CANdle object based on the provided configuration. Status signals are set to update at 100 Hz and
+     * optimized for reduced CAN bus utilization.
      *
      * @param config configuration for the CANdle
      */

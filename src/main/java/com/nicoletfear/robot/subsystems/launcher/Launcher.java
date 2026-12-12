@@ -2,6 +2,8 @@ package com.nicoletfear.robot.subsystems.launcher;
 
 import com.nicoletfear.lib.statemachine.State;
 import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.units.Angle;
+import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.launcher.Flywheels.FlywheelState;
 import com.nicoletfear.robot.subsystems.launcher.Hood.HoodState;
 import com.nicoletfear.robot.subsystems.launcher.Indexer.IndexerState;
@@ -9,9 +11,9 @@ import com.nicoletfear.robot.subsystems.launcher.Indexer.IndexerState;
 /**
  * Launcher subsystem: two flywheel motors, an indexer, and a hood.
  *
- * <p>Each launcher state maps to a set of flywheel, indexer, and hood states; see {@link
- * #execute()} for the current mapping. The right flywheel motor is configured as a follower of the
- * left flywheel motor (with the alignment taken from the follower's configuration).
+ * <p>Each launcher state maps to a set of flywheel, indexer, and hood states; see {@link #execute()} for the current
+ * mapping. The right flywheel motor is configured as a follower of the left flywheel motor (with the alignment taken
+ * from the follower's configuration).
  */
 public final class Launcher extends StateMachine<Launcher.LauncherState> {
     private final Flywheels flywheels = new Flywheels();
@@ -29,6 +31,7 @@ public final class Launcher extends StateMachine<Launcher.LauncherState> {
                     LauncherState.Idle,
                     LauncherState.Launch,
                     LauncherState.Extake,
+                    LauncherState.Tune,
                     TransitionalLauncherState {
 
         /** Launcher is off; flywheels, indexer, and hood receive zero voltage. */
@@ -38,10 +41,17 @@ public final class Launcher extends StateMachine<Launcher.LauncherState> {
         static record Idle() implements LauncherState {}
 
         /** Flywheels and hood are set up to launch, and the indexer feeds game pieces. */
-        static record Launch(LaunchParameters parameters) implements LauncherState {}
+        static record Launch(AngularVelocity flywheelVelocity, Angle hoodAngle) implements LauncherState {}
 
         /** Flywheels idle, indexer runs in reverse, and the hood is off. */
         static record Extake() implements LauncherState {}
+
+        /**
+         * Sets flywheels and indexer to the given velocities (as a proportion of their maximum velocities) and sets the
+         * hood to the given angle, for tuning purposes.
+         */
+        static record Tune(double flywheelVelocity, Angle hoodPosition, double indexerVelocity)
+                implements LauncherState {}
 
         /** Shared constant for the {@link Off} record to avoid unnecessary allocations. */
         static final Off OFF = new Off();
@@ -57,7 +67,7 @@ public final class Launcher extends StateMachine<Launcher.LauncherState> {
     private static sealed interface TransitionalLauncherState extends LauncherState
             permits TransitionalLauncherState.SpinUp {
         /** Flywheels and hood are set to launch, and the indexer waits for them to be ready. */
-        static record SpinUp(LaunchParameters parameters) implements TransitionalLauncherState {}
+        static record SpinUp(AngularVelocity flywheelVelocity, Angle hoodAngle) implements TransitionalLauncherState {}
     }
 
     /** Updates the inputs from the devices associated with the launcher. */
@@ -69,8 +79,9 @@ public final class Launcher extends StateMachine<Launcher.LauncherState> {
 
     /** Determines actual launcher state, then sets the states of the flywheels, indexer, and hood. */
     public void applyState() {
-        if (state instanceof LauncherState.Launch(LaunchParameters parameters) && !isReadyToLaunch()) {
-            state = new TransitionalLauncherState.SpinUp(parameters);
+        if (state instanceof LauncherState.Launch(AngularVelocity flywheelVelocity, Angle hoodAngle)
+                && !isReadyToLaunch()) {
+            state = new TransitionalLauncherState.SpinUp(flywheelVelocity, hoodAngle);
         }
 
         switch (state) {
@@ -86,10 +97,10 @@ public final class Launcher extends StateMachine<Launcher.LauncherState> {
                 hood.setState(HoodState.OFF);
             }
 
-            case LauncherState.Launch(LaunchParameters parameters) -> {
-                flywheels.setState(new FlywheelState.Launch(parameters.flywheelVelocity()));
+            case LauncherState.Launch(AngularVelocity flywheelVelocity, Angle hoodAngle) -> {
+                flywheels.setState(new FlywheelState.Launch(flywheelVelocity));
                 indexer.setState(IndexerState.INDEX);
-                hood.setState(new HoodState.HoldPosition(parameters.hoodAngle()));
+                hood.setState(new HoodState.HoldPosition(hoodAngle));
             }
 
             case LauncherState.Extake() -> {
@@ -98,10 +109,16 @@ public final class Launcher extends StateMachine<Launcher.LauncherState> {
                 hood.setState(HoodState.OFF);
             }
 
-            case TransitionalLauncherState.SpinUp(LaunchParameters parameters) -> {
-                flywheels.setState(new FlywheelState.Launch(parameters.flywheelVelocity()));
+            case LauncherState.Tune(double flywheelVelocity, Angle hoodAngle, double indexerVelocity) -> {
+                flywheels.setState(new FlywheelState.Tune(flywheelVelocity));
+                hood.setState(new HoodState.HoldPosition(hoodAngle));
+                indexer.setState(new IndexerState.Tune(indexerVelocity));
+            }
+
+            case TransitionalLauncherState.SpinUp(AngularVelocity flywheelVelocity, Angle hoodAngle) -> {
+                flywheels.setState(new FlywheelState.Launch(flywheelVelocity));
                 indexer.setState(IndexerState.OFF);
-                hood.setState(new HoodState.HoldPosition(parameters.hoodAngle()));
+                hood.setState(new HoodState.HoldPosition(hoodAngle));
             }
         }
     }
@@ -121,10 +138,7 @@ public final class Launcher extends StateMachine<Launcher.LauncherState> {
         hood.logOutputs();
     }
 
-    /**
-     * Returns whether the flywheels are at the launch velocity and the hood is at the launch
-     * position.
-     */
+    /** Returns whether the flywheels are at the launch velocity and the hood is at the launch position. */
     private boolean isReadyToLaunch() {
         return flywheels.isAtLaunchVelocity() && hood.isAtLaunchPosition();
     }

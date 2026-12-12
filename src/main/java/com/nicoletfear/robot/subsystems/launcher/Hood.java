@@ -18,9 +18,8 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
 /**
  * Launcher hood that adjusts the launch angle.
  *
- * <p>The hood angle is controlled by an angular position module whose feedback comes from an
- * absolute encoder (falling back to the motor's relative position when the encoder is
- * disconnected).
+ * <p>The hood angle is controlled by an angular position module whose feedback comes from an absolute encoder (falling
+ * back to the motor's relative position when the encoder is disconnected).
  */
 final class Hood extends StateMachine<Hood.HoodState> {
     private final AbsEncoderAngularPositionModule module;
@@ -63,12 +62,12 @@ final class Hood extends StateMachine<Hood.HoodState> {
     /** Logs any desired outputs from the hood. */
     void logOutputs() {
         logState();
+        module.log(name);
     }
 
     /**
-     * Returns whether the hood is in the {@link HoodState.HoldPosition} state and the measured angle
-     * is within {@link ToleranceConstants#ANGULAR_POSITION_SETPOINT_TOLERANCE} of the commanded
-     * angle.
+     * Returns whether the hood is in the {@link HoodState.HoldPosition} state and the measured angle is within
+     * {@link ToleranceConstants#ANGULAR_POSITION_SETPOINT_TOLERANCE} of the commanded angle.
      */
     boolean isAtLaunchPosition() {
         return switch (state) {

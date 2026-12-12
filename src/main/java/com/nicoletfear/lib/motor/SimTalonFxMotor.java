@@ -15,15 +15,13 @@ import org.wpilib.system.RobotController;
 import org.wpilib.system.Timer;
 
 /**
- * Simulation implementation of {@link MotorIO} that models a TalonFX motor using WPILib's {@link
- * DCMotorSim}.
+ * Simulation implementation of {@link MotorIO} that models a TalonFX motor using WPILib's {@link DCMotorSim}.
  *
- * <p>This class extends {@link TalonFxMotor} so that the simulated motor uses the same TalonFX
- * interface and control methods as a real motor. The motor's physical behavior is simulated using
- * the Kraken X60's {@link DCMotor} model.
+ * <p>This class extends {@link TalonFxMotor} so that the simulated motor uses the same TalonFX interface and control
+ * methods as a real motor. The motor's physical behavior is simulated using the Kraken X60's {@link DCMotor} model.
  *
- * <p>The simulation uses the configured feedforward values and the robot's current battery voltage
- * to calculate the motor's simulated position, velocity, and acceleration.
+ * <p>The simulation uses the configured feedforward values and the robot's current battery voltage to calculate the
+ * motor's simulated position, velocity, and acceleration.
  */
 public final class SimTalonFxMotor extends TalonFxMotor {
 
@@ -32,16 +30,16 @@ public final class SimTalonFxMotor extends TalonFxMotor {
     private double lastUpdateTimestamp = 0.0;
 
     /**
-     * Creates a simulated TalonFX motor using the provided configuration, in the same way a real
-     * motor would be created.
+     * Creates a simulated TalonFX motor using the provided configuration, in the same way a real motor would be
+     * created.
      *
      * @param config configuration for the motor
      */
     public SimTalonFxMotor(MotorConfig config) {
         super(config);
-        FeedforwardValues feedforwardValues = this.config.feedforwardValues();
         motorModel = new DCMotorSim(
-                Models.singleJointedArmFromSysId(feedforwardValues.v(), feedforwardValues.a()),
+                Models.singleJointedArmFromPhysicalConstants(
+                        DCMotor.getKrakenX60(1), 0.004, this.config.sensorToMechanismRatio()),
                 DCMotor.getKrakenX60(1));
         motorSim = motor.getSimState();
     }
@@ -49,9 +47,9 @@ public final class SimTalonFxMotor extends TalonFxMotor {
     /**
      * * Updates the simulated motor and the provided motor inputs.
      *
-     * <p>The simulation uses the robot battery voltage and the voltage being commanded by the TalonFX
-     * to update the motor's position and velocity.The resulting simulated values are then written
-     * back to the TalonFX simulation state before the motor inputs are updated.
+     * <p>The simulation uses the robot battery voltage and the voltage being commanded by the TalonFX to update the
+     * motor's position and velocity.The resulting simulated values are then written back to the TalonFX simulation
+     * state before the motor inputs are updated.
      *
      * @param inputs object to populate with the motor's current simulated inputs
      */

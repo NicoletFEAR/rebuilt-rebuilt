@@ -14,8 +14,8 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
 /**
  * Intake arm that extends and retracts the intake.
  *
- * <p>The arm is a linear mechanism whose position is commanded with a position setpoint; see {@link
- * #execute()} for the positions commanded by each state.
+ * <p>The arm is a linear mechanism whose position is commanded with a position setpoint; see {@link #execute()} for the
+ * positions commanded by each state.
  */
 final class Arm extends StateMachine<Arm.ArmState> {
     private final LinearPositionModule module;
@@ -32,9 +32,21 @@ final class Arm extends StateMachine<Arm.ArmState> {
     }
 
     /** States of the arm. */
-    enum ArmState implements State {
-        RETRACT,
-        DEPLOY,
+    static sealed interface ArmState extends State permits ArmState.Retract, ArmState.Deploy, ArmState.Tune {
+        /** Pull the intake back into the robot. */
+        static record Retract() implements ArmState {}
+
+        /** Send the intake out to pick up balls. */
+        static record Deploy() implements ArmState {}
+
+        /** Set the intake to the given distance, for tuning purposes. */
+        static record Tune(Distance distance) implements ArmState {}
+
+        /** Shared constant for the {@link Retract} record to avoid unnecessary allocations. */
+        static final Retract RETRACT = new Retract();
+
+        /** Shared constant for the {@link Deploy} record to avoid unnecessary allocations. */
+        static final Deploy DEPLOY = new Deploy();
     }
 
     /** Updates the motor inputs. */
@@ -45,14 +57,16 @@ final class Arm extends StateMachine<Arm.ArmState> {
     /** Applies the behavior for the current state. */
     void execute() {
         switch (state) {
-            case RETRACT -> module.setPositionSetpoint(Meters.of(0.0));
-            case DEPLOY -> module.setPositionSetpoint(ArmConstants.DEPLOY_DISTANCE);
+            case ArmState.Retract() -> module.setPositionSetpoint(Meters.of(0.0));
+            case ArmState.Deploy() -> module.setPositionSetpoint(ArmConstants.DEPLOY_DISTANCE);
+            case ArmState.Tune(Distance distance) -> module.setDynamicPosition(distance);
         }
     }
 
     /** Logs any desired outputs from the arm. */
     void logOutputs() {
         logState();
+        module.log(name);
     }
 
     /** Constants for the intake arm. */

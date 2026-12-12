@@ -3,8 +3,8 @@ package com.nicoletfear.lib.sensor.beambreak;
 /**
  * Simulation implementation of {@link DigitalInputBeamBreak} for a beam break sensor.
  *
- * <p>This class extends {@link DigitalInputBeamBreak} so that it can be used anywhere a normal beam
- * break sensor is expected. During simulation, the sensor is reported as disconnected.
+ * <p>This class extends {@link DigitalInputBeamBreak} so that it can be used anywhere a normal beam break sensor is
+ * expected. During simulation, the sensor is reported as disconnected.
  */
 public final class SimDigitalInputBeamBreak extends DigitalInputBeamBreak {
 
@@ -20,8 +20,8 @@ public final class SimDigitalInputBeamBreak extends DigitalInputBeamBreak {
     /**
      * Updates the simulated beam break sensor inputs.
      *
-     * <p>The simulated sensor is reported as disconnected because no physical beam break sensor is
-     * connected during simulation.
+     * <p>The simulated sensor is reported as disconnected because no physical beam break sensor is connected during
+     * simulation.
      *
      * @param inputs object that should be populated with the sensor's current inputs
      */
