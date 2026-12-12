@@ -30,7 +30,7 @@ final class Hood extends StateMachine<Hood.HoodState> {
         module = new AbsEncoderAngularPositionModule(
                 name,
                 MotorIO.buildMotor(new MotorConfig(
-                        DeviceIds.HOOD, HoodConstants.SENSOR_TO_MECHANISM_RATIO, HoodConstants.FEEDFORWARD_VALUES)),
+                        DeviceIds.HOOD, 1.0, HoodConstants.SENSOR_TO_MECHANISM_RATIO, HoodConstants.FEEDFORWARD_VALUES)),
                 AbsEncoderIO.buildAbsEncoder(new AbsEncoderConfig(DeviceIds.HOOD_ENCODER, HoodConstants.HOOD_OFFSET)));
     }
 

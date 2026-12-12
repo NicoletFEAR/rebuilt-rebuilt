@@ -39,7 +39,7 @@ class MotorConfigTest {
 
     @Test
     void withIdOnlyChangesId() {
-        MotorConfig original = new MotorConfig(ID, 2.0, NeutralModeValue.Brake, FEEDFORWARD, Optional.empty());
+        MotorConfig original = new MotorConfig(ID, 2.0, 1.0, NeutralModeValue.Brake, FEEDFORWARD, Optional.empty());
         CanId newId = TestConfigs.canId(9);
 
         MotorConfig changed = original.withId(newId);
@@ -53,7 +53,7 @@ class MotorConfigTest {
 
     @Test
     void withSensorToMechanismRatioOnlyChangesRatio() {
-        MotorConfig original = new MotorConfig(ID, 2.0, NeutralModeValue.Brake, FEEDFORWARD, Optional.empty());
+        MotorConfig original = new MotorConfig(ID, 2.0, 1.0, NeutralModeValue.Brake, FEEDFORWARD, Optional.empty());
 
         MotorConfig changed = original.withSensorToMechanismRatio(3.5);
 
@@ -112,7 +112,7 @@ class MotorConfigTest {
 
     @Test
     void convertsToTalonFxConfiguration() {
-        MotorConfig config = new MotorConfig(ID, 2.5, NeutralModeValue.Brake, FEEDFORWARD, Optional.empty());
+        MotorConfig config = new MotorConfig(ID, 2.5, 1.0, NeutralModeValue.Brake, FEEDFORWARD, Optional.empty());
 
         TalonFXConfiguration ctreConfig = config.getTalonFXConfiguration();
 

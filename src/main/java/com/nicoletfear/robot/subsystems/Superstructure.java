@@ -24,8 +24,8 @@ import com.nicoletfear.robot.subsystems.launcher.Launcher.LauncherState;
  */
 public final class Superstructure extends StateMachine<Superstructure.SuperState> {
     private final Drivebase drivebase;
-    private final Launcher launcher = new Launcher();
     private final Intake intake = new Intake();
+    private final Launcher launcher = new Launcher();
 
     /**
      * Creates the superstructure.
@@ -50,10 +50,10 @@ public final class Superstructure extends StateMachine<Superstructure.SuperState
         /** Robot is disabled; drive and launcher are off, intake arm is deployed. */
         public record Stopped() implements SuperState {}
 
-        /** Drive teleop with the launcher idle and the intake deployed. */
+        /** Drive teleop with the intake deployed and the launcher idle. */
         public record Operate(DriveParameters driveParameters) implements SuperState {}
 
-        /** Drive teleop with the launcher idling (flywheels at idle speed) and the intake running. */
+        /** Drive teleop with the intake running and the launcher idle. */
         public record Intake(DriveParameters driveParameters) implements SuperState {}
 
         /** Drive teleop and fire the launcher (spinning up first until ready). */
@@ -91,20 +91,20 @@ public final class Superstructure extends StateMachine<Superstructure.SuperState
         switch (state) {
             case SuperState.Stopped() -> {
                 drivebase.setState(DrivebaseState.OFF);
-                launcher.setState(LauncherState.OFF);
                 intake.setState(IntakeState.RETRACT);
+                launcher.setState(LauncherState.OFF);
             }
 
             case SuperState.Operate(DriveParameters driveParameters) -> {
                 drivebase.setState(new DrivebaseState.Drive(driveParameters));
-                launcher.setState(LauncherState.IDLE);
                 intake.setState(IntakeState.RETRACT);
+                launcher.setState(LauncherState.IDLE);
             }
 
             case SuperState.Intake(DriveParameters driveParameters) -> {
                 drivebase.setState(new DrivebaseState.Drive(driveParameters));
-                launcher.setState(LauncherState.IDLE);
                 intake.setState(IntakeState.DEPLOY);
+                launcher.setState(LauncherState.IDLE);
             }
 
             case SuperState.Launch(DriveParameters driveParameters) -> {

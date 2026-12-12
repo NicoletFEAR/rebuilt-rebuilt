@@ -37,7 +37,8 @@ final class TurnMotor extends StateMachine<TurnMotor.TurnMotorState> {
                 this.name,
                 MotorIO.buildMotor(new MotorConfig(
                         name.turn(),
-                        TurnMotorConstants.SENSOR_TO_MECHANISM_RATIO,
+                        1.0,
+                        TurnMotorConstants.ROTOR_TO_SENSOR_RATIO,
                         NeutralModeValue.Brake,
                         TurnMotorConstants.FEEDFORWARD_VALUES)),
                 AbsEncoderIO.buildAbsEncoder(new AbsEncoderConfig(name.absEncoder(), name.offset())));
@@ -82,7 +83,7 @@ final class TurnMotor extends StateMachine<TurnMotor.TurnMotorState> {
     /** Constants for the swerve module turn motors. */
     static final class TurnMotorConstants {
         /** Sensor-to-mechanism ratio for the turn motors. */
-        private static final double SENSOR_TO_MECHANISM_RATIO = 150.0 / 7.0;
+        private static final double ROTOR_TO_SENSOR_RATIO = 150.0 / 7.0;
 
         /** Feedforward and feedback gains for the turn motors. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
