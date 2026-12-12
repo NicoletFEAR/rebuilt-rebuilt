@@ -9,8 +9,8 @@ import com.nicoletfear.lib.module.velocity.LinearVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.State;
+import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.Distance;
 import com.nicoletfear.lib.units.Velocity;
 import com.nicoletfear.robot.subsystems.drivebase.Drivebase.DrivebaseConstants;
@@ -30,7 +30,7 @@ final class DriveMotor extends StateMachine<DriveMotor.DriveMotorState> {
      * @param name which swerve module this drive motor is associated with
      */
     DriveMotor(SwerveModuleName name) {
-        super("Drive/" + name + "/Drive", DriveMotorState.OFF);
+        super("Drivebase/" + name + "/Drive", DriveMotorState.OFF);
         module = new LinearVelocityModule(
                 this.name,
                 MotorIO.buildMotor(new MotorConfig(
@@ -57,12 +57,14 @@ final class DriveMotor extends StateMachine<DriveMotor.DriveMotorState> {
     }
 
     /** Updates the motor inputs. */
-    void updateInputs() {
+    @Override
+    protected void updateInputs() {
         module.updateInputs();
     }
 
     /** Applies the behavior for the current state. */
-    void execute() {
+    @Override
+    protected void execute() {
         switch (state) {
             case DriveMotorState.Off() -> module.setVoltage(Volts.of(0.0));
             case DriveMotorState.Drive(Velocity velocity) -> module.setDynamicVelocity(velocity);
@@ -72,9 +74,10 @@ final class DriveMotor extends StateMachine<DriveMotor.DriveMotorState> {
     }
 
     /** Logs any desired outputs from the drive motor. */
-    void logOutputs() {
+    @Override
+    protected void logOutputs() {
         logState();
-        module.log(name);
+        module.log();
     }
 
     /** Returns the current position of the drive mechanism. */

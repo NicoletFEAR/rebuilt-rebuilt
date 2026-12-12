@@ -79,14 +79,10 @@ public class AngularPositionModule extends Module {
         return getPosition().toRotation();
     }
 
-    /**
-     * Logs the position and desired position of the module to AdvantageScope.
-     *
-     * @param key key at which to log the data
-     */
+    /** Logs the position and desired position of the module to AdvantageScope. */
     @Override
-    public void log(String key) {
-        getPosition().log(key + "/Position");
-        desiredPosition.log(key + "/Desired Position");
+    public void log() {
+        getPosition().log(name + "/Position");
+        desiredPosition.log(name + "/Desired Position");
     }
 }

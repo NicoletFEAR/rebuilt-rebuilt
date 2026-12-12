@@ -1,4 +1,4 @@
-package com.nicoletfear.lib.statemachine;
+package com.nicoletfear.lib.system;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;

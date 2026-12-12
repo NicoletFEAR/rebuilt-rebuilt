@@ -7,8 +7,8 @@ import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.State;
+import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 
@@ -64,12 +64,14 @@ final class Wheels extends StateMachine<Wheels.WheelState> {
     }
 
     /** Updates the motor inputs. */
-    void updateInputs() {
+    @Override
+    protected void updateInputs() {
         module.updateInputs();
     }
 
     /** Applies the behavior for the current state. */
-    void execute() {
+    @Override
+    protected void execute() {
         switch (state) {
             case WheelState.Off() -> module.setVoltage(Volts.of(0.0));
             case WheelState.Jostle() -> module.setVelocitySetpoint(WheelConstants.JOSTLE_VELOCITY);
@@ -81,9 +83,10 @@ final class Wheels extends StateMachine<Wheels.WheelState> {
     }
 
     /** Logs any desired outputs from the wheels. */
-    void logOutputs() {
+    @Override
+    protected void logOutputs() {
         logState();
-        module.log(name);
+        module.log();
     }
 
     /** Constants for the intake wheels. */

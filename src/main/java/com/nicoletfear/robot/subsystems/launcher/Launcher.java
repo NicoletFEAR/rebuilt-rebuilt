@@ -1,7 +1,7 @@
 package com.nicoletfear.robot.subsystems.launcher;
 
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.State;
+import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.launcher.Flywheels.FlywheelState;
@@ -16,13 +16,19 @@ import com.nicoletfear.robot.subsystems.launcher.Indexer.IndexerState;
  * from the follower's configuration).
  */
 public final class Launcher extends StateMachine<Launcher.LauncherState> {
-    private final Flywheels flywheels = new Flywheels();
-    private final Hood hood = new Hood();
-    private final Indexer indexer = new Indexer();
+    private final Flywheels flywheels;
+    private final Hood hood;
+    private final Indexer indexer;
 
     /** Creates the launcher. */
     public Launcher() {
-        super("Launcher", LauncherState.OFF);
+        Flywheels flywheels = new Flywheels();
+        Hood hood = new Hood();
+        Indexer indexer = new Indexer();
+        super("Launcher", LauncherState.OFF, flywheels, hood, indexer);
+        this.flywheels = flywheels;
+        this.hood = hood;
+        this.indexer = indexer;
     }
 
     /** States of the launcher. */
@@ -70,15 +76,9 @@ public final class Launcher extends StateMachine<Launcher.LauncherState> {
         static record SpinUp(AngularVelocity flywheelVelocity, Angle hoodAngle) implements TransitionalLauncherState {}
     }
 
-    /** Updates the inputs from the devices associated with the launcher. */
-    public void updateInputs() {
-        flywheels.updateInputs();
-        hood.updateInputs();
-        indexer.updateInputs();
-    }
-
     /** Determines actual launcher state, then sets the states of the flywheels, hood, and indexer. */
-    public void applyState() {
+    @Override
+    protected void applyState() {
         if (state instanceof LauncherState.Launch(AngularVelocity flywheelVelocity, Angle hoodAngle)
                 && !isReadyToLaunch()) {
             state = new TransitionalLauncherState.SpinUp(flywheelVelocity, hoodAngle);
@@ -121,21 +121,6 @@ public final class Launcher extends StateMachine<Launcher.LauncherState> {
                 indexer.setState(IndexerState.OFF);
             }
         }
-    }
-
-    /** Applies the current state to the flywheels, hood, and indexer. */
-    public void execute() {
-        flywheels.execute();
-        hood.execute();
-        indexer.execute();
-    }
-
-    /** Logs any desired outputs from the launcher. */
-    public void logOutputs() {
-        logState();
-        flywheels.logOutputs();
-        hood.logOutputs();
-        indexer.logOutputs();
     }
 
     /** Returns whether the flywheels are at the launch velocity and the hood is at the launch position. */

@@ -3,6 +3,7 @@ package com.nicoletfear.robot;
 import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 
+import com.nicoletfear.lib.system.PeriodicSystem;
 import com.nicoletfear.robot.operator.OperatorConstants;
 import com.nicoletfear.robot.subsystems.Superstructure;
 import com.nicoletfear.robot.subsystems.Superstructure.SuperState;
@@ -13,8 +14,8 @@ import org.wpilib.tunable.TunableDouble;
 import org.wpilib.tunable.Tunables;
 
 /** Constructs and wires together the robot's subsystems and translates driver input into superstructure states. */
-public final class RobotContainer {
-    private final RobotState robotState = new RobotState();
+public final class RobotContainer extends PeriodicSystem {
+    private final RobotState robotState;
     private final Superstructure superstructure;
     private final Gamepad driverController = new Gamepad(0);
 
@@ -24,24 +25,25 @@ public final class RobotContainer {
     private final TunableDouble tunedIntakeArmMeters = Tunables.addDouble("Tuning/Intake/Arm/Distance (m)", 0.0);
     private final TunableDouble tunedIntakeWheelVelocity =
             Tunables.addDouble("Tuning/Intake/Wheels/Velocity (proportion)", 0.0);
-    private final TunableDouble tunedLauncherFlywheelVelocity = Tunables.addDouble("Tuning/Launcher/Flywheels/Velocity (proportion)", 0.0);
+    private final TunableDouble tunedLauncherFlywheelVelocity =
+            Tunables.addDouble("Tuning/Launcher/Flywheels/Velocity (proportion)", 0.0);
     private final TunableDouble tunedLauncherHoodRadians = Tunables.addDouble("Tuning/Launcher/Hood/Angle (rad)", 0.0);
-    private final TunableDouble tunedLauncherIndexerVelocity = Tunables.addDouble("Tuning/Launcher/Indexer/Velocity (proportion)", 0.0);
+    private final TunableDouble tunedLauncherIndexerVelocity =
+            Tunables.addDouble("Tuning/Launcher/Indexer/Velocity (proportion)", 0.0);
 
     /** Applies deadbands to the driver controller. */
     public RobotContainer() {
-        superstructure = new Superstructure(robotState);
+        RobotState robotState = new RobotState();
+        Superstructure superstructure = new Superstructure(robotState);
+        super("Robot Container", superstructure);
+        this.robotState = robotState;
+        this.superstructure = superstructure;
         driverController.setLeftXDeadband(OperatorConstants.DEADBAND);
         driverController.setLeftYDeadband(OperatorConstants.DEADBAND);
         driverController.setLeftTriggerDeadband(OperatorConstants.DEADBAND);
         driverController.setRightXDeadband(OperatorConstants.DEADBAND);
         driverController.setRightYDeadband(OperatorConstants.DEADBAND);
         driverController.setRightTriggerDeadband(OperatorConstants.DEADBAND);
-    }
-
-    /** Updates the inputs for all devices on the robot. */
-    public void updateInputs() {
-        superstructure.updateInputs();
     }
 
     /**
@@ -52,7 +54,8 @@ public final class RobotContainer {
      * respectively: left trigger intakes (and also spins up the launcher when the right trigger is also held), right
      * trigger launches, and the right bumper extakes. With no trigger held, the robot drives with the launcher idle.
      */
-    public void applyState() {
+    @Override
+    protected void applyState() {
         if (tuningEnabled.get()) {
             superstructure.setState(new SuperState.Tune(
                     tunedDriveVelocity.get(),
@@ -81,17 +84,13 @@ public final class RobotContainer {
             }
         }
 
-        superstructure.applyState();
-    }
-
-    /** Runs the subsystems. */
-    public void execute() {
-        superstructure.execute();
+        super.applyState();
     }
 
     /** Logs any desired outputs from the whole robot. */
-    public void logOutputs() {
-        robotState.log();
-        superstructure.logOutputs();
+    @Override
+    protected void logOutputs() {
+        robotState.log(name + "/Robot State");
+        super.logOutputs();
     }
 }

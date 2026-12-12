@@ -3,8 +3,8 @@ package com.nicoletfear.robot.subsystems;
 import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
 
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.State;
+import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.Distance;
 import com.nicoletfear.robot.RobotState;
@@ -24,8 +24,8 @@ import com.nicoletfear.robot.subsystems.launcher.Launcher.LauncherState;
  */
 public final class Superstructure extends StateMachine<Superstructure.SuperState> {
     private final Drivebase drivebase;
-    private final Intake intake = new Intake();
-    private final Launcher launcher = new Launcher();
+    private final Intake intake;
+    private final Launcher launcher;
 
     /**
      * Creates the superstructure.
@@ -33,8 +33,13 @@ public final class Superstructure extends StateMachine<Superstructure.SuperState
      * @param robotState the shared robot state object
      */
     public Superstructure(RobotState robotState) {
-        super("Superstructure", SuperState.STOPPED);
-        this.drivebase = new Drivebase(robotState);
+        Drivebase drivebase = new Drivebase(robotState);
+        Intake intake = new Intake();
+        Launcher launcher = new Launcher();
+        super("Superstructure", SuperState.STOPPED, drivebase, intake, launcher);
+        this.drivebase = drivebase;
+        this.intake = intake;
+        this.launcher = launcher;
     }
 
     /** States of the superstructure. */
@@ -68,26 +73,25 @@ public final class Superstructure extends StateMachine<Superstructure.SuperState
         /**
          * Drive every swerve module on the drivebase to the given velocity (as a proportion of maximum velocity) and
          * angle, set the velocity of the intake wheels and the distance at which the intake arm is deployed, set the
-         * launcher flywheels and indexer velocities, and set the hood angle. Leave
-         * every other subsystem off.
+         * launcher flywheels and indexer velocities, and set the hood angle. Leave every other subsystem off.
          */
         public record Tune(
-                double driveVelocity, Angle turnAngle, Distance intakeArmDistance, double intakeWheelVelocity, double launcherFlywheelVelocity, Angle launcherHoodAngle, double launcherIntakeVelocity)
+                double driveVelocity,
+                Angle turnAngle,
+                Distance intakeArmDistance,
+                double intakeWheelVelocity,
+                double launcherFlywheelVelocity,
+                Angle launcherHoodAngle,
+                double launcherIntakeVelocity)
                 implements SuperState {}
 
         /** Shared constant for the {@link Stopped} record. */
         public static final Stopped STOPPED = new Stopped();
     }
 
-    /** Updates the inputs for all devices on the robot. */
-    public void updateInputs() {
-        drivebase.updateInputs();
-        intake.updateInputs();
-        launcher.updateInputs();
-    }
-
     /** Chooses the state for the subsystems based on the superstructure state. */
-    public void applyState() {
+    @Override
+    protected void applyState() {
         switch (state) {
             case SuperState.Stopped() -> {
                 drivebase.setState(DrivebaseState.OFF);
@@ -137,27 +141,11 @@ public final class Superstructure extends StateMachine<Superstructure.SuperState
                     double launcherIndexerVelocity) -> {
                 drivebase.setState(new DrivebaseState.Tune(driveVelocity, turnAngle));
                 intake.setState(new IntakeState.Tune(intakeArmDistance, intakeWheelVelocity));
-                launcher.setState(new LauncherState.Tune(launcherFlywheelVelocity, launcherHoodAngle, launcherIndexerVelocity));
+                launcher.setState(
+                        new LauncherState.Tune(launcherFlywheelVelocity, launcherHoodAngle, launcherIndexerVelocity));
             }
         }
 
-        drivebase.applyState();
-        intake.applyState();
-        launcher.applyState();
-    }
-
-    /** Runs the subsystems. */
-    public void execute() {
-        drivebase.execute();
-        intake.execute();
-        launcher.execute();
-    }
-
-    /** Logs any desired outputs from the subsystems. */
-    public void logOutputs() {
-        logState();
-        drivebase.logOutputs();
-        intake.logOutputs();
-        launcher.logOutputs();
+        super.applyState();
     }
 }

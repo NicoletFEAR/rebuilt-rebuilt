@@ -56,10 +56,6 @@ public abstract class Module {
         motor.setVoltage(voltage);
     }
 
-    /**
-     * Logs useful data from the module, like desired velocity or desired position.
-     *
-     * @param key key at which to log the data
-     */
-    public abstract void log(String key);
+    /** Logs useful data from the module, like desired velocity or desired position. */
+    public abstract void log();
 }

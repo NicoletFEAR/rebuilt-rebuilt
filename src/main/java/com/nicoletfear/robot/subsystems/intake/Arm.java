@@ -6,8 +6,8 @@ import com.nicoletfear.lib.module.position.LinearPositionModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.State;
+import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.Distance;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 
@@ -50,12 +50,14 @@ final class Arm extends StateMachine<Arm.ArmState> {
     }
 
     /** Updates the motor inputs. */
-    void updateInputs() {
+    @Override
+    protected void updateInputs() {
         module.updateInputs();
     }
 
     /** Applies the behavior for the current state. */
-    void execute() {
+    @Override
+    protected void execute() {
         switch (state) {
             case ArmState.Retract() -> module.setPositionSetpoint(Meters.of(0.0));
             case ArmState.Deploy() -> module.setPositionSetpoint(ArmConstants.DEPLOY_DISTANCE);
@@ -64,9 +66,10 @@ final class Arm extends StateMachine<Arm.ArmState> {
     }
 
     /** Logs any desired outputs from the arm. */
-    void logOutputs() {
+    @Override
+    protected void logOutputs() {
         logState();
-        module.log(name);
+        module.log();
     }
 
     /** Constants for the intake arm. */

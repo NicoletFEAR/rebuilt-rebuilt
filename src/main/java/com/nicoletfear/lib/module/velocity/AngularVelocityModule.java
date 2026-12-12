@@ -61,14 +61,10 @@ public class AngularVelocityModule extends Module {
         return inputs.velocity;
     }
 
-    /**
-     * Logs the velocity and desired velocity of the module to AdvantageScope.
-     *
-     * @param key key at which to log the data
-     */
+    /** Logs the velocity and desired velocity of the module to AdvantageScope. */
     @Override
-    public void log(String key) {
-        getVelocity().log(key + "/Velocity");
-        desiredVelocity.log(key + "/Desired Velocity");
+    public void log() {
+        getVelocity().log(name + "/Velocity");
+        desiredVelocity.log(name + "/Desired Velocity");
     }
 }

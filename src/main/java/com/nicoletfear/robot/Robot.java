@@ -70,10 +70,7 @@ public final class Robot extends LoggedRobot {
      */
     @Override
     public void robotPeriodic() {
-        robotContainer.updateInputs();
-        robotContainer.applyState();
-        robotContainer.execute();
-        robotContainer.logOutputs();
+        robotContainer.loop();
     }
 
     /** Runs while the robot is disabled; intentionally empty. */

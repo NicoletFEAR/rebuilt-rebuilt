@@ -10,8 +10,8 @@ import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
 import com.nicoletfear.lib.sensor.absencoder.AbsEncoderConfig;
 import com.nicoletfear.lib.sensor.absencoder.AbsEncoderIO;
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.State;
+import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 
@@ -30,7 +30,10 @@ final class Hood extends StateMachine<Hood.HoodState> {
         module = new AbsEncoderAngularPositionModule(
                 name,
                 MotorIO.buildMotor(new MotorConfig(
-                        DeviceIds.HOOD, 1.0, HoodConstants.SENSOR_TO_MECHANISM_RATIO, HoodConstants.FEEDFORWARD_VALUES)),
+                        DeviceIds.HOOD,
+                        1.0,
+                        HoodConstants.SENSOR_TO_MECHANISM_RATIO,
+                        HoodConstants.FEEDFORWARD_VALUES)),
                 AbsEncoderIO.buildAbsEncoder(new AbsEncoderConfig(DeviceIds.HOOD_ENCODER, HoodConstants.HOOD_OFFSET)));
     }
 
@@ -47,12 +50,14 @@ final class Hood extends StateMachine<Hood.HoodState> {
     }
 
     /** Updates the motor and encoder inputs. */
-    void updateInputs() {
+    @Override
+    protected void updateInputs() {
         module.updateInputs();
     }
 
     /** Applies the behavior for the current state. */
-    void execute() {
+    @Override
+    protected void execute() {
         switch (state) {
             case HoodState.Off() -> module.setVoltage(Volts.of(0.0));
             case HoodState.HoldPosition(Angle position) -> module.setDynamicPosition(position);
@@ -60,9 +65,10 @@ final class Hood extends StateMachine<Hood.HoodState> {
     }
 
     /** Logs any desired outputs from the hood. */
-    void logOutputs() {
+    @Override
+    protected void logOutputs() {
         logState();
-        module.log(name);
+        module.log();
     }
 
     /**

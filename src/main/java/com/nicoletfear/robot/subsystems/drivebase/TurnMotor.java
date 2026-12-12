@@ -10,8 +10,8 @@ import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
 import com.nicoletfear.lib.sensor.absencoder.AbsEncoderConfig;
 import com.nicoletfear.lib.sensor.absencoder.AbsEncoderIO;
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.State;
+import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.Angle;
 import java.util.HashMap;
 import org.wpilib.math.geometry.Rotation2d;
@@ -32,7 +32,7 @@ final class TurnMotor extends StateMachine<TurnMotor.TurnMotorState> {
      * @param name which swerve module this turn motor is associated with
      */
     TurnMotor(SwerveModuleName name) {
-        super("Drive/" + name + "/Turn", TurnMotorState.OFF);
+        super("Drivebase/" + name + "/Turn", TurnMotorState.OFF);
         module = new AbsEncoderAngularPositionModule(
                 this.name,
                 MotorIO.buildMotor(new MotorConfig(
@@ -57,12 +57,14 @@ final class TurnMotor extends StateMachine<TurnMotor.TurnMotorState> {
     }
 
     /** Updates the motor and encoder inputs. */
-    void updateInputs() {
+    @Override
+    protected void updateInputs() {
         module.updateInputs();
     }
 
     /** Applies the behavior for the current state. */
-    void execute() {
+    @Override
+    protected void execute() {
         switch (state) {
             case TurnMotorState.Off() -> module.setVoltage(Volts.of(0.0));
             case TurnMotorState.Turn(Angle position) -> module.setDynamicPosition(position);
@@ -70,9 +72,10 @@ final class TurnMotor extends StateMachine<TurnMotor.TurnMotorState> {
     }
 
     /** Logs any desired outputs from the turn motor. */
-    void logOutputs() {
+    @Override
+    protected void logOutputs() {
         logState();
-        module.log(name);
+        module.log();
     }
 
     /** Returns the current rotation of the turn mechanism. */

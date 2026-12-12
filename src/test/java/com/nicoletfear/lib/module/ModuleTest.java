@@ -28,7 +28,7 @@ class ModuleTest {
         }
 
         @Override
-        public void log(String key) {}
+        public void log() {}
     }
 
     @Test

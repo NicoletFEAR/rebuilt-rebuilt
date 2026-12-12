@@ -36,9 +36,13 @@ public final class RobotState {
         }
     }
 
-    /** Logs the estimated pose and the last odometry timestamp. */
-    public void log() {
-        Logger.recordOutput("Robot State/Estimated Pose", estimatedPose);
-        lastTimestamp.log("Robot State/Last Timestamp");
+    /**
+     * Logs the estimated pose and the last odometry timestamp at the specified key.
+     * 
+     * @param key key at which to log the data
+     */
+    public void log(String key) {
+        Logger.recordOutput(key + "/Estimated Pose", estimatedPose);
+        lastTimestamp.log(key + "/Last Timestamp");
     }
 }

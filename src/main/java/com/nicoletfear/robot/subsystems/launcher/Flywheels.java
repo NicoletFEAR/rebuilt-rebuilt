@@ -9,8 +9,8 @@ import com.nicoletfear.lib.module.velocity.MultiAngularVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.State;
+import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 
@@ -64,12 +64,14 @@ final class Flywheels extends StateMachine<Flywheels.FlywheelState> {
     }
 
     /** Updates the motor inputs. */
-    void updateInputs() {
+    @Override
+    protected void updateInputs() {
         module.updateInputs();
     }
 
     /** Applies the behavior for the current state. */
-    void execute() {
+    @Override
+    protected void execute() {
         switch (state) {
             case FlywheelState.Off() -> module.setVoltage(Volts.of(0.0));
             case FlywheelState.Idle() -> module.setVelocitySetpoint(FlywheelConstants.IDLE_VELOCITY);
@@ -80,9 +82,10 @@ final class Flywheels extends StateMachine<Flywheels.FlywheelState> {
     }
 
     /** Logs any desired outputs from the flywheels. */
-    void logOutputs() {
+    @Override
+    protected void logOutputs() {
         logState();
-        module.log(name);
+        module.log();
     }
 
     /**

@@ -1,4 +1,4 @@
-package com.nicoletfear.lib.statemachine;
+package com.nicoletfear.lib.system;
 
 import static com.nicoletfear.lib.units.TimeUnit.Seconds;
 
@@ -15,10 +15,7 @@ import org.wpilib.system.Timer;
  *
  * @param <S> the type of state this machine holds
  */
-public abstract class StateMachine<S extends State> {
-
-    /** Name used to identify and log this state machine. */
-    protected String name;
+public abstract class StateMachine<S extends State> extends PeriodicSystem {
 
     /** The state this machine is currently in. */
     protected S state;
@@ -37,8 +34,8 @@ public abstract class StateMachine<S extends State> {
      * @param name name used to identify and log this state machine
      * @param initialState the state to start in
      */
-    public StateMachine(String name, S initialState) {
-        this.name = name;
+    public StateMachine(String name, S initialState, PeriodicSystem... components) {
+        super(name, components);
         enteredTimestamp = Seconds.timestamp(Timer.getTimestamp());
         previousState = initialState;
         state = initialState;
@@ -68,5 +65,11 @@ public abstract class StateMachine<S extends State> {
 
             this.state = state;
         }
+    }
+
+    @Override
+    protected void logOutputs() {
+        logState();
+        super.logOutputs();
     }
 }

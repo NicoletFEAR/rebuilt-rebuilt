@@ -3,8 +3,8 @@ package com.nicoletfear.robot.subsystems.drivebase;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.State;
+import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.AngleUnit;
 import com.nicoletfear.robot.subsystems.drivebase.DriveMotor.DriveMotorState;
@@ -29,9 +29,11 @@ final class SwerveModule extends StateMachine<SwerveModule.SwerveModuleState> {
      * @param name which swerve module this is
      */
     SwerveModule(SwerveModuleName name) {
-        super("Drive/" + name, SwerveModuleState.OFF);
-        drive = new DriveMotor(name);
-        turn = new TurnMotor(name);
+        DriveMotor drive = new DriveMotor(name);
+        TurnMotor turn = new TurnMotor(name);
+        super("Drivebase/" + name, SwerveModuleState.OFF, drive, turn);
+        this.drive = drive;
+        this.turn = turn;
     }
 
     /** States of the swerve module. */
@@ -50,12 +52,6 @@ final class SwerveModule extends StateMachine<SwerveModule.SwerveModuleState> {
         static final Off OFF = new Off();
     }
 
-    /** Updates the inputs for the devices associated with the swerve module. */
-    void updateInputs() {
-        drive.updateInputs();
-        turn.updateInputs();
-    }
-
     /**
      * Chooses the state for the drive and turn motors.
      *
@@ -64,7 +60,8 @@ final class SwerveModule extends StateMachine<SwerveModule.SwerveModuleState> {
      *
      * <p>In the {@link SwerveModuleState.Tune} state, the requested velocity and angle are simply sent to the motors.
      */
-    void applyState() {
+    @Override
+    protected void applyState() {
         switch (state) {
             case SwerveModuleState.Off() -> {
                 drive.setState(DriveMotorState.OFF);
@@ -83,19 +80,6 @@ final class SwerveModule extends StateMachine<SwerveModule.SwerveModuleState> {
                 turn.setState(new TurnMotorState.Turn(turnAngle));
             }
         }
-    }
-
-    /** Runs the drive and turn motors. */
-    void execute() {
-        drive.execute();
-        turn.execute();
-    }
-
-    /** Logs any desired outputs from the swerve module. */
-    void logOutputs() {
-        logState();
-        drive.logOutputs();
-        turn.logOutputs();
     }
 
     /** Returns the module's position (drive distance and turn angle). */

@@ -1,7 +1,7 @@
 package com.nicoletfear.robot.subsystems.intake;
 
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.State;
+import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.Distance;
 import com.nicoletfear.robot.subsystems.intake.Arm.ArmState;
 import com.nicoletfear.robot.subsystems.intake.Wheels.WheelState;
@@ -12,12 +12,16 @@ import com.nicoletfear.robot.subsystems.intake.Wheels.WheelState;
  * <p>Each intake state maps to a set of arm and wheel states; see {@link #applyState()} for the current mapping.
  */
 public final class Intake extends StateMachine<Intake.IntakeState> {
-    private final Arm arm = new Arm();
-    private final Wheels wheels = new Wheels();
+    private final Arm arm;
+    private final Wheels wheels;
 
     /** Creates the intake. */
     public Intake() {
-        super("Intake", IntakeState.RETRACT);
+        Arm arm = new Arm();
+        Wheels wheels = new Wheels();
+        super("Intake", IntakeState.RETRACT, arm, wheels);
+        this.arm = arm;
+        this.wheels = wheels;
     }
 
     /** States of the intake. */
@@ -54,14 +58,9 @@ public final class Intake extends StateMachine<Intake.IntakeState> {
         static final Extake EXTAKE = new Extake();
     }
 
-    /** Updates the inputs from the motors. */
-    public void updateInputs() {
-        arm.updateInputs();
-        wheels.updateInputs();
-    }
-
     /** Sets the arm and wheels to the correct state based on the entire intake state. */
-    public void applyState() {
+    @Override
+    protected void applyState() {
         switch (state) {
             case IntakeState.Deploy() -> {
                 arm.setState(ArmState.DEPLOY);
@@ -88,18 +87,5 @@ public final class Intake extends StateMachine<Intake.IntakeState> {
                 wheels.setState(new WheelState.Tune(wheelVelocity));
             }
         }
-    }
-
-    /** Applies the arm and wheel behavior for the current state. */
-    public void execute() {
-        arm.execute();
-        wheels.execute();
-    }
-
-    /** Logs any desired outputs from the intake. */
-    public void logOutputs() {
-        logState();
-        arm.logOutputs();
-        wheels.logOutputs();
     }
 }

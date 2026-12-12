@@ -1,4 +1,4 @@
-package com.nicoletfear.lib.statemachine;
+package com.nicoletfear.lib.system;
 
 import com.nicoletfear.lib.StringHelpers;
 import com.nicoletfear.lib.logging.LoggableOutputs;
