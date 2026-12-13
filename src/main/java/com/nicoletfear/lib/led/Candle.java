@@ -15,7 +15,7 @@ import org.wpilib.units.measure.Voltage;
 import org.wpilib.util.Color;
 
 /** Implementation of {@link LedIO} using a CTRE CANdle. */
-public class Candle extends LedIO {
+public final class Candle extends LedIO {
 
     private CANdle led;
 

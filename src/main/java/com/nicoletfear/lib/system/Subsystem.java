@@ -6,46 +6,35 @@ import com.nicoletfear.lib.units.Timestamp;
 import org.wpilib.system.Timer;
 
 /**
- * Base class for state machines that track a current state, the previous state, and the time at which the current state
- * was entered.
+ * Base class for subsystems comprising component systems that track a current state, the previous state, and the time
+ * at which the current state was entered.
  *
- * <p>Subclasses typically define a nested sealed interface or enum implementing {@link State}, implement a
- * {@code periodic()} method that decides on the next state and executes the behavior for the current state, and call
- * {@link #logState()} to log the state machine's status.
- *
- * @param <S> the type of state this machine holds
+ * @param <S> the type of state this subsystem holds
  */
-public abstract class StateMachine<S extends State> extends PeriodicSystem {
+public abstract class Subsystem<S extends State> extends Component {
 
-    /** The state this machine is currently in. */
+    /** The state this subsystem is currently in. */
     protected S state;
 
     /** Time at which the current state was entered. */
     private Timestamp enteredTimestamp;
 
-    /** The state this machine was in before the current state. */
+    /** The state this subsystem was in before the current state. */
     private S previousState;
 
     /**
-     * Creates a state machine in the given initial state.
+     * Creates a subsystem in the given initial state.
      *
      * <p>The previous state is initialized to the initial state, and the entered timestamp is set to the current time.
      *
      * @param name name used to identify and log this state machine
      * @param initialState the state to start in
      */
-    public StateMachine(String name, S initialState, PeriodicSystem... components) {
+    public Subsystem(String name, S initialState, Component... components) {
         super(name, components);
         enteredTimestamp = Seconds.timestamp(Timer.getTimestamp());
         previousState = initialState;
         state = initialState;
-    }
-
-    /** Logs the current state, the time at which it was entered, and the previous state. */
-    public void logState() {
-        state.log(name + "/State");
-        enteredTimestamp.log(name + "/Time Entered");
-        previousState.log(name + "/Previous State");
     }
 
     /**
@@ -67,9 +56,28 @@ public abstract class StateMachine<S extends State> extends PeriodicSystem {
         }
     }
 
+    /** Transitions between states if necessary before executing. */
+    protected void applyState() {
+        for (Component component : components) {
+            if (component instanceof Subsystem stateMachine) {
+                stateMachine.applyState();
+            }
+        }
+    }
+
+    /** Overrides {@link Component#execute()} to run state transitions first. */
+    @Override
+    protected void execute() {
+        applyState();
+        super.execute();
+    }
+
+    /** Logs the current state, the time at which it was entered, and the previous state to AdvantageScope. */
     @Override
     protected void logOutputs() {
-        logState();
+        state.log(name + "/State");
+        enteredTimestamp.log(name + "/Time Entered");
+        previousState.log(name + "/Previous State");
         super.logOutputs();
     }
 }

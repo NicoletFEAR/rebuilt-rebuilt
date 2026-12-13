@@ -6,8 +6,8 @@ import com.nicoletfear.lib.module.position.LinearPositionModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.Distance;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 
@@ -17,18 +17,19 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  * <p>The arm is a linear mechanism whose position is commanded with a position setpoint; see {@link #execute()} for the
  * positions commanded by each state.
  */
-final class Arm extends StateMachine<Arm.ArmState> {
-    private final LinearPositionModule module;
-
+final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
     /** Creates the arm. */
     Arm() {
-        super("Intake/Arm", ArmState.RETRACT);
-        module = new LinearPositionModule(
+        String name = "Intake/Arm";
+        super(
                 name,
-                MotorIO.buildMotor(new MotorConfig(
-                        DeviceIds.INTAKE_ARM,
-                        ArmConstants.SENSOR_TO_MECHANISM_RATIO,
-                        ArmConstants.FEEDFORWARD_VALUES)));
+                ArmState.RETRACT,
+                new LinearPositionModule(
+                        name,
+                        MotorIO.buildMotor(new MotorConfig(
+                                DeviceIds.INTAKE_ARM,
+                                ArmConstants.SENSOR_TO_MECHANISM_RATIO,
+                                ArmConstants.FEEDFORWARD_VALUES))));
     }
 
     /** States of the arm. */
@@ -49,15 +50,11 @@ final class Arm extends StateMachine<Arm.ArmState> {
         static final Deploy DEPLOY = new Deploy();
     }
 
-    /** Updates the motor inputs. */
-    @Override
-    protected void updateInputs() {
-        module.updateInputs();
-    }
-
     /** Applies the behavior for the current state. */
     @Override
     protected void execute() {
+        super.execute();
+
         switch (state) {
             case ArmState.Retract() -> module.setPositionSetpoint(Meters.of(0.0));
             case ArmState.Deploy() -> module.setPositionSetpoint(ArmConstants.DEPLOY_DISTANCE);
@@ -65,18 +62,11 @@ final class Arm extends StateMachine<Arm.ArmState> {
         }
     }
 
-    /** Logs any desired outputs from the arm. */
-    @Override
-    protected void logOutputs() {
-        logState();
-        module.log();
-    }
-
     /** Constants for the intake arm. */
     private static final class ArmConstants {
 
         /** Feedforward and feedback gains for the arm motor. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.1, 0.0, 0.0, 0.1, 0.1, 0.1);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(4.0, 0.0, 0.5, 0.0, 0.0, 0.0);
 
         /** Sensor-to-mechanism ratio for the arm, in rotor radians per meter of extension. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 40.0 / 3.0;

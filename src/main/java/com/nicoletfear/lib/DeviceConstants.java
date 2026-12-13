@@ -7,7 +7,7 @@ import com.nicoletfear.lib.units.Frequency;
 import com.nicoletfear.lib.units.Voltage;
 
 /** Constants related to every device on the robot. */
-public class DeviceConstants {
+public final class DeviceConstants {
     /**
      * The frequency at which status signals should update.
      *

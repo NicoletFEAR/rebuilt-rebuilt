@@ -8,7 +8,7 @@ import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 
 import com.nicoletfear.lib.estimate.OdometryMeasurement;
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.system.StateMachine;
+import com.nicoletfear.lib.system.Subsystem;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.lib.units.Distance;
@@ -39,7 +39,7 @@ import org.wpilib.system.Timer;
  *
  * <p>Module order in the {@link #modules} array is front-left, front-right, back-left, back-right.
  */
-public final class Drivebase extends StateMachine<Drivebase.DrivebaseState> {
+public final class Drivebase extends Subsystem<Drivebase.DrivebaseState> {
     private final RobotState robotState;
     private final SwerveModule[] modules = new SwerveModule[4];
 

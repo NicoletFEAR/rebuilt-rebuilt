@@ -5,7 +5,7 @@ import static com.nicoletfear.lib.units.TimeUnit.Seconds;
 import org.littletonrobotics.junction.Logger;
 
 /** Represents a specific moment in time, as opposed to a duration of time. */
-public class Timestamp {
+public final class Timestamp {
     private double value;
 
     /** Initializes a timestamp with a value, in seconds. */

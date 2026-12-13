@@ -4,7 +4,7 @@ import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
 
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.system.StateMachine;
+import com.nicoletfear.lib.system.Subsystem;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.Distance;
 import com.nicoletfear.robot.RobotState;
@@ -22,7 +22,7 @@ import com.nicoletfear.robot.subsystems.launcher.Launcher.LauncherState;
  * <p>Each superstructure state maps to a set of subsystem states; see {@link #applyState()} for the current mapping.
  * Subsystems are updated in the order drive, intake, launcher.
  */
-public final class Superstructure extends StateMachine<Superstructure.SuperState> {
+public final class Superstructure extends Subsystem<Superstructure.SuperState> {
     private final Drivebase drivebase;
     private final Intake intake;
     private final Launcher launcher;

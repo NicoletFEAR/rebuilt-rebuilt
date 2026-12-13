@@ -38,7 +38,7 @@ public final class RobotState {
 
     /**
      * Logs the estimated pose and the last odometry timestamp at the specified key.
-     * 
+     *
      * @param key key at which to log the data
      */
     public void log(String key) {

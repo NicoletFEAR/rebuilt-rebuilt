@@ -1,7 +1,7 @@
 package com.nicoletfear.robot.subsystems.intake;
 
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.system.StateMachine;
+import com.nicoletfear.lib.system.Subsystem;
 import com.nicoletfear.lib.units.Distance;
 import com.nicoletfear.robot.subsystems.intake.Arm.ArmState;
 import com.nicoletfear.robot.subsystems.intake.Wheels.WheelState;
@@ -11,7 +11,7 @@ import com.nicoletfear.robot.subsystems.intake.Wheels.WheelState;
  *
  * <p>Each intake state maps to a set of arm and wheel states; see {@link #applyState()} for the current mapping.
  */
-public final class Intake extends StateMachine<Intake.IntakeState> {
+public final class Intake extends Subsystem<Intake.IntakeState> {
     private final Arm arm;
     private final Wheels wheels;
 

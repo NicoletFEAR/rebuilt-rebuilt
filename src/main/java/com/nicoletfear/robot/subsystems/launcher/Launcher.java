@@ -1,7 +1,7 @@
 package com.nicoletfear.robot.subsystems.launcher;
 
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.system.StateMachine;
+import com.nicoletfear.lib.system.Subsystem;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.launcher.Flywheels.FlywheelState;
@@ -15,7 +15,7 @@ import com.nicoletfear.robot.subsystems.launcher.Indexer.IndexerState;
  * mapping. The right flywheel motor is configured as a follower of the left flywheel motor (with the alignment taken
  * from the follower's configuration).
  */
-public final class Launcher extends StateMachine<Launcher.LauncherState> {
+public final class Launcher extends Subsystem<Launcher.LauncherState> {
     private final Flywheels flywheels;
     private final Hood hood;
     private final Indexer indexer;

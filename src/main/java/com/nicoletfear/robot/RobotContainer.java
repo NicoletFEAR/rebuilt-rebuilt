@@ -3,7 +3,7 @@ package com.nicoletfear.robot;
 import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 
-import com.nicoletfear.lib.system.PeriodicSystem;
+import com.nicoletfear.lib.system.Component;
 import com.nicoletfear.robot.operator.OperatorConstants;
 import com.nicoletfear.robot.subsystems.Superstructure;
 import com.nicoletfear.robot.subsystems.Superstructure.SuperState;
@@ -14,7 +14,7 @@ import org.wpilib.tunable.TunableDouble;
 import org.wpilib.tunable.Tunables;
 
 /** Constructs and wires together the robot's subsystems and translates driver input into superstructure states. */
-public final class RobotContainer extends PeriodicSystem {
+public final class RobotContainer extends Component {
     private final RobotState robotState;
     private final Superstructure superstructure;
     private final Gamepad driverController = new Gamepad(0);
@@ -55,7 +55,7 @@ public final class RobotContainer extends PeriodicSystem {
      * trigger launches, and the right bumper extakes. With no trigger held, the robot drives with the launcher idle.
      */
     @Override
-    protected void applyState() {
+    protected void execute() {
         if (tuningEnabled.get()) {
             superstructure.setState(new SuperState.Tune(
                     tunedDriveVelocity.get(),
@@ -84,7 +84,7 @@ public final class RobotContainer extends PeriodicSystem {
             }
         }
 
-        super.applyState();
+        super.execute();
     }
 
     /** Logs any desired outputs from the whole robot. */

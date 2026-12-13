@@ -7,8 +7,8 @@ import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 
@@ -18,18 +18,20 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  * <p>The wheels are driven by an {@link AngularVelocityModule}; each state maps to either zero voltage or a velocity
  * setpoint defined in {@link WheelConstants}.
  */
-final class Wheels extends StateMachine<Wheels.WheelState> {
-    private final AngularVelocityModule module;
+final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
 
     /** Creates the wheels. */
     Wheels() {
-        super("Intake/Wheels", WheelState.OFF);
-        module = new AngularVelocityModule(
+        String name = "Intake/Wheels";
+        super(
                 name,
-                MotorIO.buildMotor(new MotorConfig(
-                        DeviceIds.INTAKE_WHEELS,
-                        WheelConstants.ROTOR_TO_MECHANISM_RATIO,
-                        WheelConstants.FEEDFORWARD_VALUES)));
+                WheelState.OFF,
+                new AngularVelocityModule(
+                        name,
+                        MotorIO.buildMotor(new MotorConfig(
+                                DeviceIds.INTAKE_WHEELS,
+                                WheelConstants.ROTOR_TO_MECHANISM_RATIO,
+                                WheelConstants.FEEDFORWARD_VALUES))));
     }
 
     /** States of the wheels. */
@@ -63,15 +65,11 @@ final class Wheels extends StateMachine<Wheels.WheelState> {
         static final Extake EXTAKE = new Extake();
     }
 
-    /** Updates the motor inputs. */
-    @Override
-    protected void updateInputs() {
-        module.updateInputs();
-    }
-
     /** Applies the behavior for the current state. */
     @Override
     protected void execute() {
+        super.execute();
+
         switch (state) {
             case WheelState.Off() -> module.setVoltage(Volts.of(0.0));
             case WheelState.Jostle() -> module.setVelocitySetpoint(WheelConstants.JOSTLE_VELOCITY);
@@ -80,13 +78,6 @@ final class Wheels extends StateMachine<Wheels.WheelState> {
             case WheelState.Tune(double velocity) ->
                 module.setDynamicVelocity(WheelConstants.MAX_VELOCITY.times(velocity));
         }
-    }
-
-    /** Logs any desired outputs from the wheels. */
-    @Override
-    protected void logOutputs() {
-        logState();
-        module.log();
     }
 
     /** Constants for the intake wheels. */

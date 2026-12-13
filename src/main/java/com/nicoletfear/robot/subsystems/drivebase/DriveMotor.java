@@ -9,8 +9,8 @@ import com.nicoletfear.lib.module.velocity.LinearVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.Distance;
 import com.nicoletfear.lib.units.Velocity;
 import com.nicoletfear.robot.subsystems.drivebase.Drivebase.DrivebaseConstants;
@@ -21,23 +21,24 @@ import com.nicoletfear.robot.subsystems.drivebase.Drivebase.DrivebaseConstants;
  * <p>Wraps a {@link LinearVelocityModule} in a state machine that either holds zero voltage or commands a linear
  * velocity setpoint.
  */
-final class DriveMotor extends StateMachine<DriveMotor.DriveMotorState> {
-    private final LinearVelocityModule module;
-
+final class DriveMotor extends Mechanism<DriveMotor.DriveMotorState, LinearVelocityModule> {
     /**
      * Creates the drive motor component.
      *
-     * @param name which swerve module this drive motor is associated with
+     * @param moduleName which swerve module this drive motor is associated with
      */
-    DriveMotor(SwerveModuleName name) {
-        super("Drivebase/" + name + "/Drive", DriveMotorState.OFF);
-        module = new LinearVelocityModule(
-                this.name,
-                MotorIO.buildMotor(new MotorConfig(
-                        name.drive(),
-                        DriveMotorConstants.SENSOR_TO_MECHANISM_RATIO,
-                        NeutralModeValue.Brake,
-                        DriveMotorConstants.FEEDFORWARD_VALUES)));
+    DriveMotor(SwerveModuleName moduleName) {
+        String name = "Drivebase/" + moduleName + "/Drive";
+        super(
+                name,
+                DriveMotorState.OFF,
+                new LinearVelocityModule(
+                        name,
+                        MotorIO.buildMotor(new MotorConfig(
+                                moduleName.drive(),
+                                DriveMotorConstants.SENSOR_TO_MECHANISM_RATIO,
+                                NeutralModeValue.Brake,
+                                DriveMotorConstants.FEEDFORWARD_VALUES))));
     }
 
     /** States of the drive motor. */
@@ -56,28 +57,17 @@ final class DriveMotor extends StateMachine<DriveMotor.DriveMotorState> {
         static final Off OFF = new Off();
     }
 
-    /** Updates the motor inputs. */
-    @Override
-    protected void updateInputs() {
-        module.updateInputs();
-    }
-
     /** Applies the behavior for the current state. */
     @Override
     protected void execute() {
+        super.execute();
+
         switch (state) {
             case DriveMotorState.Off() -> module.setVoltage(Volts.of(0.0));
             case DriveMotorState.Drive(Velocity velocity) -> module.setDynamicVelocity(velocity);
             case DriveMotorState.Tune(double velocity) ->
                 module.setDynamicVelocity(DriveMotorConstants.MAX_VELOCITY.times(velocity));
         }
-    }
-
-    /** Logs any desired outputs from the drive motor. */
-    @Override
-    protected void logOutputs() {
-        logState();
-        module.log();
     }
 
     /** Returns the current position of the drive mechanism. */

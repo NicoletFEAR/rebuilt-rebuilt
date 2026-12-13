@@ -7,8 +7,8 @@ import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.system.StateMachine;
 import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 
@@ -18,18 +18,20 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  * <p>The indexer is driven by an {@link AngularVelocityModule}; each state maps to either zero voltage or a velocity
  * setpoint defined in {@link IndexerConstants}.
  */
-final class Indexer extends StateMachine<Indexer.IndexerState> {
-    private final AngularVelocityModule module;
+final class Indexer extends Mechanism<Indexer.IndexerState, AngularVelocityModule> {
 
     /** Creates the indexer. */
     Indexer() {
-        super("Launcher/Indexer", IndexerState.OFF);
-        module = new AngularVelocityModule(
+        String name = "Launcher/Indexer";
+        super(
                 name,
-                MotorIO.buildMotor(new MotorConfig(
-                        DeviceIds.INDEXER,
-                        IndexerConstants.SENSOR_TO_MECHANISM_RATIO,
-                        IndexerConstants.FEEDFORWARD_VALUES)));
+                IndexerState.OFF,
+                new AngularVelocityModule(
+                        name,
+                        MotorIO.buildMotor(new MotorConfig(
+                                DeviceIds.INDEXER,
+                                IndexerConstants.SENSOR_TO_MECHANISM_RATIO,
+                                IndexerConstants.FEEDFORWARD_VALUES))));
     }
 
     /** States of the indexer. */
@@ -57,15 +59,11 @@ final class Indexer extends StateMachine<Indexer.IndexerState> {
         static final Extake EXTAKE = new Extake();
     }
 
-    /** Updates the motor inputs. */
-    @Override
-    protected void updateInputs() {
-        module.updateInputs();
-    }
-
     /** Applies the behavior for the current state. */
     @Override
     protected void execute() {
+        super.execute();
+
         switch (state) {
             case IndexerState.Off() -> module.setVoltage(Volts.of(0.0));
             case IndexerState.Index() -> module.setVelocitySetpoint(IndexerConstants.INDEX_VELOCITY);
@@ -73,13 +71,6 @@ final class Indexer extends StateMachine<Indexer.IndexerState> {
             case IndexerState.Tune(double velocity) ->
                 module.setDynamicVelocity(IndexerConstants.MAX_VELOCITY.times(velocity));
         }
-    }
-
-    /** Logs any desired outputs from the indexer. */
-    @Override
-    protected void logOutputs() {
-        logState();
-        module.log();
     }
 
     /** Constants for the indexer. */

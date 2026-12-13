@@ -4,7 +4,7 @@ import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 
 import com.nicoletfear.lib.system.State;
-import com.nicoletfear.lib.system.StateMachine;
+import com.nicoletfear.lib.system.Subsystem;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.AngleUnit;
 import com.nicoletfear.robot.subsystems.drivebase.DriveMotor.DriveMotorState;
@@ -19,7 +19,7 @@ import org.wpilib.math.kinematics.SwerveModuleVelocity;
  * <p>In the {@link SwerveModuleState.Drive} state, the commanded module velocity is optimized against the current turn
  * angle (including cosine scaling) before being applied to the drive and turn motors.
  */
-final class SwerveModule extends StateMachine<SwerveModule.SwerveModuleState> {
+final class SwerveModule extends Subsystem<SwerveModule.SwerveModuleState> {
     private final DriveMotor drive;
     private final TurnMotor turn;
 
