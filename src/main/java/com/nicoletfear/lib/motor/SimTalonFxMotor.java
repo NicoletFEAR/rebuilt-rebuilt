@@ -1,5 +1,9 @@
 package com.nicoletfear.lib.motor;
 
+import static com.nicoletfear.lib.units.AngleUnit.Radians;
+import static com.nicoletfear.lib.units.AngleUnit.Rotations;
+import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
+import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
 import static org.wpilib.units.Units.Volts;
 
 import com.ctre.phoenix6.sim.TalonFXSimState;
@@ -26,6 +30,7 @@ import org.wpilib.system.Timer;
 public final class SimTalonFxMotor extends TalonFxMotor {
 
     private final DCMotorSim motorModel;
+    private final double rotorToMechanismRatio;
     private final TalonFXSimState motorSim;
     private double lastUpdateTimestamp = 0.0;
 
@@ -37,9 +42,9 @@ public final class SimTalonFxMotor extends TalonFxMotor {
      */
     public SimTalonFxMotor(MotorConfig config) {
         super(config);
+        rotorToMechanismRatio = this.config.rotorToSensorRatio() * this.config.sensorToMechanismRatio();
         motorModel = new DCMotorSim(
-                Models.singleJointedArmFromPhysicalConstants(
-                        DCMotor.getKrakenX60(1), 0.004, this.config.sensorToMechanismRatio()),
+                Models.singleJointedArmFromPhysicalConstants(DCMotor.getKrakenX60(1), 0.004, rotorToMechanismRatio),
                 DCMotor.getKrakenX60(1));
         motorSim = motor.getSimState();
     }
@@ -62,9 +67,9 @@ public final class SimTalonFxMotor extends TalonFxMotor {
         motorModel.update(timestamp - lastUpdateTimestamp);
         lastUpdateTimestamp = timestamp;
 
-        motorSim.setRawRotorPosition(motorModel.getAngularPosition());
-        motorSim.setRotorVelocity(motorModel.getAngularVelocity());
-        motorSim.setRotorAcceleration(motorModel.getAngularAcceleration());
+        motorSim.setRawRotorPosition(Rotations.from(motorModel.getAngularPosition() * rotorToMechanismRatio, Radians));
+        motorSim.setRotorVelocity(
+                RotationsPerSecond.from(motorModel.getAngularVelocity() * rotorToMechanismRatio, RadiansPerSecond));
 
         signals.refreshAll();
         inputs.connected = signals.isAllGood();

@@ -37,6 +37,8 @@ final class DriveMotor extends Mechanism<DriveMotor.DriveMotorState, LinearVeloc
                         MotorIO.buildMotor(new MotorConfig(
                                 moduleName.drive(),
                                 DriveMotorConstants.SENSOR_TO_MECHANISM_RATIO,
+                                1.0,
+                                DriveMotorConstants.RADIAN_TO_METER_RATIO,
                                 NeutralModeValue.Brake,
                                 DriveMotorConstants.FEEDFORWARD_VALUES))));
     }
@@ -83,13 +85,15 @@ final class DriveMotor extends Mechanism<DriveMotor.DriveMotorState, LinearVeloc
     /** Constants for the swerve module drive motors. */
     static final class DriveMotorConstants {
         /** Sensor-to-mechanism ratio for the drive motors. */
-        private static final double SENSOR_TO_MECHANISM_RATIO =
-                425.0 / 63.0 / DrivebaseConstants.WHEEL_RADIUS.in(Meters);
+        private static final double SENSOR_TO_MECHANISM_RATIO = 425.0 / 63.0;
+
+        /** Ratio of radians of rotation to meters traveled. */
+        private static final double RADIAN_TO_METER_RATIO = 1 / DrivebaseConstants.WHEEL_RADIUS.in(Meters);
 
         /** Feedforward and feedback gains for the drive motors. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.0, 0.0, 0.0, 0.0, 2.5, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.0, 0.0, 0.0, 0.0, 0.8, 0.0);
 
-        /** Maximum translational speed of the drive base. */
+        /** Maximum velocity of the drive motors. */
         static final Velocity MAX_VELOCITY = MetersPerSecond.of(4.8);
 
         private DriveMotorConstants() {

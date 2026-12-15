@@ -19,6 +19,7 @@ import com.nicoletfear.lib.units.Velocity;
 public final class LinearVelocityModule extends Module {
 
     private Velocity desiredVelocity = MetersPerSecond.of(0.0);
+    private final double radianToMeterRatio;
 
     /**
      * Creates a linear velocity module.
@@ -28,6 +29,7 @@ public final class LinearVelocityModule extends Module {
      */
     public LinearVelocityModule(String name, MotorIO motor) {
         super(name, motor);
+        radianToMeterRatio = this.motor.getConfig().radianToMeterRatio();
     }
 
     /**
@@ -43,7 +45,7 @@ public final class LinearVelocityModule extends Module {
      */
     public void setVelocitySetpoint(Velocity velocity) {
         desiredVelocity = velocity;
-        motor.setVelocitySetpoint(RadiansPerSecond.of(desiredVelocity.in(MetersPerSecond)));
+        motor.setVelocitySetpoint(RadiansPerSecond.of(desiredVelocity.in(MetersPerSecond) * radianToMeterRatio));
     }
 
     /**
@@ -59,7 +61,7 @@ public final class LinearVelocityModule extends Module {
      */
     public void setDynamicVelocity(Velocity velocity) {
         desiredVelocity = velocity;
-        motor.setDynamicVelocity(RadiansPerSecond.of(desiredVelocity.in(MetersPerSecond)));
+        motor.setDynamicVelocity(RadiansPerSecond.of(desiredVelocity.in(MetersPerSecond) * radianToMeterRatio));
     }
 
     /**
@@ -70,7 +72,7 @@ public final class LinearVelocityModule extends Module {
      * @return current mechanism position as a {@link Distance}
      */
     public Distance getPosition() {
-        return Meters.of(inputs.position.in(Radians));
+        return Meters.of(inputs.position.in(Radians) / radianToMeterRatio);
     }
 
     /**
@@ -81,7 +83,7 @@ public final class LinearVelocityModule extends Module {
      * @return current mechanism linear velocity
      */
     public Velocity getVelocity() {
-        return MetersPerSecond.of(inputs.velocity.in(RadiansPerSecond));
+        return MetersPerSecond.of(inputs.velocity.in(RadiansPerSecond) / radianToMeterRatio);
     }
 
     /** Logs the velocity and desired velocity of the module to AdvantageScope. */

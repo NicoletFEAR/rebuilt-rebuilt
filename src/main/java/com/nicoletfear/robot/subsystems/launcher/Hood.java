@@ -3,6 +3,7 @@ package com.nicoletfear.robot.subsystems.launcher;
 import static com.nicoletfear.lib.units.AngleUnit.Rotations;
 import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.ToleranceConstants;
 import com.nicoletfear.lib.module.position.AbsEncoderAngularPositionModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
@@ -35,6 +36,7 @@ final class Hood extends Mechanism<Hood.HoodState, AbsEncoderAngularPositionModu
                                 DeviceIds.HOOD,
                                 1.0,
                                 HoodConstants.SENSOR_TO_MECHANISM_RATIO,
+                                NeutralModeValue.Brake,
                                 HoodConstants.FEEDFORWARD_VALUES)),
                         AbsEncoderIO.buildAbsEncoder(
                                 new AbsEncoderConfig(DeviceIds.HOOD_ENCODER, HoodConstants.HOOD_OFFSET))));

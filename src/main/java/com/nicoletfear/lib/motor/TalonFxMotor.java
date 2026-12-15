@@ -104,8 +104,8 @@ public class TalonFxMotor extends MotorIO {
         motor = new TalonFX(this.config.id().id(), this.config.id().bus());
         Configurator.applyTalonFxConfiguration(motor, this.config.getTalonFXConfiguration());
 
-        positionSignal = motor.getRotorPosition();
-        velocitySignal = motor.getRotorVelocity();
+        positionSignal = motor.getPosition();
+        velocitySignal = motor.getVelocity();
         accelerationSignal = motor.getAcceleration();
         voltageSignal = motor.getMotorVoltage();
         statorCurrentSignal = motor.getStatorCurrent();

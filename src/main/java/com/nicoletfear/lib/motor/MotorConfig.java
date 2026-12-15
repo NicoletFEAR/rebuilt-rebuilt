@@ -23,6 +23,8 @@ import java.util.Optional;
  * @param sensorToMechanismRatio number of radians of sensor rotation associated with 1 radian of mechanism rotation or
  *     1 meter of mechanism movement
  * @param rotorToSensorRatio number of radians of rotor rotation associated with 1 radian of sensor rotation
+ * @param radianToMeterRatio number of radians of mechanism rotation associated with 1 meter of movement; for linear
+ *     modules
  * @param neutralMode neutral behavior of the motor when no output is applied
  * @param feedforwardValues PID and feedforward gains for the motor
  * @param alignment optional alignment used when configuring the motor as a follower
@@ -31,6 +33,7 @@ public record MotorConfig(
         CanId id,
         double sensorToMechanismRatio,
         double rotorToSensorRatio,
+        double radianToMeterRatio,
         NeutralModeValue neutralMode,
         FeedforwardValues feedforwardValues,
         Optional<MotorAlignmentValue> alignment) {
@@ -69,6 +72,32 @@ public record MotorConfig(
     }
 
     /**
+     * Creates a motor configuration using no follower alignment and the default neutral mode.
+     *
+     * @param id CAN ID and CAN bus of the motor
+     * @param sensorToMechanismRatio number of radians of sensor rotation associated with 1 radian of mechanism rotation
+     *     or 1 meter of mechanism movement
+     * @param rotorToSensorRatio number of radians of rotor rotation associated with 1 radian of sensor rotatio
+     * @param radianToMeterRatio number of radians of mechanism rotation associated with 1 meter of movement
+     * @param feedforwardValues PID and feedforward gains for the motor
+     */
+    public MotorConfig(
+            CanId id,
+            double sensorToMechanismRatio,
+            double rotorToSensorRatio,
+            double radianToMeterRatio,
+            FeedforwardValues feedforwardValues) {
+        this(
+                id,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                NeutralModeValue.Coast,
+                feedforwardValues,
+                Optional.empty());
+    }
+
+    /**
      * Creates a motor configuration using the default rotor-to-sensor ratio and no follower alignment.
      *
      * <p>The default rotor-to-sensor ratio is 1.
@@ -103,7 +132,35 @@ public record MotorConfig(
             double rotorToSensorRatio,
             NeutralModeValue neutralMode,
             FeedforwardValues feedforwardValues) {
-        this(id, sensorToMechanismRatio, rotorToSensorRatio, neutralMode, feedforwardValues, Optional.empty());
+        this(id, sensorToMechanismRatio, rotorToSensorRatio, 1.0, neutralMode, feedforwardValues, Optional.empty());
+    }
+
+    /**
+     * Creates a motor configuration using no follower alignment.
+     *
+     * @param id CAN ID and CAN bus of the motor
+     * @param sensorToMechanismRatio number of radians of sensor rotation associated with 1 radian of mechanism rotation
+     *     or 1 meter of mechanism movement
+     * @param rotorToSensorRatio number of radians of rotor rotation associated with 1 radian of sensor rotatio
+     * @param radianToMeterRatio number of radians of mechanism rotation associated with 1 meter of movement
+     * @param neutralMode neutral behavior of the motor when no output is applied
+     * @param feedforwardValues PID and feedforward gains for the motor
+     */
+    public MotorConfig(
+            CanId id,
+            double sensorToMechanismRatio,
+            double rotorToSensorRatio,
+            double radianToMeterRatio,
+            NeutralModeValue neutralMode,
+            FeedforwardValues feedforwardValues) {
+        this(
+                id,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                Optional.empty());
     }
 
     /**
@@ -123,7 +180,7 @@ public record MotorConfig(
             double sensorToMechanismRatio,
             FeedforwardValues feedforwardValues,
             MotorAlignmentValue alignment) {
-        this(id, sensorToMechanismRatio, 1.0, NeutralModeValue.Coast, feedforwardValues, Optional.of(alignment));
+        this(id, sensorToMechanismRatio, 1.0, 1.0, NeutralModeValue.Coast, feedforwardValues, Optional.of(alignment));
     }
 
     /**
@@ -154,29 +211,64 @@ public record MotorConfig(
      */
     public MotorConfig withId(CanId id) {
         return new MotorConfig(
-                id, sensorToMechanismRatio, rotorToSensorRatio, neutralMode, feedforwardValues, alignment);
+                id,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                alignment);
     }
 
     /**
-     * Creates a new motor configuration with all the values of the current one except for a different sensor to
-     * mechanism ratio.
+     * Creates a new motor configuration with all the values of the current one except for a different
+     * sensor-to-mechanism ratio.
      *
-     * @param sensorToMechanismRatio new sensor to mechanism ratio
+     * @param sensorToMechanismRatio new sensor-to-mechanism ratio
      */
     public MotorConfig withSensorToMechanismRatio(double sensorToMechanismRatio) {
         return new MotorConfig(
-                id, sensorToMechanismRatio, rotorToSensorRatio, neutralMode, feedforwardValues, alignment);
+                id,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                alignment);
     }
 
     /**
-     * Creates a new motor configuration with all the values of the current one except for a different rotor to sensor
+     * Creates a new motor configuration with all the values of the current one except for a different rotor-to-sensor
      * ratio.
      *
-     * @param rotorToSensorRatio new rotor to sensor ratio
+     * @param rotorToSensorRatio new rotor-to-sensor ratio
      */
     public MotorConfig withRotorToSensorRatio(double rotorToSensorRatio) {
         return new MotorConfig(
-                id, sensorToMechanismRatio, rotorToSensorRatio, neutralMode, feedforwardValues, alignment);
+                id,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                alignment);
+    }
+
+    /**
+     * Creates a new motor configuration with all the values of the current one except for a different radian-to-meter
+     * ratio.
+     *
+     * @param radianToMeterRatio new radian-to-meter ratio
+     */
+    public MotorConfig withRadianToMeterRatio(double radianToMeterRatio) {
+        return new MotorConfig(
+                id,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                alignment);
     }
 
     /**
@@ -186,7 +278,13 @@ public record MotorConfig(
      */
     public MotorConfig withNeutralMode(NeutralModeValue neutralMode) {
         return new MotorConfig(
-                id, sensorToMechanismRatio, rotorToSensorRatio, neutralMode, feedforwardValues, alignment);
+                id,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                alignment);
     }
 
     /**
@@ -196,7 +294,13 @@ public record MotorConfig(
      */
     public MotorConfig withFeedforwardValues(FeedforwardValues feedforwardValues) {
         return new MotorConfig(
-                id, sensorToMechanismRatio, rotorToSensorRatio, neutralMode, feedforwardValues, alignment);
+                id,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                alignment);
     }
 
     /**
@@ -206,12 +310,24 @@ public record MotorConfig(
      */
     public MotorConfig withAlignment(MotorAlignmentValue alignment) {
         return new MotorConfig(
-                id, sensorToMechanismRatio, rotorToSensorRatio, neutralMode, feedforwardValues, Optional.of(alignment));
+                id,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                Optional.of(alignment));
     }
 
     /** Creates a new motor configuration with all the values of the current one, except with no alignment. */
     public MotorConfig withoutAlignment() {
         return new MotorConfig(
-                id, sensorToMechanismRatio, rotorToSensorRatio, neutralMode, feedforwardValues, Optional.empty());
+                id,
+                sensorToMechanismRatio,
+                rotorToSensorRatio,
+                radianToMeterRatio,
+                neutralMode,
+                feedforwardValues,
+                Optional.empty());
     }
 }

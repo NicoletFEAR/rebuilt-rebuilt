@@ -101,7 +101,7 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, MultiAngularVel
 
         /** Feedforward and feedback gains for the flywheel motors. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(0.0, 0.0, 0.0, 0.0, 0.13, 0.0);
+                new FeedforwardValues(0.8, 0.0, 0.0, 0.0, 0.32, 0.0);
 
         /** Sensor-to-mechanism ratio for the flywheels. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 0.8;

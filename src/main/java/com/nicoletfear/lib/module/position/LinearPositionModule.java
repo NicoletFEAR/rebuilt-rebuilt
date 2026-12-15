@@ -16,6 +16,7 @@ import com.nicoletfear.lib.units.Distance;
 public class LinearPositionModule extends Module {
 
     private Distance desiredPosition = Meters.of(0.0);
+    private final double radianToMeterRatio;
 
     /**
      * Creates a linear position module.
@@ -25,6 +26,7 @@ public class LinearPositionModule extends Module {
      */
     public LinearPositionModule(String name, MotorIO motor) {
         super(name, motor);
+        radianToMeterRatio = this.motor.getConfig().radianToMeterRatio();
     }
 
     /**
@@ -39,7 +41,7 @@ public class LinearPositionModule extends Module {
      */
     public void setPositionSetpoint(Distance position) {
         desiredPosition = position;
-        motor.setPositionSetpoint(Radians.of(desiredPosition.in(Meters)));
+        motor.setPositionSetpoint(Radians.of(desiredPosition.in(Meters) * radianToMeterRatio));
     }
 
     /**
@@ -54,7 +56,7 @@ public class LinearPositionModule extends Module {
      */
     public void setDynamicPosition(Distance position) {
         desiredPosition = position;
-        motor.setDynamicPosition(Radians.of(desiredPosition.in(Meters)));
+        motor.setDynamicPosition(Radians.of(desiredPosition.in(Meters) * radianToMeterRatio));
     }
 
     /**
@@ -65,7 +67,7 @@ public class LinearPositionModule extends Module {
      * @return current mechanism position as a {@link Distance}
      */
     public Distance getPosition() {
-        return Meters.of(inputs.position.in(Radians));
+        return Meters.of(inputs.position.in(Radians) / radianToMeterRatio);
     }
 
     /** Logs the position and desired position of the module to AdvantageScope. */

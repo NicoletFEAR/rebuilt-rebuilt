@@ -80,7 +80,7 @@ final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AbsEncoderAngu
         private static final double ROTOR_TO_SENSOR_RATIO = 150.0 / 7.0;
 
         /** Feedforward and feedback gains for the turn motors. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(4.0, 0.0, 0.5, 0.0, 0.0, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(5.5, 0.0, 0.01, 0.0, 0.0, 0.0);
 
         /**
          * Absolute encoder offset for each turn mechanism. Use {@link SwerveModuleName#offset()} instead of referencing

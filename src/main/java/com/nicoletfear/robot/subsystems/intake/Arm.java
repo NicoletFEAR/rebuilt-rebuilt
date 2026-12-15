@@ -2,6 +2,7 @@ package com.nicoletfear.robot.subsystems.intake;
 
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.module.position.LinearPositionModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
@@ -29,6 +30,9 @@ final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
                         MotorIO.buildMotor(new MotorConfig(
                                 DeviceIds.INTAKE_ARM,
                                 ArmConstants.SENSOR_TO_MECHANISM_RATIO,
+                                1.0,
+                                ArmConstants.RADIAN_TO_METER_RATIO,
+                                NeutralModeValue.Brake,
                                 ArmConstants.FEEDFORWARD_VALUES))));
     }
 
@@ -66,10 +70,13 @@ final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
     private static final class ArmConstants {
 
         /** Feedforward and feedback gains for the arm motor. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(4.0, 0.0, 0.5, 0.0, 0.0, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.367, 0.0, 0.0, 0.0, 0.0, 0.0);
 
-        /** Sensor-to-mechanism ratio for the arm, in rotor radians per meter of extension. */
-        private static final double SENSOR_TO_MECHANISM_RATIO = 40.0 / 3.0;
+        /** Sensor-to-mechanism ratio for the arm. */
+        private static final double SENSOR_TO_MECHANISM_RATIO = 20.0 / 3.0;
+
+        /** Ratio of radians of rotation of the motor to meters extended of the arm. */
+        private static final double RADIAN_TO_METER_RATIO = 2.0;
 
         /** Extension of the deployed arm position. */
         private static final Distance DEPLOY_DISTANCE = Meters.of(0.2);
