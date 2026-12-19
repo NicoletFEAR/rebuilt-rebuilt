@@ -72,7 +72,7 @@ final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AngularPositio
 
         /** Feedforward and feedback gains for the turn motors. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(5.5, 0.0, 0.01, 0.0, 0.0, 0.0);
+                new FeedforwardValues().withP(5.5).withD(0.01);
 
         /**
          * Absolute encoder offset for each turn mechanism. Use {@link SwerveModuleName#offset()} instead of referencing

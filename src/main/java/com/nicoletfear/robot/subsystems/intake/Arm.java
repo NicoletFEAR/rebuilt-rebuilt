@@ -65,7 +65,7 @@ final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
 
         /** Feedforward and feedback gains for the arm motor. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(25.0, 0.0, 0.15, 0.0, 0.0, 0.0);
+                new FeedforwardValues().withP(25.0).withD(0.15);
 
         /** Sensor-to-mechanism ratio for the arm. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 20.0 / 3.0;

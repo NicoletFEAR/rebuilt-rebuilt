@@ -75,7 +75,7 @@ final class Hood extends Mechanism<Hood.HoodState, AngularPositionModule> {
         private static final Angle HOOD_OFFSET = Rotations.of(-0.25439453125);
 
         /** Feedforward and feedback gains for the hood motor. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(6.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues().withP(6.0);
 
         /** Sensor-to-mechanism ratio for the hood. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 30.0;

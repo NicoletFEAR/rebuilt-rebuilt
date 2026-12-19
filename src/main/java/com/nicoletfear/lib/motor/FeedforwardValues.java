@@ -20,17 +20,72 @@ import com.ctre.phoenix6.configs.Slot0Configs;
 public record FeedforwardValues(double p, double i, double d, double s, double v, double a, double g) {
 
     /**
-     * Creates feedforward values with the gravity feedforward gain set to zero.
-     *
-     * @param p proportional gain
-     * @param i integral gain
-     * @param d derivative gain
-     * @param s static feedforward gain
-     * @param v velocity feedforward gain
-     * @param a acceleration feedforward gain
+     * Creates feedforward values with every gain set to 0.
      */
-    public FeedforwardValues(double p, double i, double d, double s, double v, double a) {
-        this(p, i, d, s, v, a, 0.0);
+    public FeedforwardValues() {
+        this(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+    }
+
+    /**
+     * Creates new feedforward values with all the values of the current one except for a new 'p' value.
+     * 
+     * @param p new 'p' value
+     */
+    public FeedforwardValues withP(double p) {
+        return new FeedforwardValues(p, i, d, s, v, a, g);
+    }
+
+    /**
+     * Creates new feedforward values with all the values of the current one except for a new 'i' value.
+     * 
+     * @param i new 'i' value
+     */
+    public FeedforwardValues withI(double i) {
+        return new FeedforwardValues(p, i, d, s, v, a, g);
+    }
+
+    /**
+     * Creates new feedforward values with all the values of the current one except for a new 'd' value.
+     * 
+     * @param d new 'd' value
+     */
+    public FeedforwardValues withD(double d) {
+        return new FeedforwardValues(p, i, d, s, v, a, g);
+    }
+
+    /**
+     * Creates new feedforward values with all the values of the current one except for a new 's' value.
+     * 
+     * @param s new 's' value
+     */
+    public FeedforwardValues withS(double s) {
+        return new FeedforwardValues(p, i, d, s, v, a, g);
+    }
+
+    /**
+     * Creates new feedforward values with all the values of the current one except for a new 'v' value.
+     * 
+     * @param v new 'v' value
+     */
+    public FeedforwardValues withV(double v) {
+        return new FeedforwardValues(p, i, d, s, v, a, g);
+    }
+    /**
+     * Creates new feedforward values with all the values of the current one except for a new 'a' value.
+     * 
+     * @param a new 'a' value
+     */
+    public FeedforwardValues withA(double a) {
+        return new FeedforwardValues(p, i, d, s, v, a, g);
+    }
+
+    /**
+     * Creates new feedforward values with all the values of the current one except for a new 'g' value.
+     * 
+     * @param g new 'g' value
+     */
+    public FeedforwardValues withG(double g) {
+        return new FeedforwardValues(p, i, d, s, v, a, g);
     }
 
     /**

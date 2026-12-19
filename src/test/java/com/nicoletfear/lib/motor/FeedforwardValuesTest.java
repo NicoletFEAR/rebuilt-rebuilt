@@ -21,13 +21,6 @@ class FeedforwardValuesTest {
     }
 
     @Test
-    void sixArgumentConstructorDefaultsGravityToZero() {
-        FeedforwardValues values = new FeedforwardValues(1.0, 2.0, 3.0, 4.0, 5.0, 6.0);
-
-        assertEquals(0.0, values.g(), ToleranceConstants.EPSILON);
-    }
-
-    @Test
     void convertsToSlot0Configs() {
         FeedforwardValues values = new FeedforwardValues(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0);
 

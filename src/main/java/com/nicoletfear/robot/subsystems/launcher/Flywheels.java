@@ -90,7 +90,7 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, AngularVelocity
     private static final class FlywheelConstants {
 
         /** Feedforward and feedback gains for the flywheel motors. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(2.0, 0.0, 0.0, 0.0, 0.1, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues().withP(2.0).withV(0.1);
 
         /** Sensor-to-mechanism ratio for the flywheels. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 0.8;

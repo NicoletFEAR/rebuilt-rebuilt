@@ -81,7 +81,7 @@ final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
 
         /** Feedforward and feedback gains for the wheel motor. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(3.0, 0.0, 0.0, 0.0, 0.07, 0.0);
+                new FeedforwardValues().withP(3.0).withV(0.07);
 
         /** Sensor-to-mechanism ratio for the wheels. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 0.6;

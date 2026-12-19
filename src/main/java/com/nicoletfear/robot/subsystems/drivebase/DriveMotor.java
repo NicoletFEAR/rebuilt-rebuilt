@@ -84,7 +84,7 @@ final class DriveMotor extends Mechanism<DriveMotor.DriveMotorState, LinearVeloc
         private static final double RADIAN_TO_METER_RATIO = 1 / DrivebaseConstants.WHEEL_RADIUS.in(Meters);
 
         /** Feedforward and feedback gains for the drive motors. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.0, 0.0, 0.0, 0.0, 0.8, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues().withV(0.8);
 
         /** Maximum velocity of the drive motors. */
         static final Velocity MAX_VELOCITY = MetersPerSecond.of(4.8);

@@ -74,7 +74,7 @@ final class Indexer extends Mechanism<Indexer.IndexerState, AngularVelocityModul
 
         /** Feedforward and feedback gains for the indexer motor. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(1.0, 0.0, 0.0, 0.0, 0.12, 0.0);
+                new FeedforwardValues().withP(1.0).withV(0.12);
 
         /** Sensor-to-mechanism ratio for the indexer. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 1.0;
