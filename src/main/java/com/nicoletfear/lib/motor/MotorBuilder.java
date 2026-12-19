@@ -192,7 +192,7 @@ public record MotorBuilder(
      * Creates a new motor configuration with all the values of the current one except for a different remote CANcoder
      * ID.
      *
-     * @param alignment new remote encoder ID to use
+     * @param remoteCanCoderId new remote encoder ID to use
      */
     public MotorBuilder withRemoteCanCoderId(CanId remoteCanCoderId) {
         return new MotorBuilder(

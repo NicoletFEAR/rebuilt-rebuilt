@@ -53,7 +53,6 @@ public record BeamBreakBuilder(BeamBreakDevice device, Distance proximityThresho
      * Creates the correct beam break based on the device type in the provided configuration and whether the robot is
      * being simulated or not.
      *
-     * @param config configuration for the beam break
      * @return the correct beam break implementation
      */
     public BeamBreak build() {

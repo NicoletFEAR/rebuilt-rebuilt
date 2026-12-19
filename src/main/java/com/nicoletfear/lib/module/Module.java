@@ -2,10 +2,10 @@ package com.nicoletfear.lib.module;
 
 import com.nicoletfear.lib.motor.Motor;
 import com.nicoletfear.lib.motor.MotorBuilder;
-import com.nicoletfear.lib.motor.MotorIOInputsAutoLogged;
-import com.nicoletfear.lib.sensor.absencoder.AbsEncoderIOInputsAutoLogged;
+import com.nicoletfear.lib.motor.MotorInputsAutoLogged;
 import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoder;
 import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderBuilder;
+import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderInputsAutoLogged;
 import com.nicoletfear.lib.units.Voltage;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
@@ -25,7 +25,7 @@ public abstract class Module {
     protected final Motor leader;
 
     /** Logged inputs containing the current state of the motor. */
-    protected final MotorIOInputsAutoLogged inputs = new MotorIOInputsAutoLogged();
+    protected final MotorInputsAutoLogged inputs = new MotorInputsAutoLogged();
 
     /** Name used to identify and log this module. */
     protected final String name;
@@ -34,7 +34,7 @@ public abstract class Module {
     protected final @Nullable AbsoluteEncoder absoluteEncoder;
 
     /** Logged inputs containing the current state and position of the absolute encoder. */
-    protected final AbsEncoderIOInputsAutoLogged absoluteEncoderInputs = new AbsEncoderIOInputsAutoLogged();
+    protected final AbsoluteEncoderInputsAutoLogged absoluteEncoderInputs = new AbsoluteEncoderInputsAutoLogged();
 
     /** Number of follower motors controlled by this module. */
     private final int numberOfFollowers;
@@ -43,7 +43,7 @@ public abstract class Module {
     private final Motor[] followers;
 
     /** Logged inputs for each follower motor. */
-    private final MotorIOInputsAutoLogged[] followerInputs;
+    private final MotorInputsAutoLogged[] followerInputs;
 
     /**
      * Creates a module using the provided leader and followers, then updates inputs so that subclass constructors can
@@ -62,7 +62,7 @@ public abstract class Module {
 
         numberOfFollowers = followers.length;
         this.followers = new Motor[numberOfFollowers];
-        followerInputs = new MotorIOInputsAutoLogged[numberOfFollowers];
+        followerInputs = new MotorInputsAutoLogged[numberOfFollowers];
 
         for (int i = 0; i < numberOfFollowers; i++) {
             this.followers[i] = followers[i].build();
@@ -71,7 +71,7 @@ public abstract class Module {
                     Optional.ofNullable(followers[i].alignment())
                             .orElseThrow(() -> new IllegalArgumentException(
                                     "Every follower config must have the `alignment` field set")));
-            followerInputs[i] = new MotorIOInputsAutoLogged();
+            followerInputs[i] = new MotorInputsAutoLogged();
             this.followers[i].updateInputs(followerInputs[i]);
         }
     }
@@ -95,7 +95,7 @@ public abstract class Module {
 
         numberOfFollowers = followers.length;
         this.followers = new Motor[numberOfFollowers];
-        followerInputs = new MotorIOInputsAutoLogged[numberOfFollowers];
+        followerInputs = new MotorInputsAutoLogged[numberOfFollowers];
 
         for (int i = 0; i < numberOfFollowers; i++) {
             this.followers[i] = followers[i].build();
@@ -104,7 +104,7 @@ public abstract class Module {
                     Optional.ofNullable(followers[i].alignment())
                             .orElseThrow(() -> new IllegalArgumentException(
                                     "Every follower config must have the `alignment` field set")));
-            followerInputs[i] = new MotorIOInputsAutoLogged();
+            followerInputs[i] = new MotorInputsAutoLogged();
             this.followers[i].updateInputs(followerInputs[i]);
         }
     }

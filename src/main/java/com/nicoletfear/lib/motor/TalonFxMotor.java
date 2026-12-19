@@ -29,7 +29,6 @@ import com.nicoletfear.lib.units.CurrentUnit;
 import com.nicoletfear.lib.units.TemperatureUnit;
 import com.nicoletfear.lib.units.Voltage;
 import com.nicoletfear.lib.units.VoltageUnit;
-import org.jspecify.annotations.Nullable;
 import org.wpilib.units.measure.AngularAcceleration;
 import org.wpilib.units.measure.Current;
 import org.wpilib.units.measure.Temperature;
@@ -49,8 +48,6 @@ public class TalonFxMotor implements Motor {
     final TalonFX motor;
 
     private final CanId id;
-
-    private final @Nullable MotorAlignmentValue alignment;
 
     /** Collection of status signals used to retrieve motor inputs. */
     final StatusSignalCollection signals = new StatusSignalCollection(6);
@@ -108,7 +105,6 @@ public class TalonFxMotor implements Motor {
     public TalonFxMotor(MotorBuilder config) {
         id = config.id();
         motor = new TalonFX(id.id(), id.bus());
-        alignment = config.alignment();
         Configurator.applyTalonFxConfiguration(motor, config.getTalonFXConfiguration());
 
         positionSignal = motor.getPosition();
