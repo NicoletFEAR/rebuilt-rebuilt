@@ -17,7 +17,7 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
 /**
  * Launcher flywheels.
  *
- * <p>A leader motor drives the flywheels; one or more follower motors are configured to follow it. Each state maps to
+ * <p>A leader motor drives the flywheels; one or follower motor is configured to follow it. Each state maps to
  * either zero voltage, the idle velocity, or a commanded launch velocity.
  */
 final class Flywheels extends Mechanism<Flywheels.FlywheelState, MultiAngularVelocityModule> {
@@ -101,7 +101,7 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, MultiAngularVel
 
         /** Feedforward and feedback gains for the flywheel motors. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(0.8, 0.0, 0.0, 0.0, 0.32, 0.0);
+                new FeedforwardValues(2.0, 0.0, 0.0, 0.0, 0.1, 0.0);
 
         /** Sensor-to-mechanism ratio for the flywheels. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 0.8;
@@ -113,7 +113,8 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, MultiAngularVel
         private static final AngularVelocity IDLE_VELOCITY = RotationsPerSecond.of(50);
 
         private FlywheelConstants() {
-            /* Keep this constructor empty */
+            throw new UnsupportedOperationException(
+                    "FlywheelConstants is a constants class and should not be instantiated.");
         }
     }
 }

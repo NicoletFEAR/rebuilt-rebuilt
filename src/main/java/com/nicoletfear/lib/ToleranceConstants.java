@@ -29,6 +29,7 @@ public final class ToleranceConstants {
     public static final double EPSILON = 1e-12;
 
     private ToleranceConstants() {
-        // Keep this constructor empty.
+        throw new UnsupportedOperationException(
+                "ToleranceConstants is a constants class and should not be instantiated.");
     }
 }

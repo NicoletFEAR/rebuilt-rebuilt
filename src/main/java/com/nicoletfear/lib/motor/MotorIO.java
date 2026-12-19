@@ -1,11 +1,6 @@
 package com.nicoletfear.lib.motor;
 
-import static com.nicoletfear.lib.units.AngleUnit.Radians;
-import static com.nicoletfear.lib.units.AngularAccelerationUnit.RadiansPerSecondSquared;
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
-import static com.nicoletfear.lib.units.CurrentUnit.Amps;
 import static com.nicoletfear.lib.units.TemperatureUnit.Kelvin;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.nicoletfear.lib.units.Angle;
@@ -29,7 +24,7 @@ import org.wpilib.framework.RobotBase;
 public abstract class MotorIO {
 
     /** Configuration associated with this motor. */
-    protected final MotorConfig config;
+    final MotorConfig config;
 
     /**
      * Creates a motor IO interface using the provided motor configuration.
@@ -91,22 +86,22 @@ public abstract class MotorIO {
         public boolean connected = false;
 
         /** Current motor rotor position. */
-        public Angle position = Radians.of(0.0);
+        public Angle position = Angle.ZERO;
 
         /** Current motor rotor angular velocity. */
-        public AngularVelocity velocity = RadiansPerSecond.of(0.0);
+        public AngularVelocity velocity = AngularVelocity.ZERO;
 
         /** Current motor rotor angular acceleration. */
-        public AngularAcceleration acceleration = RadiansPerSecondSquared.of(0.0);
+        public AngularAcceleration acceleration = AngularAcceleration.ZERO;
 
         /** Current voltage being applied to the motor. */
-        public Voltage voltage = Volts.of(0.0);
+        public Voltage voltage = Voltage.ZERO;
 
         /** Current being drawn by the motor stator. */
-        public Current statorCurrent = Amps.of(0.0);
+        public Current statorCurrent = Current.ZERO;
 
         /** Current being supplied to the motor controller. */
-        public Current supplyCurrent = Amps.of(0.0);
+        public Current supplyCurrent = Current.ZERO;
 
         /** Current motor temperature. */
         public Temperature temperature = Kelvin.of(294.0);

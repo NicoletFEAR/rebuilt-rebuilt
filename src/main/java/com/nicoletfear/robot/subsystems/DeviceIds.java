@@ -63,6 +63,6 @@ public final class DeviceIds {
     public static final CanId INTAKE_ARM = new CanId(INTAKE_BUS, 19);
 
     private DeviceIds() {
-        // Keep this constructor empty.
+        throw new UnsupportedOperationException("DeviceIds is a constants class and should not be instantiated.");
     }
 }

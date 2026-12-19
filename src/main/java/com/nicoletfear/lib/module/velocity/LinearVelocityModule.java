@@ -18,7 +18,7 @@ import com.nicoletfear.lib.units.Velocity;
  */
 public final class LinearVelocityModule extends Module {
 
-    private Velocity desiredVelocity = MetersPerSecond.of(0.0);
+    private Velocity desiredVelocity = Velocity.ZERO;
     private final double radianToMeterRatio;
 
     /**

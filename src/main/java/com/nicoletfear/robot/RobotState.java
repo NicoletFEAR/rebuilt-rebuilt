@@ -1,7 +1,5 @@
 package com.nicoletfear.robot;
 
-import static com.nicoletfear.lib.units.TimeUnit.Seconds;
-
 import com.nicoletfear.lib.estimate.OdometryMeasurement;
 import com.nicoletfear.lib.units.Timestamp;
 import org.littletonrobotics.junction.Logger;
@@ -19,7 +17,7 @@ public final class RobotState {
     private Pose2d estimatedPose = Pose2d.ZERO;
 
     /** Timestamp of the odometry measurement that produced {@link #estimatedPose}. */
-    private Timestamp lastTimestamp = Seconds.timestamp(0.0);
+    private Timestamp lastTimestamp = Timestamp.ZERO;
 
     /**
      * Records an odometry measurement.

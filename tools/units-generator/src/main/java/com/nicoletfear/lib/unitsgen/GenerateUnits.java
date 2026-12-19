@@ -227,7 +227,12 @@ public final class GenerateUnits {
                 .append(quantity.name())
                 .append("(double value) {\n        super(value, ")
                 .append(javaString(quantity.baseUnitSymbol()))
-                .append(");\n    }\n");
+                .append(");\n    }\n\n");
+        out.append("    public static final ")
+                .append(quantity.name())
+                .append(" ZERO = new ")
+                .append(quantity.name())
+                .append("(0.0);\n");
 
         for (String extra : quantity.quantityCode()) {
             out.append("\n    ").append(extra.replace("\n", "\n    ")).append("\n");

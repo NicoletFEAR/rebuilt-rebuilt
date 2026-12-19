@@ -1,7 +1,5 @@
 package com.nicoletfear.lib.module.velocity;
 
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
-
 import com.nicoletfear.lib.module.Module;
 import com.nicoletfear.lib.motor.MotorIO;
 import com.nicoletfear.lib.units.AngularVelocity;
@@ -14,7 +12,7 @@ import com.nicoletfear.lib.units.AngularVelocity;
  */
 public class AngularVelocityModule extends Module {
 
-    private AngularVelocity desiredVelocity = RadiansPerSecond.of(0.0);
+    private AngularVelocity desiredVelocity = AngularVelocity.ZERO;
 
     /**
      * Creates an angular velocity module.

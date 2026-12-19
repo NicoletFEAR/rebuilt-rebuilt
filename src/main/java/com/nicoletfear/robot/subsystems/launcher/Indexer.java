@@ -77,7 +77,8 @@ final class Indexer extends Mechanism<Indexer.IndexerState, AngularVelocityModul
     private static final class IndexerConstants {
 
         /** Feedforward and feedback gains for the indexer motor. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(1.0, 0.0, 0.0, 0.0, 0.12, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES =
+                new FeedforwardValues(1.0, 0.0, 0.0, 0.0, 0.12, 0.0);
 
         /** Sensor-to-mechanism ratio for the indexer. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 1.0;
@@ -92,7 +93,8 @@ final class Indexer extends Mechanism<Indexer.IndexerState, AngularVelocityModul
         private static final AngularVelocity EXTAKE_VELOCITY = RotationsPerSecond.of(-50.0);
 
         private IndexerConstants() {
-            /* Keep this constructor empty */
+            throw new UnsupportedOperationException(
+                    "IndexerConstants is a constants class and should not be instantiated.");
         }
     }
 }

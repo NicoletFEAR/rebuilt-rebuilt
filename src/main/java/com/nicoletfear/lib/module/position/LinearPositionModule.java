@@ -15,7 +15,7 @@ import com.nicoletfear.lib.units.Distance;
  */
 public class LinearPositionModule extends Module {
 
-    private Distance desiredPosition = Meters.of(0.0);
+    private Distance desiredPosition = Distance.ZERO;
     private final double radianToMeterRatio;
 
     /**

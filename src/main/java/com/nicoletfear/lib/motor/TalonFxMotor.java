@@ -44,31 +44,31 @@ import org.wpilib.units.measure.Temperature;
 public class TalonFxMotor extends MotorIO {
 
     /** Physical TalonFX motor controller. */
-    protected final TalonFX motor;
+    final TalonFX motor;
 
     /** Collection of status signals used to retrieve motor inputs. */
-    protected final StatusSignalCollection signals = new StatusSignalCollection(6);
+    final StatusSignalCollection signals = new StatusSignalCollection(6);
 
     /** Rotor position status signal. */
-    protected final StatusSignal<org.wpilib.units.measure.Angle> positionSignal;
+    final StatusSignal<org.wpilib.units.measure.Angle> positionSignal;
 
     /** Rotor angular velocity status signal. */
-    protected final StatusSignal<org.wpilib.units.measure.AngularVelocity> velocitySignal;
+    final StatusSignal<org.wpilib.units.measure.AngularVelocity> velocitySignal;
 
     /** Rotor angular acceleration status signal. */
-    protected final StatusSignal<AngularAcceleration> accelerationSignal;
+    final StatusSignal<AngularAcceleration> accelerationSignal;
 
     /** Motor voltage status signal. */
-    protected final StatusSignal<org.wpilib.units.measure.Voltage> voltageSignal;
+    final StatusSignal<org.wpilib.units.measure.Voltage> voltageSignal;
 
     /** Stator current status signal. */
-    protected final StatusSignal<Current> statorCurrentSignal;
+    final StatusSignal<Current> statorCurrentSignal;
 
     /** Supply current status signal. */
-    protected final StatusSignal<Current> supplyCurrentSignal;
+    final StatusSignal<Current> supplyCurrentSignal;
 
     /** Motor temperature status signal. */
-    protected final StatusSignal<Temperature> temperatureSignal;
+    final StatusSignal<Temperature> temperatureSignal;
 
     /** CTRE control request used to configure this motor as a follower. */
     private final Follower followerControl = new Follower(0, MotorAlignmentValue.Aligned);

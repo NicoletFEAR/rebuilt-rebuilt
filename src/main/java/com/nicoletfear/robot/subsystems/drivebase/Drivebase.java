@@ -212,7 +212,8 @@ public final class Drivebase extends Subsystem<Drivebase.DrivebaseState> {
         private static final AngularVelocity MAX_ANGULAR_VELOCITY = RadiansPerSecond.of(Math.PI * 3.0);
 
         private DrivebaseConstants() {
-            /* Keep this constructor empty. */
+            throw new UnsupportedOperationException(
+                    "DrivebaseConstants is a constants class and should not be instantiated.");
         }
     }
 }

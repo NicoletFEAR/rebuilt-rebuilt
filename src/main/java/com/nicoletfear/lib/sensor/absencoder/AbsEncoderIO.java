@@ -1,8 +1,5 @@
 package com.nicoletfear.lib.sensor.absencoder;
 
-import static com.nicoletfear.lib.units.AngleUnit.Radians;
-import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
-
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.AngularVelocity;
 import org.littletonrobotics.junction.AutoLog;
@@ -15,8 +12,8 @@ import org.wpilib.framework.RobotBase;
  */
 public abstract class AbsEncoderIO {
 
-    /** Configuration associated with thisabsolute encoder. */
-    protected final AbsEncoderConfig config;
+    /** Configuration associated with this absolute encoder. */
+    final AbsEncoderConfig config;
 
     /**
      * Creates an absolute encoder IO interface using the provided configuration.
@@ -58,10 +55,10 @@ public abstract class AbsEncoderIO {
         public boolean connected = false;
 
         /** The angular position of the absolute encoder. */
-        public Angle position = Radians.of(0.0);
+        public Angle position = Angle.ZERO;
 
         /** The angular velocity of the absolute encoder. */
-        public AngularVelocity velocity = RadiansPerSecond.of(0.0);
+        public AngularVelocity velocity = AngularVelocity.ZERO;
     }
 
     /**

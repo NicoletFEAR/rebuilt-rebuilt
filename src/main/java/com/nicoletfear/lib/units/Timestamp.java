@@ -8,6 +8,8 @@ import org.littletonrobotics.junction.Logger;
 public final class Timestamp {
     private double value;
 
+    public static final Timestamp ZERO = new Timestamp(0.0);
+
     /** Initializes a timestamp with a value, in seconds. */
     Timestamp(double value) {
         this.value = value;

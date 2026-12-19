@@ -27,7 +27,8 @@ public interface State extends LoggableOutputs {
         Class<? extends State> c = getClass();
 
         if (this instanceof Record) {
-            Logger.recordOutput(key + "/Name", StringHelpers.pascalCaseToWords(c.getSimpleName()));
+            String stateName = StringHelpers.pascalCaseToWords(c.getSimpleName());
+            Logger.recordOutput(key + "/Name", stateName);
 
             // Loops over all components associated with the record
             for (RecordComponent component : c.getRecordComponents()) {
@@ -40,16 +41,16 @@ public interface State extends LoggableOutputs {
 
                     // Logs the value of the component based on the component's type
                     if (value instanceof LoggableOutputs loggable) {
-                        loggable.log(key + "/" + fieldName);
+                        loggable.log(key + "/" + fieldName + " (" + stateName + ")");
                     } else if (value instanceof SwerveModuleVelocity loggable) {
-                        Logger.recordOutput(key + "/" + fieldName, loggable);
+                        Logger.recordOutput(key + "/" + fieldName + " (" + stateName + ")", loggable);
                     } else if (value instanceof Double loggable) {
-                        Logger.recordOutput(key + "/" + fieldName, loggable);
+                        Logger.recordOutput(key + "/" + fieldName + " (" + stateName + ")", loggable);
                     } else {
-                        throw new RuntimeException("Field `" + fieldName + "` is not loggable");
+                        throw new RuntimeException("Field `" + fieldName + "` of state `" + stateName + "` is not loggable");
                     }
                 } catch (Exception e) {
-                    throw new RuntimeException("Failed to extract field `" + fieldName + "`", e);
+                    throw new RuntimeException("Failed to extract field `" + fieldName + "` of state `" + stateName + "`", e);
                 }
             }
         } else if (this instanceof Enum<?> e) {

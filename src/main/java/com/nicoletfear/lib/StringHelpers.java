@@ -70,6 +70,6 @@ public final class StringHelpers {
     }
 
     private StringHelpers() {
-        // Keep this constructor empty.
+        throw new UnsupportedOperationException("StringHelpers is a utility class and should not be instantiated.");
     }
 }

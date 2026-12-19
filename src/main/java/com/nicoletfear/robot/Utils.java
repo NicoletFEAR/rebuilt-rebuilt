@@ -22,6 +22,6 @@ public final class Utils {
     }
 
     private Utils() {
-        // Keep this constructor empty.
+        throw new UnsupportedOperationException("Utils is a utility class and should not be instantiated.");
     }
 }

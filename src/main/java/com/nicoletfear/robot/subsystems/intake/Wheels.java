@@ -30,7 +30,7 @@ final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
                         name,
                         MotorIO.buildMotor(new MotorConfig(
                                 DeviceIds.INTAKE_WHEELS,
-                                WheelConstants.ROTOR_TO_MECHANISM_RATIO,
+                                WheelConstants.SENSOR_TO_MECHANISM_RATIO,
                                 WheelConstants.FEEDFORWARD_VALUES))));
     }
 
@@ -84,10 +84,11 @@ final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
     private static final class WheelConstants {
 
         /** Feedforward and feedback gains for the wheel motor. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(1.0, 0.0, 0.0, 0.0, 0.8, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES =
+                new FeedforwardValues(3.0, 0.0, 0.0, 0.0, 0.07, 0.0);
 
         /** Sensor-to-mechanism ratio for the wheels. */
-        private static final double ROTOR_TO_MECHANISM_RATIO = 0.6;
+        private static final double SENSOR_TO_MECHANISM_RATIO = 0.6;
 
         /** Maximum angular velocity of the wheels. */
         private static final AngularVelocity MAX_VELOCITY = RadiansPerSecond.of(Math.PI * 100.0);
@@ -102,7 +103,8 @@ final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
         private static final AngularVelocity EXTAKE_VELOCITY = RadiansPerSecond.of(Math.PI * -100.0);
 
         private WheelConstants() {
-            /* Keep this constructor empty */
+            throw new UnsupportedOperationException(
+                    "WheelConstants is a constants class and should not be instantiated.");
         }
     }
 }

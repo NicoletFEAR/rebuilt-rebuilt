@@ -15,6 +15,7 @@ public final class ExecutionConstants {
     public static final Frequency LOOP_PERIOD = Hertz.of(50);
 
     private ExecutionConstants() {
-        // Keep this constructor empty.
+        throw new UnsupportedOperationException(
+                "ExecutionConstants is a constants class and should not be instantiated.");
     }
 }

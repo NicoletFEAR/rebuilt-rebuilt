@@ -4,6 +4,8 @@ import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.AngleUnit.Rotations;
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
+import static com.nicoletfear.lib.units.MomentOfInertiaUnit.KilogramSquareMeters;
+import static com.nicoletfear.lib.units.TimeUnit.Seconds;
 import static org.wpilib.units.Units.Volts;
 
 import com.ctre.phoenix6.sim.TalonFXSimState;
@@ -11,6 +13,7 @@ import com.nicoletfear.lib.units.AngleUnit;
 import com.nicoletfear.lib.units.AngularVelocityUnit;
 import com.nicoletfear.lib.units.CurrentUnit;
 import com.nicoletfear.lib.units.TemperatureUnit;
+import com.nicoletfear.lib.units.Timestamp;
 import com.nicoletfear.lib.units.VoltageUnit;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.math.system.Models;
@@ -32,7 +35,7 @@ public final class SimTalonFxMotor extends TalonFxMotor {
     private final DCMotorSim motorModel;
     private final double rotorToMechanismRatio;
     private final TalonFXSimState motorSim;
-    private double lastUpdateTimestamp = 0.0;
+    private Timestamp lastUpdateTimestamp = Seconds.timestamp(Timer.getTimestamp());
 
     /**
      * Creates a simulated TalonFX motor using the provided configuration, in the same way a real motor would be
@@ -44,7 +47,8 @@ public final class SimTalonFxMotor extends TalonFxMotor {
         super(config);
         rotorToMechanismRatio = this.config.rotorToSensorRatio() * this.config.sensorToMechanismRatio();
         motorModel = new DCMotorSim(
-                Models.singleJointedArmFromPhysicalConstants(DCMotor.getKrakenX60(1), 0.004, rotorToMechanismRatio),
+                Models.singleJointedArmFromPhysicalConstants(
+                        DCMotor.getKrakenX60(1), KilogramSquareMeters.raw(0.004), rotorToMechanismRatio),
                 DCMotor.getKrakenX60(1));
         motorSim = motor.getSimState();
     }
@@ -63,8 +67,8 @@ public final class SimTalonFxMotor extends TalonFxMotor {
         motorSim.setSupplyVoltage(RobotController.getBatteryVoltage());
         motorModel.setInputVoltage(motorSim.getMotorVoltageMeasure().in(Volts));
 
-        double timestamp = Timer.getTimestamp();
-        motorModel.update(timestamp - lastUpdateTimestamp);
+        Timestamp timestamp = Seconds.timestamp(Timer.getTimestamp());
+        motorModel.update(timestamp.since(lastUpdateTimestamp).in(Seconds));
         lastUpdateTimestamp = timestamp;
 
         motorSim.setRawRotorPosition(Rotations.from(motorModel.getAngularPosition() * rotorToMechanismRatio, Radians));

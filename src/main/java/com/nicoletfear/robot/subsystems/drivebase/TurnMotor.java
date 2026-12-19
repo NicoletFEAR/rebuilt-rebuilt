@@ -76,11 +76,12 @@ final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AbsEncoderAngu
 
     /** Constants for the swerve module turn motors. */
     static final class TurnMotorConstants {
-        /** Sensor-to-mechanism ratio for the turn motors. */
+        /** Rotor-to-sensor ratio for the turn motors. */
         private static final double ROTOR_TO_SENSOR_RATIO = 150.0 / 7.0;
 
         /** Feedforward and feedback gains for the turn motors. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(5.5, 0.0, 0.01, 0.0, 0.0, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES =
+                new FeedforwardValues(5.5, 0.0, 0.01, 0.0, 0.0, 0.0);
 
         /**
          * Absolute encoder offset for each turn mechanism. Use {@link SwerveModuleName#offset()} instead of referencing
@@ -96,7 +97,8 @@ final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AbsEncoderAngu
         }
 
         private TurnMotorConstants() {
-            /* Keep this constructor empty. */
+            throw new UnsupportedOperationException(
+                    "TurnMotorConstants is a constants class and should not be instantiated.");
         }
     }
 }

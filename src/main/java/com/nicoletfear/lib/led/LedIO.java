@@ -1,7 +1,6 @@
 package com.nicoletfear.lib.led;
 
 import static com.nicoletfear.lib.units.TemperatureUnit.Kelvin;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
 import com.nicoletfear.lib.units.Temperature;
 import com.nicoletfear.lib.units.Voltage;
@@ -12,7 +11,7 @@ import org.wpilib.util.Color;
 public abstract class LedIO {
 
     /** Configuration associated with this LED controller. */
-    protected final LedConfig config;
+    final LedConfig config;
 
     /**
      * Creates an LED controller IO interface using the provided configuration.
@@ -45,7 +44,7 @@ public abstract class LedIO {
         public boolean connected = false;
 
         /** Voltage being supplied to the LED controller. */
-        public Voltage voltage = Volts.of(0.0);
+        public Voltage voltage = Voltage.ZERO;
 
         /** Temperature of the LED controller. */
         public Temperature temperature = Kelvin.of(294.0);

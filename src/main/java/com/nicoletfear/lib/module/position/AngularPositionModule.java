@@ -1,7 +1,5 @@
 package com.nicoletfear.lib.module.position;
 
-import static com.nicoletfear.lib.units.AngleUnit.Radians;
-
 import com.nicoletfear.lib.module.Module;
 import com.nicoletfear.lib.motor.MotorIO;
 import com.nicoletfear.lib.units.Angle;
@@ -15,7 +13,7 @@ import org.wpilib.math.geometry.Rotation2d;
  */
 public class AngularPositionModule extends Module {
 
-    private Angle desiredPosition = Radians.of(0.0);
+    private Angle desiredPosition = Angle.ZERO;
 
     /**
      * Creates an angular position module.

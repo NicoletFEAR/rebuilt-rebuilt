@@ -97,7 +97,8 @@ final class DriveMotor extends Mechanism<DriveMotor.DriveMotorState, LinearVeloc
         static final Velocity MAX_VELOCITY = MetersPerSecond.of(4.8);
 
         private DriveMotorConstants() {
-            /* Keep this constructor empty. */
+            throw new UnsupportedOperationException(
+                    "DriveMotorConstants is a constants class and should not be instantiated.");
         }
     }
 }

@@ -56,6 +56,11 @@ public abstract class Module {
         motor.setVoltage(voltage);
     }
 
+    /** Sets the voltage output of the motor to zero. */
+    public void off() {
+        motor.setVoltage(Voltage.ZERO);
+    }
+
     /** Logs useful data from the module, like desired velocity or desired position. */
     public abstract void log();
 }

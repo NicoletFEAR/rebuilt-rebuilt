@@ -28,4 +28,8 @@ public final class DeviceConstants {
      * example, with a motor, would make the motor spin backwards.
      */
     public static final Voltage MIN_VOLTAGE = MAX_VOLTAGE.negative();
+
+    private DeviceConstants() {
+        throw new UnsupportedOperationException("DeviceConstants is a constants class and should not be instantiated.");
+    }
 }

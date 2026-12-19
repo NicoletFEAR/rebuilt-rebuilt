@@ -60,7 +60,7 @@ final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
         super.execute();
 
         switch (state) {
-            case ArmState.Retract() -> module.setPositionSetpoint(Meters.of(0.0));
+            case ArmState.Retract() -> module.setPositionSetpoint(Distance.ZERO);
             case ArmState.Deploy() -> module.setPositionSetpoint(ArmConstants.DEPLOY_DISTANCE);
             case ArmState.Tune(Distance distance) -> module.setDynamicPosition(distance);
         }
@@ -70,7 +70,8 @@ final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
     private static final class ArmConstants {
 
         /** Feedforward and feedback gains for the arm motor. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.367, 0.0, 0.0, 0.0, 0.0, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES =
+                new FeedforwardValues(25.0, 0.0, 0.15, 0.0, 0.0, 0.0);
 
         /** Sensor-to-mechanism ratio for the arm. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 20.0 / 3.0;
@@ -82,7 +83,8 @@ final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
         private static final Distance DEPLOY_DISTANCE = Meters.of(0.2);
 
         private ArmConstants() {
-            /* Keep this constructor empty */
+            throw new UnsupportedOperationException(
+                    "ArmConstants is a constants class and should not be instantiated.");
         }
     }
 }

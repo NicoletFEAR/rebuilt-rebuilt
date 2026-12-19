@@ -9,7 +9,7 @@ public abstract class Component {
     /** Name used to identify and log this system. */
     protected String name;
 
-    protected final Component[] components;
+    final Component[] components;
 
     /**
      * Creates a component made up of the specified components.
@@ -47,7 +47,7 @@ public abstract class Component {
      * Runs the periodic loop once.
      *
      * <p>Should only ever be called on the top-level periodic system, which will almost always be
-     * {@link RobotContainer}.
+     * {@link com.nicoletfear.robot.RobotContainer}.
      */
     public void loop() {
         updateInputs();

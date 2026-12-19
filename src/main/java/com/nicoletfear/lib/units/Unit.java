@@ -6,9 +6,9 @@ package com.nicoletfear.lib.units;
  * @param <S> the unit's own type
  */
 public abstract class Unit<S extends Unit<S>> {
-    protected double inBaseUnits;
+    double inBaseUnits;
 
-    protected Unit(double inBaseUnits) {
+    Unit(double inBaseUnits) {
         this.inBaseUnits = inBaseUnits;
     }
 

@@ -13,10 +13,10 @@ import org.littletonrobotics.junction.inputs.LoggableInputs;
  * @param <U> the quantity's associated unit type
  */
 public abstract class Quantity<S extends Quantity<S, U>, U extends Unit<U>> implements LoggableInputs, LoggableOutputs {
-    protected double value;
-    protected String baseUnitSymbol;
+    double value;
+    String baseUnitSymbol;
 
-    protected Quantity(double value, String baseUnitSymbol) {
+    Quantity(double value, String baseUnitSymbol) {
         this.value = value;
         this.baseUnitSymbol = baseUnitSymbol;
     }

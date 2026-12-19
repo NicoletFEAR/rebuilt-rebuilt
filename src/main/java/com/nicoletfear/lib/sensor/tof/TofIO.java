@@ -1,7 +1,5 @@
 package com.nicoletfear.lib.sensor.tof;
 
-import static com.nicoletfear.lib.units.DistanceUnit.Meters;
-
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.units.Distance;
 import org.littletonrobotics.junction.AutoLog;
@@ -42,7 +40,7 @@ public interface TofIO {
         public boolean connected = false;
 
         /** Current distance measured by the sensor. */
-        public Distance distance = Meters.of(0.0);
+        public Distance distance = Distance.ZERO;
     }
 
     /**

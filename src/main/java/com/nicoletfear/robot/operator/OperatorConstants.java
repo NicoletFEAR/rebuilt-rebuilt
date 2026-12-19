@@ -13,6 +13,7 @@ public final class OperatorConstants {
     public static final double TRIGGER_THRESHOLD = 0.95;
 
     private OperatorConstants() {
-        // Keep this constructor empty.
+        throw new UnsupportedOperationException(
+                "OperatorConstants is a constants class and should not be instantiated.");
     }
 }

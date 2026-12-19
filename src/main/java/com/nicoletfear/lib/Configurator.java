@@ -77,6 +77,6 @@ public final class Configurator {
     }
 
     private Configurator() {
-        // Keep this constructor empty.
+        throw new UnsupportedOperationException("Configurator is a utility class and should not be instantiated.");
     }
 }
