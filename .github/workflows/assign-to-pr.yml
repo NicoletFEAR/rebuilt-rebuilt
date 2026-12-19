@@ -1,0 +1,84 @@
+name: Assign Members to PR
+
+on:
+  pull_request:
+    types: [opened, edited, reopened]
+
+permissions:
+  issues: read
+  pull_requests: write
+
+jobs:
+  assign:
+    name: Assign members to PR
+    runs_on: ubuntu-latest
+
+    steps:
+      - name: Copy assignees to PR from linked issues
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const prNumber = context.payload.pull_request.number;
+
+            // 1. Fetch issues linked via GitHub UI or closing keywords (GraphQL)
+            const query = `
+              query($owner: String!, $repo: String!, $prNumber: Int!) {
+                repository(owner: $owner, name: $repo) {
+                  pullRequest(number: $prNumber) {
+                    closingIssuesReferences(first: 10) {
+                      nodes {
+                        assignees(first: 10) {
+                          nodes { login }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            `;
+
+            const graphqlResult = await github.graphql(query, { owner, repo, prNumber });
+            const linkedIssues = graphqlResult.repository.pullRequest.closingIssuesReferences.nodes;
+
+            const assigneesToAdd = new Set();
+
+            for (const issue of linkedIssues) {
+              for (const user of issue.assignees.nodes) {
+                assigneesToAdd.add(user.login);
+              }
+            }
+
+            // 2. Fallback: Check PR body for any "#123" issue mentions not caught by closing keywords
+            const body = context.payload.pull_request.body || '';
+            const issueMatches = [...body.matchAll(/(?:^|\s)#(\d+)\b/g)].map(m => parseInt(m[1], 10));
+
+            for (const issueNum of issueMatches) {
+              try {
+                const { data: issue } = await github.rest.issues.get({
+                  owner,
+                  repo,
+                  issue_number: issueNum,
+                });
+                // Ensure it is an issue and not another PR
+                if (!issue.pull_request && issue.assignees) {
+                  issue.assignees.forEach(a => assigneesToAdd.add(a.login));
+                }
+              } catch (err) {
+                core.info(`Could not fetch #${issueNum}: ${err.message}`);
+              }
+            }
+
+            // 3. Assign the collected users to the Pull Request
+            const finalAssignees = Array.from(assigneesToAdd);
+            if (finalAssignees.length > 0) {
+              await github.rest.issues.addAssignees({
+                owner,
+                repo,
+                issue_number: prNumber,
+                assignees: finalAssignees,
+              });
+              core.info(`Assigned PR #${prNumber} to: ${finalAssignees.join(', ')}`);
+            } else {
+              core.info('No assignees found on related issues.');
+            }
