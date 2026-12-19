@@ -1,18 +1,15 @@
 package com.nicoletfear.robot;
 
-import static com.nicoletfear.lib.units.TimeUnit.Seconds;
-
 import com.nicoletfear.lib.estimate.OdometryMeasurement;
 import com.nicoletfear.lib.units.Timestamp;
 import org.littletonrobotics.junction.Logger;
 import org.wpilib.math.geometry.Pose2d;
 
 /**
- * Holds the robot's estimated field-relative pose and the timestamp of the measurement that
- * produced it.
+ * Holds the robot's estimated field-relative pose and the timestamp of the measurement that produced it.
  *
- * <p>Instances of this class are shared between the drive subsystem (which produces odometry
- * measurements) and other consumers of the robot's pose.
+ * <p>Instances of this class are shared between the drive subsystem (which produces odometry measurements) and other
+ * consumers of the robot's pose.
  */
 public final class RobotState {
 
@@ -20,13 +17,13 @@ public final class RobotState {
     private Pose2d estimatedPose = Pose2d.ZERO;
 
     /** Timestamp of the odometry measurement that produced {@link #estimatedPose}. */
-    private Timestamp lastTimestamp = Seconds.timestamp(0.0);
+    private Timestamp lastTimestamp = Timestamp.ZERO;
 
     /**
      * Records an odometry measurement.
      *
-     * <p>The measurement is applied only if its timestamp is after {@link #lastTimestamp}; older
-     * measurements are ignored.
+     * <p>The measurement is applied only if its timestamp is after {@link #lastTimestamp}; older measurements are
+     * ignored.
      *
      * @param measurement the odometry measurement to record
      */
@@ -37,9 +34,13 @@ public final class RobotState {
         }
     }
 
-    /** Logs the estimated pose and the last odometry timestamp. */
-    public void log() {
-        Logger.recordOutput("Robot State/Estimated Pose", estimatedPose);
-        lastTimestamp.log("Robot State/Last Timestamp");
+    /**
+     * Logs the estimated pose and the last odometry timestamp at the specified key.
+     *
+     * @param key key at which to log the data
+     */
+    public void log(String key) {
+        Logger.recordOutput(key + "/Estimated Pose", estimatedPose);
+        lastTimestamp.log(key + "/Last Timestamp");
     }
 }

@@ -1,73 +1,96 @@
 package com.nicoletfear.robot.subsystems.intake;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
 import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
-import com.nicoletfear.lib.statemachine.State;
-import com.nicoletfear.lib.statemachine.StateMachine;
+import com.nicoletfear.lib.system.Mechanism;
+import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.DeviceIds;
 
 /**
  * Intake wheels.
  *
- * <p>The wheels are driven by an {@link AngularVelocityModule}; each state maps to either zero
- * voltage or a velocity setpoint defined in {@link WheelConstants}.
+ * <p>The wheels are driven by an {@link AngularVelocityModule}; each state maps to either zero voltage or a velocity
+ * setpoint defined in {@link WheelConstants}.
  */
-final class Wheels extends StateMachine<Wheels.WheelState> {
-    private final AngularVelocityModule module;
+final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
 
     /** Creates the wheels. */
     Wheels() {
-        super("Intake/Wheels", WheelState.OFF);
-        module = new AngularVelocityModule(
+        String name = "Intake/Wheels";
+        super(
                 name,
-                MotorIO.buildMotor(new MotorConfig(
-                        DeviceIds.INTAKE_WHEELS,
-                        WheelConstants.ROTOR_TO_MECHANISM_RATIO,
-                        WheelConstants.FEEDFORWARD_VALUES)));
+                WheelState.OFF,
+                new AngularVelocityModule(
+                        name,
+                        MotorIO.buildMotor(new MotorConfig(
+                                DeviceIds.INTAKE_WHEELS,
+                                WheelConstants.SENSOR_TO_MECHANISM_RATIO,
+                                WheelConstants.FEEDFORWARD_VALUES))));
     }
 
     /** States of the wheels. */
-    enum WheelState implements State {
-        OFF,
-        JOSTLE,
-        INTAKE,
-        EXTAKE,
-    }
+    static sealed interface WheelState extends State
+            permits WheelState.Off, WheelState.Jostle, WheelState.Intake, WheelState.Extake, WheelState.Tune {
+        /** Wheels are off. */
+        static record Off() implements WheelState {}
 
-    /** Updates the motor inputs. */
-    void updateInputs() {
-        module.updateInputs();
+        /** Wheels are going at the right speed to jostle the balls while launching. */
+        static record Jostle() implements WheelState {}
+
+        /** Wheels are spinning to intake balls. */
+        static record Intake() implements WheelState {}
+
+        /** Wheels are spinning to extake balls. */
+        static record Extake() implements WheelState {}
+
+        /** Wheels spin at the given velocity (as a proportion of maximum velocity) for tuning purposes. */
+        static record Tune(double velocity) implements WheelState {}
+
+        /** Shared constant for the {@link Off} record to avoid unnecessary allocations. */
+        static final Off OFF = new Off();
+
+        /** Shared constant for the {@link Jostle} record to avoid unnecessary allocations. */
+        static final Jostle JOSTLE = new Jostle();
+
+        /** Shared constant for the {@link Intake} record to avoid unnecessary allocations. */
+        static final Intake INTAKE = new Intake();
+
+        /** Shared constant for the {@link Extake} record to avoid unnecessary allocations. */
+        static final Extake EXTAKE = new Extake();
     }
 
     /** Applies the behavior for the current state. */
-    void execute() {
-        switch (state) {
-            case OFF -> module.setVoltage(Volts.of(0.0));
-            case JOSTLE -> module.setVelocitySetpoint(WheelConstants.JOSTLE_VELOCITY);
-            case INTAKE -> module.setVelocitySetpoint(WheelConstants.INTAKE_VELOCITY);
-            case EXTAKE -> module.setVelocitySetpoint(WheelConstants.EXTAKE_VELOCITY);
-        }
-    }
+    @Override
+    protected void execute() {
+        super.execute();
 
-    /** Logs any desired outputs from the wheels. */
-    void logOutputs() {
-        logState();
+        switch (state) {
+            case WheelState.Off() -> module.off();
+            case WheelState.Jostle() -> module.setVelocitySetpoint(WheelConstants.JOSTLE_VELOCITY);
+            case WheelState.Intake() -> module.setVelocitySetpoint(WheelConstants.INTAKE_VELOCITY);
+            case WheelState.Extake() -> module.setVelocitySetpoint(WheelConstants.EXTAKE_VELOCITY);
+            case WheelState.Tune(double velocity) ->
+                module.setDynamicVelocity(WheelConstants.MAX_VELOCITY.times(velocity));
+        }
     }
 
     /** Constants for the intake wheels. */
     private static final class WheelConstants {
 
         /** Feedforward and feedback gains for the wheel motor. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.1, 0.0, 0.0, 0.1, 0.1, 0.1);
+        private static final FeedforwardValues FEEDFORWARD_VALUES =
+                new FeedforwardValues(3.0, 0.0, 0.0, 0.0, 0.07, 0.0);
 
         /** Sensor-to-mechanism ratio for the wheels. */
-        private static final double ROTOR_TO_MECHANISM_RATIO = 0.6;
+        private static final double SENSOR_TO_MECHANISM_RATIO = 0.6;
+
+        /** Maximum angular velocity of the wheels. */
+        private static final AngularVelocity MAX_VELOCITY = RadiansPerSecond.of(Math.PI * 100.0);
 
         /** Velocity commanded in the {@link WheelState#JOSTLE} state. */
         private static final AngularVelocity JOSTLE_VELOCITY = RadiansPerSecond.of(Math.PI * 15.0);
@@ -79,7 +102,8 @@ final class Wheels extends StateMachine<Wheels.WheelState> {
         private static final AngularVelocity EXTAKE_VELOCITY = RadiansPerSecond.of(Math.PI * -100.0);
 
         private WheelConstants() {
-            /* Keep this constructor empty */
+            throw new UnsupportedOperationException(
+                    "WheelConstants is a constants class and should not be instantiated.");
         }
     }
 }

@@ -7,9 +7,8 @@ import org.wpilib.units.measure.Distance;
 /**
  * Stores the configuration for a beam break sensor.
  *
- * <p>This record contains the CAN ID and CAN bus used by the sensor along with the sensor's
- * proximity threshold. The configuration can be converted into a CTRE {@link CANrangeConfiguration}
- * using {@link #getCanRangeConfiguration()}.
+ * <p>This record contains the CAN ID and CAN bus used by the sensor along with the sensor's proximity threshold. The
+ * configuration can be converted into a CTRE {@link CANrangeConfiguration} using {@link #getCanRangeConfiguration()}.
  *
  * @param device specification for the implementation of the beam break
  * @param proximityThreshold proximity threshold of the beam break

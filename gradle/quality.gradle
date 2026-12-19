@@ -22,7 +22,7 @@ spotless {
             include '**/*.java'
             exclude spotlessExcludes
         }
-        palantirJavaFormat()
+        palantirJavaFormat().formatJavadoc(true)
         removeUnusedImports()
         trimTrailingWhitespace()
         endWithNewline()

@@ -1,4 +1,4 @@
-package com.nicoletfear.lib.statemachine;
+package com.nicoletfear.lib.system;
 
 import static com.nicoletfear.lib.units.TimeUnit.Seconds;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -18,14 +18,23 @@ class StateMachineTest {
         THIRD
     }
 
-    private static final class TestMachine extends StateMachine<TestState> {
+    private static final class TestMachine extends Subsystem<TestState> {
         TestMachine(TestState initialState) {
             super("Test Machine", initialState);
         }
+
+        @Override
+        protected void updateInputs() {}
+
+        @Override
+        protected void applyState() {}
+
+        @Override
+        protected void logOutputs() {}
     }
 
-    private static Object privateField(StateMachine<?> machine, String name) throws Exception {
-        Field field = StateMachine.class.getDeclaredField(name);
+    private static Object privateField(Subsystem<?> machine, String name) throws Exception {
+        Field field = Subsystem.class.getDeclaredField(name);
         field.setAccessible(true);
         return field.get(machine);
     }

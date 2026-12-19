@@ -13,16 +13,16 @@ import org.wpilib.simulation.RoboRioSim;
 /**
  * Main robot class, extending AdvantageKit's {@link LoggedRobot}.
  *
- * <p>Responsible for initializing logging (with build metadata from the generated BuildConstants
- * class), setting up the simulated driver station when running in simulation, and constructing the
- * {@link RobotContainer} that wires together the subsystems.
+ * <p>Responsible for initializing logging (with build metadata from the generated BuildConstants class), setting up the
+ * simulated driver station when running in simulation, and constructing the {@link RobotContainer} that wires together
+ * the subsystems.
  */
 public final class Robot extends LoggedRobot {
     private final RobotContainer robotContainer;
 
     /**
-     * Creates the robot: initializes logging, configures the simulation driver station if running in
-     * simulation, and constructs the robot container.
+     * Creates the robot: initializes logging, configures the simulation driver station if running in simulation, and
+     * constructs the robot container.
      */
     public Robot() {
         initLogging();
@@ -65,15 +65,12 @@ public final class Robot extends LoggedRobot {
     }
 
     /**
-     * Updates the inputs for all devices, then sets the subsystems' states, then runs the subsystems,
-     * then logs any desired information.
+     * Updates the inputs for all devices, then sets the subsystems' states, then runs the subsystems, then logs any
+     * desired information.
      */
     @Override
     public void robotPeriodic() {
-        robotContainer.updateInputs();
-        robotContainer.applyState();
-        robotContainer.execute();
-        robotContainer.logOutputs();
+        robotContainer.loop();
     }
 
     /** Runs while the robot is disabled; intentionally empty. */

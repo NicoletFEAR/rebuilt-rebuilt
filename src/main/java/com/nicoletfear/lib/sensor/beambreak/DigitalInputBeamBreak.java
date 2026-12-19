@@ -5,12 +5,12 @@ import org.wpilib.hardware.discrete.DigitalInput;
 /**
  * Real hardware implementation of {@link BeamBreakIO} using a WPILib {@link DigitalInput}.
  *
- * <p>This class provides an interface between the library's beam break sensor abstraction and a
- * beam break sensor connected to a roboRIO digital input. It retrieves the state of the digital
- * input and reports whether the beam is currently tripped.
+ * <p>This class provides an interface between the library's beam break sensor abstraction and a beam break sensor
+ * connected to a roboRIO digital input. It retrieves the state of the digital input and reports whether the beam is
+ * currently tripped.
  *
- * <p>Unlike CAN-based sensors, a {@link DigitalInput} does not provide a connection status, so this
- * implementation always reports the sensor as connected.
+ * <p>Unlike CAN-based sensors, a {@link DigitalInput} does not provide a connection status, so this implementation
+ * always reports the sensor as connected.
  */
 public class DigitalInputBeamBreak extends BeamBreakIO {
 
@@ -38,9 +38,9 @@ public class DigitalInputBeamBreak extends BeamBreakIO {
     /**
      * Updates the provided inputs with the current state of the beam break sensor.
      *
-     * <p>The digital input state is read and stored in the {@code tripped} field. The sensor is
-     * always reported as connected because WPILib's {@link DigitalInput} does not provide a way to
-     * determine whether a physical device is actually connected to the port.
+     * <p>The digital input state is read and stored in the {@code tripped} field. The sensor is always reported as
+     * connected because WPILib's {@link DigitalInput} does not provide a way to determine whether a physical device is
+     * actually connected to the port.
      *
      * @param inputs object that should be populated with the sensor's current inputs
      */

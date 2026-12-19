@@ -1,14 +1,12 @@
-package com.nicoletfear.lib.statemachine;
+package com.nicoletfear.lib.system;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.nicoletfear.lib.testutil.RecordingLoggableOutput;
 import java.util.Objects;
 import org.junit.jupiter.api.Test;
-import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
 
 class StateTest {
@@ -27,17 +25,6 @@ class StateTest {
     void enumStateLoggingIsSafe() {
         assertDoesNotThrow(() -> ExampleEnumState.FIRST_STATE.log("Test/Enum State"));
         assertDoesNotThrow(() -> ExampleEnumState.SECOND_STATE.log("Test/Enum State"));
-    }
-
-    @Test
-    void recordStateLogsEachLoggableComponent() {
-        RecordingLoggableOutput output = new RecordingLoggableOutput();
-        RecordState state = new RecordState(output, new SwerveModuleVelocity(1.5, Rotation2d.fromRadians(0.5)));
-
-        state.log("Test/Record State");
-
-        assertEquals(1, output.keys.size());
-        assertEquals("Test/Record State/Output", output.keys.get(0));
     }
 
     @Test

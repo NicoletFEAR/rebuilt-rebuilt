@@ -24,34 +24,31 @@ import java.util.stream.Stream;
  * <p>The specification lists one entry per quantity. Each entry provides:
  *
  * <ul>
- *   <li>{@code name} — class name, e.g. {@code "Distance"} (the matching unit class is {@code
- *       DistanceUnit}).
- *   <li>{@code dimension} — 8 integer exponents describing the physical dimension, in the order
- *       <em>length, mass, time, current, temperature, amount, luminous intensity, angle</em>. The
- *       angle exponent is treated as a base dimension, so torques and action-per-angle work out
- *       correctly. Entries whose dimension vectors collide are rejected; products and quotients
- *       that land on another entry's dimension vector generate {@code times}/{@code div} methods on
- *       both operands automatically (e.g. {@code Distance.div(Time) -> Velocity}).
+ *   <li>{@code name} — class name, e.g. {@code "Distance"} (the matching unit class is {@code DistanceUnit}).
+ *   <li>{@code dimension} — 8 integer exponents describing the physical dimension, in the order <em>length, mass, time,
+ *       current, temperature, amount, luminous intensity, angle</em>. The angle exponent is treated as a base
+ *       dimension, so torques and action-per-angle work out correctly. Entries whose dimension vectors collide are
+ *       rejected; products and quotients that land on another entry's dimension vector generate
+ *       {@code times}/{@code div} methods on both operands automatically (e.g. {@code Distance.div(Time) -> Velocity}).
  *   <li>{@code baseUnitSymbol} — symbol used when logging, e.g. {@code "m"}.
- *   <li>{@code units} — ordered map of constant name to conversion factor (in base units). The
- *       constant for factor 1.0 is the base unit, e.g. {@code "Meters": 1}.
+ *   <li>{@code units} — ordered map of constant name to conversion factor (in base units). The constant for factor 1.0
+ *       is the base unit, e.g. {@code "Meters": 1}.
  * </ul>
  *
  * <p>Optional per-entry fields:
  *
  * <ul>
- *   <li>{@code wpiUnits} — {@code {"measureType": "...", "unitName": "...", "constant": "..."}};
- *       emits a static {@code ofWpi(org.wpilib.units.measure.<measureType>)} factory that converts
- *       via {@code <constant>.of(quantity.in(org.wpilib.units.Units.<unitName>))}. {@code constant}
- *       is the name of the unit constant in {@code units} used to wrap the value; it defaults to
- *       {@code unitName} and must exist in {@code units}.
- *   <li>{@code imports} — extra imports spliced into both the quantity and unit classes (for
- *       spec-embedded {@code quantityCode}/{@code unitCode} snippets).
- *   <li>{@code quantityCode} — raw method source spliced into the quantity class right after the
- *       constructor (escape hatch for behavior that can't be expressed in the spec, e.g. rotation
- *       conversions).
- *   <li>{@code unitCode} — raw method source spliced into the unit class right after the {@code
- *       of}/{@code ofWpi} methods and before the unit constants.
+ *   <li>{@code wpiUnits} — {@code {"measureType": "...", "unitName": "...", "constant": "..."}}; emits a static
+ *       {@code ofWpi(org.wpilib.units.measure.<measureType>)} factory that converts via
+ *       {@code <constant>.of(quantity.in(org.wpilib.units.Units.<unitName>))}. {@code constant} is the name of the unit
+ *       constant in {@code units} used to wrap the value; it defaults to {@code unitName} and must exist in
+ *       {@code units}.
+ *   <li>{@code imports} — extra imports spliced into both the quantity and unit classes (for spec-embedded
+ *       {@code quantityCode}/{@code unitCode} snippets).
+ *   <li>{@code quantityCode} — raw method source spliced into the quantity class right after the constructor (escape
+ *       hatch for behavior that can't be expressed in the spec, e.g. rotation conversions).
+ *   <li>{@code unitCode} — raw method source spliced into the unit class right after the {@code of}/{@code ofWpi}
+ *       methods and before the unit constants.
  * </ul>
  */
 public final class GenerateUnits {
@@ -230,7 +227,12 @@ public final class GenerateUnits {
                 .append(quantity.name())
                 .append("(double value) {\n        super(value, ")
                 .append(javaString(quantity.baseUnitSymbol()))
-                .append(");\n    }\n");
+                .append(");\n    }\n\n");
+        out.append("    public static final ")
+                .append(quantity.name())
+                .append(" ZERO = new ")
+                .append(quantity.name())
+                .append("(0.0);\n");
 
         for (String extra : quantity.quantityCode()) {
             out.append("\n    ").append(extra.replace("\n", "\n    ")).append("\n");
@@ -563,9 +565,9 @@ public final class GenerateUnits {
     }
 
     /**
-     * {@code "wpiUnits": {"measureType": "...", "unitName": "..."}} emits {@code ofWpi(measureType)}
-     * doing {@code <constant>.of(quantity.in(Units.<unitName>))}. {@code constant} defaults to {@code
-     * unitName} and must exist in {@code units}.
+     * {@code "wpiUnits": {"measureType": "...", "unitName": "..."}} emits {@code ofWpi(measureType)} doing
+     * {@code <constant>.of(quantity.in(Units.<unitName>))}. {@code constant} defaults to {@code unitName} and must
+     * exist in {@code units}.
      */
     private record WpiUnits(String measureType, String unitName, String constant) {}
 

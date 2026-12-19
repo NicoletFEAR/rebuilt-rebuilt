@@ -6,9 +6,9 @@ package com.nicoletfear.lib.units;
  * @param <S> the unit's own type
  */
 public abstract class Unit<S extends Unit<S>> {
-    protected double inBaseUnits;
+    double inBaseUnits;
 
-    protected Unit(double inBaseUnits) {
+    Unit(double inBaseUnits) {
         this.inBaseUnits = inBaseUnits;
     }
 
@@ -24,9 +24,8 @@ public abstract class Unit<S extends Unit<S>> {
     }
 
     /**
-     * Does nothing to a raw double, but can be used as an annotation to indicate that this is its
-     * unit of measurement. Useful to show the unit of measurement of a double literal without adding
-     * a comment.
+     * Does nothing to a raw double, but can be used as an annotation to indicate that this is its unit of measurement.
+     * Useful to show the unit of measurement of a double literal without adding a comment.
      */
     public double raw(double quantity) {
         return quantity;

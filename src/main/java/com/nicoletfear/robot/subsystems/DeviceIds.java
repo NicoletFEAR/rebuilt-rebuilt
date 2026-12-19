@@ -19,20 +19,20 @@ public final class DeviceIds {
     public static final CANBus LAUNCHER_BUS = new CANBus(CANPort.CAN_S2);
 
     /**
-     * The drive motor IDs for each swerve module. Use {@link SwerveModuleName#drive()} instead of
-     * referencing this directly.
+     * The drive motor IDs for each swerve module. Use {@link SwerveModuleName#drive()} instead of referencing this
+     * directly.
      */
     public static final HashMap<SwerveModuleName, CanId> DRIVE = new HashMap<>();
 
     /**
-     * The turn motor IDs for each swerve module. Use {@link SwerveModuleName#turn()} instead of
-     * referencing this directly.
+     * The turn motor IDs for each swerve module. Use {@link SwerveModuleName#turn()} instead of referencing this
+     * directly.
      */
     public static final HashMap<SwerveModuleName, CanId> TURN = new HashMap<>();
 
     /**
-     * The absolute encoder IDs for each swerve module. Use {@link SwerveModuleName#absEncoder()}
-     * instead of referencing this directly.
+     * The absolute encoder IDs for each swerve module. Use {@link SwerveModuleName#absEncoder()} instead of referencing
+     * this directly.
      */
     public static final HashMap<SwerveModuleName, CanId> SWERVE_ABS_ENCODER = new HashMap<>();
 
@@ -63,6 +63,6 @@ public final class DeviceIds {
     public static final CanId INTAKE_ARM = new CanId(INTAKE_BUS, 19);
 
     private DeviceIds() {
-        // Keep this constructor empty.
+        throw new UnsupportedOperationException("DeviceIds is a constants class and should not be instantiated.");
     }
 }

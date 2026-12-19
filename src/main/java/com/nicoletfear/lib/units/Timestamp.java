@@ -5,8 +5,10 @@ import static com.nicoletfear.lib.units.TimeUnit.Seconds;
 import org.littletonrobotics.junction.Logger;
 
 /** Represents a specific moment in time, as opposed to a duration of time. */
-public class Timestamp {
+public final class Timestamp {
     private double value;
+
+    public static final Timestamp ZERO = new Timestamp(0.0);
 
     /** Initializes a timestamp with a value, in seconds. */
     Timestamp(double value) {
@@ -14,8 +16,7 @@ public class Timestamp {
     }
 
     /**
-     * Logs the timestamp's value in seconds to {@code key}/Value, and the unit (always seconds) to
-     * {@code key}/Unit.
+     * Logs the timestamp's value in seconds to {@code key}/Value, and the unit (always seconds) to {@code key}/Unit.
      *
      * @param key the key at which to log the timestamp
      */

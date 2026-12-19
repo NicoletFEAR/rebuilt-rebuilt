@@ -14,8 +14,8 @@ import com.ctre.phoenix6.hardware.TalonFX;
 /**
  * Applies CTRE Phoenix 6 configurations to devices.
  *
- * <p>Each method applies the given configuration to the device and, if the initial attempt does not
- * succeed, retries the apply once. The return value reports whether either attempt succeeded.
+ * <p>Each method applies the given configuration to the device and, if the initial attempt does not succeed, retries
+ * the apply once. The return value reports whether either attempt succeeded.
  */
 public final class Configurator {
 
@@ -39,8 +39,7 @@ public final class Configurator {
     }
 
     /**
-     * Applies a {@link CANcoderConfiguration} to a CANcoder, retrying once if the first attempt
-     * fails.
+     * Applies a {@link CANcoderConfiguration} to a CANcoder, retrying once if the first attempt fails.
      *
      * @param canCoder the CANcoder to configure
      * @param config the configuration to apply
@@ -59,8 +58,7 @@ public final class Configurator {
     }
 
     /**
-     * Applies a {@link CANrangeConfiguration} to a CANrange, retrying once if the first attempt
-     * fails.
+     * Applies a {@link CANrangeConfiguration} to a CANrange, retrying once if the first attempt fails.
      *
      * @param canRange the CANrange to configure
      * @param config the configuration to apply
@@ -79,6 +77,6 @@ public final class Configurator {
     }
 
     private Configurator() {
-        // Keep this constructor empty.
+        throw new UnsupportedOperationException("Configurator is a utility class and should not be instantiated.");
     }
 }

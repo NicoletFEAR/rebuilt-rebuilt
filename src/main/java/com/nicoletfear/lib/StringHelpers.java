@@ -7,12 +7,11 @@ import java.util.stream.Collectors;
 /** Utility methods for formatting strings. */
 public final class StringHelpers {
     /**
-     * Converts a camelCase string to capitalized words separated by spaces. It is used to turn fields
-     * into human-readable words for logging.
+     * Converts a camelCase string to capitalized words separated by spaces. It is used to turn fields into
+     * human-readable words for logging.
      *
      * @param name the camelCase string to split
-     * @return the string as capitalized words separated by spaces, or the input unchanged if it is
-     *     empty
+     * @return the string as capitalized words separated by spaces, or the input unchanged if it is empty
      */
     public static String camelCaseToWords(String name) {
         if (name.isEmpty()) {
@@ -24,13 +23,11 @@ public final class StringHelpers {
     }
 
     /**
-     * Inserts spaces into a PascalCase-like string at letter/non-letter boundaries and before a
-     * capitalized word that follows an uppercase letter. It is used to turn record class names into
-     * human-readable words for logging.
+     * Inserts spaces into a PascalCase-like string at letter/non-letter boundaries and before a capitalized word that
+     * follows an uppercase letter. It is used to turn record class names into human-readable words for logging.
      *
      * @param name the PascalCase-like string to split
-     * @return the string with spaces inserted at the boundaries described above, or the input
-     *     unchanged if it is empty
+     * @return the string with spaces inserted at the boundaries described above, or the input unchanged if it is empty
      */
     public static String pascalCaseToWords(String name) {
         if (name.isEmpty()) {
@@ -51,12 +48,11 @@ public final class StringHelpers {
     /**
      * Splits a SCREAMING_SNAKE_CASE string into words separated by spaces.
      *
-     * <p>Each underscore-separated word is converted to title case (first letter uppercase, remaining
-     * letters lowercase).
+     * <p>Each underscore-separated word is converted to title case (first letter uppercase, remaining letters
+     * lowercase).
      *
      * @param name the SCREAMING_SNAKE_CASE string to split
-     * @return the input string with underscores replaced by spaces and each word converted to title
-     *     case
+     * @return the input string with underscores replaced by spaces and each word converted to title case
      */
     public static String screamingSnakeCaseToWords(String name) {
         if (name.isEmpty()) {
@@ -74,6 +70,6 @@ public final class StringHelpers {
     }
 
     private StringHelpers() {
-        // Keep this constructor empty.
+        throw new UnsupportedOperationException("StringHelpers is a utility class and should not be instantiated.");
     }
 }
