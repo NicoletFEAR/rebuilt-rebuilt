@@ -18,10 +18,11 @@ public class AngularVelocityModule extends Module {
      * Creates an angular velocity module.
      *
      * @param name name used to identify and log this module
-     * @param motor interface used to communicate with the motor
+     * @param leader interface used to communicate with the leader
+     * @param followers interfaces used to communicate with the followers
      */
-    public AngularVelocityModule(String name, MotorIO motor) {
-        super(name, motor);
+    public AngularVelocityModule(String name, MotorIO leader, MotorIO... followers) {
+        super(name, leader, followers);
     }
 
     /**
@@ -34,7 +35,7 @@ public class AngularVelocityModule extends Module {
      */
     public void setVelocitySetpoint(AngularVelocity velocity) {
         desiredVelocity = velocity;
-        motor.setVelocitySetpoint(desiredVelocity);
+        leader.setVelocitySetpoint(desiredVelocity);
     }
 
     /**
@@ -47,7 +48,13 @@ public class AngularVelocityModule extends Module {
      */
     public void setDynamicVelocity(AngularVelocity velocity) {
         desiredVelocity = velocity;
-        motor.setDynamicVelocity(desiredVelocity);
+        leader.setDynamicVelocity(desiredVelocity);
+    }
+
+    /** Sets the voltage output of the motor to zero. */
+    public void off() {
+        desiredVelocity = AngularVelocity.ZERO;
+        super.off();
     }
 
     /**

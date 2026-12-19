@@ -55,25 +55,6 @@ public abstract class MotorIO {
     }
 
     /**
-     * Creates an array of TalonFX motors based on the provided configurations.
-     *
-     * <p>Useful for creating a bunch of follower motors, which are stored in arrays in the multi-modules. The i-th
-     * motor in the returned array will be configured with the i-th configuration from the configs array.
-     *
-     * @param configs the configurations for the motors
-     * @return an array of motors corresponding to the configurations
-     */
-    public static MotorIO[] buildMotors(MotorConfig[] configs) {
-        MotorIO[] result = new MotorIO[configs.length];
-
-        for (int i = 0; i < configs.length; i++) {
-            result[i] = buildMotor(configs[i]);
-        }
-
-        return result;
-    }
-
-    /**
      * Stores the inputs and status information reported by a motor.
      *
      * <p>This class is annotated with {@link AutoLog}, allowing AdvantageKit to automatically generate an

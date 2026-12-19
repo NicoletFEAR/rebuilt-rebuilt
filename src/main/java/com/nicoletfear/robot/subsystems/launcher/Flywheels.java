@@ -1,11 +1,10 @@
 package com.nicoletfear.robot.subsystems.launcher;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.nicoletfear.lib.ToleranceConstants;
-import com.nicoletfear.lib.module.velocity.MultiAngularVelocityModule;
+import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
 import com.nicoletfear.lib.motor.MotorConfig;
 import com.nicoletfear.lib.motor.MotorIO;
@@ -20,7 +19,7 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  * <p>A leader motor drives the flywheels; one or follower motor is configured to follow it. Each state maps to
  * either zero voltage, the idle velocity, or a commanded launch velocity.
  */
-final class Flywheels extends Mechanism<Flywheels.FlywheelState, MultiAngularVelocityModule> {
+final class Flywheels extends Mechanism<Flywheels.FlywheelState, AngularVelocityModule> {
 
     /** Creates the flywheels. */
     Flywheels() {
@@ -28,19 +27,19 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, MultiAngularVel
         super(
                 name,
                 FlywheelState.OFF,
-                new MultiAngularVelocityModule(
+                new AngularVelocityModule(
                         name,
                         MotorIO.buildMotor(new MotorConfig(
                                 DeviceIds.LEFT_LAUNCHER,
                                 FlywheelConstants.SENSOR_TO_MECHANISM_RATIO,
                                 FlywheelConstants.FEEDFORWARD_VALUES)),
-                        MotorIO.buildMotors(new MotorConfig[] {
+                        MotorIO.buildMotor(
                             new MotorConfig(
                                     DeviceIds.RIGHT_LAUNCHER,
                                     FlywheelConstants.SENSOR_TO_MECHANISM_RATIO,
                                     FlywheelConstants.FEEDFORWARD_VALUES,
                                     MotorAlignmentValue.Opposed)
-                        })));
+                        )));
     }
 
     /** States of the flywheels. */
@@ -71,7 +70,7 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, MultiAngularVel
         super.execute();
 
         switch (state) {
-            case FlywheelState.Off() -> module.setVoltage(Volts.of(0.0));
+            case FlywheelState.Off() -> module.off();
             case FlywheelState.Idle() -> module.setVelocitySetpoint(FlywheelConstants.IDLE_VELOCITY);
             case FlywheelState.Launch(AngularVelocity velocity) -> module.setDynamicVelocity(velocity);
             case FlywheelState.Tune(double velocity) ->

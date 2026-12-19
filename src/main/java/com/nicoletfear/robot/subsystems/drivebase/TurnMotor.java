@@ -1,7 +1,6 @@
 package com.nicoletfear.robot.subsystems.drivebase;
 
 import static com.nicoletfear.lib.units.AngleUnit.Rotations;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.module.position.AbsEncoderAngularPositionModule;
@@ -36,14 +35,14 @@ final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AbsEncoderAngu
                 TurnMotorState.OFF,
                 new AbsEncoderAngularPositionModule(
                         name,
+                        AbsEncoderIO.buildAbsEncoder(
+                                new AbsEncoderConfig(moduleName.absEncoder(), moduleName.offset())),
                         MotorIO.buildMotor(new MotorConfig(
                                 moduleName.turn(),
                                 1.0,
                                 TurnMotorConstants.ROTOR_TO_SENSOR_RATIO,
                                 NeutralModeValue.Brake,
-                                TurnMotorConstants.FEEDFORWARD_VALUES)),
-                        AbsEncoderIO.buildAbsEncoder(
-                                new AbsEncoderConfig(moduleName.absEncoder(), moduleName.offset()))));
+                                TurnMotorConstants.FEEDFORWARD_VALUES))));
     }
 
     /** States of the turn motor. */
@@ -64,7 +63,7 @@ final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AbsEncoderAngu
         super.execute();
 
         switch (state) {
-            case TurnMotorState.Off() -> module.setVoltage(Volts.of(0.0));
+            case TurnMotorState.Off() -> module.off();
             case TurnMotorState.Turn(Angle position) -> module.setDynamicPosition(position);
         }
     }

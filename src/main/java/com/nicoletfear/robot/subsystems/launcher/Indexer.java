@@ -1,7 +1,6 @@
 package com.nicoletfear.robot.subsystems.launcher;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
 import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
@@ -65,7 +64,7 @@ final class Indexer extends Mechanism<Indexer.IndexerState, AngularVelocityModul
         super.execute();
 
         switch (state) {
-            case IndexerState.Off() -> module.setVoltage(Volts.of(0.0));
+            case IndexerState.Off() -> module.off();
             case IndexerState.Index() -> module.setVelocitySetpoint(IndexerConstants.INDEX_VELOCITY);
             case IndexerState.Extake() -> module.setVelocitySetpoint(IndexerConstants.EXTAKE_VELOCITY);
             case IndexerState.Tune(double velocity) ->

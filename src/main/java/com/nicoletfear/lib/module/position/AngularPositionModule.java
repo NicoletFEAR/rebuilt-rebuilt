@@ -3,6 +3,7 @@ package com.nicoletfear.lib.module.position;
 import com.nicoletfear.lib.module.Module;
 import com.nicoletfear.lib.motor.MotorIO;
 import com.nicoletfear.lib.units.Angle;
+
 import org.wpilib.math.geometry.Rotation2d;
 
 /**
@@ -19,10 +20,11 @@ public class AngularPositionModule extends Module {
      * Creates an angular position module.
      *
      * @param name name used to identify and log this module
-     * @param motor interface used to communicate with the motor
+     * @param leader interface used to communicate with the leader
+     * @param followers interfaces used to communicate with the followers
      */
-    public AngularPositionModule(String name, MotorIO motor) {
-        super(name, motor);
+    public AngularPositionModule(String name, MotorIO leader, MotorIO... followers) {
+        super(name, leader, followers);
     }
 
     /**
@@ -38,7 +40,7 @@ public class AngularPositionModule extends Module {
      */
     public void setPositionSetpoint(Angle position) {
         desiredPosition = position;
-        motor.setPositionSetpoint(desiredPosition);
+        leader.setPositionSetpoint(desiredPosition);
     }
 
     /**
@@ -54,7 +56,7 @@ public class AngularPositionModule extends Module {
      */
     public void setDynamicPosition(Angle position) {
         desiredPosition = position;
-        motor.setDynamicPosition(desiredPosition);
+        leader.setDynamicPosition(desiredPosition);
     }
 
     /**

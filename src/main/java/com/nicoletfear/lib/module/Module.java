@@ -6,7 +6,7 @@ import com.nicoletfear.lib.units.Voltage;
 import org.littletonrobotics.junction.Logger;
 
 /**
- * Base class for modules that control a motor and interact with a mechanism.
+ * Base class for modules that control motors and interact with mechanisms.
  *
  * <p>This class provides common functionality for motor control and input updates.
  *
@@ -15,8 +15,8 @@ import org.littletonrobotics.junction.Logger;
  */
 public abstract class Module {
 
-    /** Interface used to communicate with the motor. */
-    protected final MotorIO motor;
+    /** The main motor of the module. */
+    protected final MotorIO leader;
 
     /** Logged inputs containing the current state of the motor. */
     protected final MotorIOInputsAutoLogged inputs = new MotorIOInputsAutoLogged();
@@ -24,17 +24,42 @@ public abstract class Module {
     /** Name used to identify and log this module. */
     protected final String name;
 
+    /** Number of follower motors controlled by this module. */
+    private final int numberOfFollowers;
+
+    /** Motor IO interfaces for the follower motors. */
+    private final MotorIO[] followers;
+
+    /** Logged inputs for each follower motor. */
+    private final MotorIOInputsAutoLogged[] followerInputs;
+
     /**
-     * Creates a module using the provided motor and configuration, then updates inputs so that subclass constructors
-     * can depend on the motor's initial inputs.
+     * Creates a module using the provided leader and followers, then updates inputs so that subclass constructors
+     * can depend on the motors' initial inputs.
      *
      * @param name name used to identify and log this module
-     * @param motor interface used to communicate with the motor
+     * @param leader interface used to communicate with the leader
+     * @param followers interfaces used to communicate with the followers
      */
-    public Module(String name, MotorIO motor) {
+    public Module(String name, MotorIO leader, MotorIO... followers) {
         this.name = name;
-        this.motor = motor;
-        this.motor.updateInputs(inputs);
+        this.leader = leader;
+        this.leader.updateInputs(inputs);
+        numberOfFollowers = followers.length;
+        this.followers = followers;
+        followerInputs = new MotorIOInputsAutoLogged[numberOfFollowers];
+
+        for (int i = 0; i < numberOfFollowers; i++) {
+            this.followers[i].follow(
+                    leader,
+                    this.followers[i]
+                            .getConfig()
+                            .alignment()
+                            .orElseThrow(() -> new IllegalArgumentException(
+                                    "Every follower config must have the `alignment` field set")));
+            followerInputs[i] = new MotorIOInputsAutoLogged();
+            this.followers[i].updateInputs(followerInputs[i]);
+        }
     }
 
     /**
@@ -43,22 +68,18 @@ public abstract class Module {
      * <p>The motor inputs are updated through the {@link MotorIO} interface and then sent to the AdvantageKit logger.
      */
     public void updateInputs() {
-        motor.updateInputs(inputs);
+        leader.updateInputs(inputs);
         Logger.processInputs(name, inputs);
-    }
 
-    /**
-     * Sets the voltage output of the motor.
-     *
-     * @param voltage voltage to apply to the motor
-     */
-    public void setVoltage(Voltage voltage) {
-        motor.setVoltage(voltage);
+        for (int i = 0; i < numberOfFollowers; i++) {
+            followers[i].updateInputs(followerInputs[i]);
+            Logger.processInputs(name + "/Follower" + (numberOfFollowers == 1 ? "" : " " + (i + 1)), followerInputs[i]);
+        }
     }
 
     /** Sets the voltage output of the motor to zero. */
     public void off() {
-        motor.setVoltage(Voltage.ZERO);
+        leader.setVoltage(Voltage.ZERO);
     }
 
     /** Logs useful data from the module, like desired velocity or desired position. */

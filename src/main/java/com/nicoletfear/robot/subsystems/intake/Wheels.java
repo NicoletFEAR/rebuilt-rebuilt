@@ -1,7 +1,6 @@
 package com.nicoletfear.robot.subsystems.intake;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
 import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
@@ -71,7 +70,7 @@ final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
         super.execute();
 
         switch (state) {
-            case WheelState.Off() -> module.setVoltage(Volts.of(0.0));
+            case WheelState.Off() -> module.off();
             case WheelState.Jostle() -> module.setVelocitySetpoint(WheelConstants.JOSTLE_VELOCITY);
             case WheelState.Intake() -> module.setVelocitySetpoint(WheelConstants.INTAKE_VELOCITY);
             case WheelState.Extake() -> module.setVelocitySetpoint(WheelConstants.EXTAKE_VELOCITY);

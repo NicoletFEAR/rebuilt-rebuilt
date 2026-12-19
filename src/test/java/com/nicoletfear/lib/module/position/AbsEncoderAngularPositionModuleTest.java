@@ -14,7 +14,7 @@ class AbsEncoderAngularPositionModuleTest {
     void usesAbsoluteEncoderPositionWhenConnected() {
         FakeMotorIO motor = new FakeMotorIO(TestConfigs.motorConfig(1));
         FakeAbsEncoderIO encoder = new FakeAbsEncoderIO(TestConfigs.absEncoderConfig(2));
-        AbsEncoderAngularPositionModule module = new AbsEncoderAngularPositionModule("Test", motor, encoder);
+        AbsEncoderAngularPositionModule module = new AbsEncoderAngularPositionModule("Test", encoder, motor);
         motor.inputUpdater = inputs -> inputs.position = Radians.of(0.5);
         encoder.inputUpdater = inputs -> {
             inputs.connected = true;
@@ -31,7 +31,7 @@ class AbsEncoderAngularPositionModuleTest {
     void fallsBackToMotorPositionWhenEncoderIsDisconnected() {
         FakeMotorIO motor = new FakeMotorIO(TestConfigs.motorConfig(1));
         FakeAbsEncoderIO encoder = new FakeAbsEncoderIO(TestConfigs.absEncoderConfig(2));
-        AbsEncoderAngularPositionModule module = new AbsEncoderAngularPositionModule("Test", motor, encoder);
+        AbsEncoderAngularPositionModule module = new AbsEncoderAngularPositionModule("Test", encoder, motor);
         motor.inputUpdater = inputs -> inputs.position = Radians.of(0.5);
         encoder.inputUpdater = inputs -> {
             inputs.connected = false;
@@ -48,7 +48,7 @@ class AbsEncoderAngularPositionModuleTest {
     void updatesBothMotorAndEncoderInputs() {
         FakeMotorIO motor = new FakeMotorIO(TestConfigs.motorConfig(1));
         FakeAbsEncoderIO encoder = new FakeAbsEncoderIO(TestConfigs.absEncoderConfig(2));
-        AbsEncoderAngularPositionModule module = new AbsEncoderAngularPositionModule("Test", motor, encoder);
+        AbsEncoderAngularPositionModule module = new AbsEncoderAngularPositionModule("Test", encoder, motor);
 
         module.updateInputs();
 

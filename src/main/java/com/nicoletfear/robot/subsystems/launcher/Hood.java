@@ -1,7 +1,6 @@
 package com.nicoletfear.robot.subsystems.launcher;
 
 import static com.nicoletfear.lib.units.AngleUnit.Rotations;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.ToleranceConstants;
@@ -32,14 +31,14 @@ final class Hood extends Mechanism<Hood.HoodState, AbsEncoderAngularPositionModu
                 HoodState.OFF,
                 new AbsEncoderAngularPositionModule(
                         name,
+                        AbsEncoderIO.buildAbsEncoder(
+                                new AbsEncoderConfig(DeviceIds.HOOD_ENCODER, HoodConstants.HOOD_OFFSET)),
                         MotorIO.buildMotor(new MotorConfig(
                                 DeviceIds.HOOD,
                                 1.0,
                                 HoodConstants.SENSOR_TO_MECHANISM_RATIO,
                                 NeutralModeValue.Brake,
-                                HoodConstants.FEEDFORWARD_VALUES)),
-                        AbsEncoderIO.buildAbsEncoder(
-                                new AbsEncoderConfig(DeviceIds.HOOD_ENCODER, HoodConstants.HOOD_OFFSET))));
+                                HoodConstants.FEEDFORWARD_VALUES))));
     }
 
     /** States of the hood. */
@@ -60,7 +59,7 @@ final class Hood extends Mechanism<Hood.HoodState, AbsEncoderAngularPositionModu
         super.execute();
 
         switch (state) {
-            case HoodState.Off() -> module.setVoltage(Volts.of(0.0));
+            case HoodState.Off() -> module.off();
             case HoodState.HoldPosition(Angle position) -> module.setDynamicPosition(position);
         }
     }

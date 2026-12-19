@@ -2,7 +2,6 @@ package com.nicoletfear.lib.module;
 
 import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
@@ -37,7 +36,7 @@ class ModuleTest {
         TestModule module = new TestModule("Test Module", motor);
 
         assertEquals("Test Module", module.name());
-        assertSame(motor, module.motor);
+        assertSame(motor, module.leader);
     }
 
     @Test
@@ -59,16 +58,5 @@ class ModuleTest {
         assertSame(firstInputs, module.inputs());
         assertEquals(1.5, module.inputs().position.in(Radians), ToleranceConstants.EPSILON);
         assertEquals(2.5, module.inputs().velocity.in(RadiansPerSecond), ToleranceConstants.EPSILON);
-    }
-
-    @Test
-    void setVoltageForwardsToTheMotor() {
-        FakeMotorIO motor = new FakeMotorIO(TestConfigs.motorConfig(1));
-        TestModule module = new TestModule("Test Module", motor);
-
-        module.setVoltage(Volts.of(7.5));
-
-        assertEquals(1, motor.voltageCalls);
-        assertEquals(7.5, motor.voltage.in(Volts), ToleranceConstants.EPSILON);
     }
 }

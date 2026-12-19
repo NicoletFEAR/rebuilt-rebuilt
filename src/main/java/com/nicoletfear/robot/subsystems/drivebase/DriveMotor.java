@@ -2,7 +2,6 @@ package com.nicoletfear.robot.subsystems.drivebase;
 
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
-import static com.nicoletfear.lib.units.VoltageUnit.Volts;
 
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.module.velocity.LinearVelocityModule;
@@ -65,7 +64,7 @@ final class DriveMotor extends Mechanism<DriveMotor.DriveMotorState, LinearVeloc
         super.execute();
 
         switch (state) {
-            case DriveMotorState.Off() -> module.setVoltage(Volts.of(0.0));
+            case DriveMotorState.Off() -> module.off();
             case DriveMotorState.Drive(Velocity velocity) -> module.setDynamicVelocity(velocity);
             case DriveMotorState.Tune(double velocity) ->
                 module.setDynamicVelocity(DriveMotorConstants.MAX_VELOCITY.times(velocity));

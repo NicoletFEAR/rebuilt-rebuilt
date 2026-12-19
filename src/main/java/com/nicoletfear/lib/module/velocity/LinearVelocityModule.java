@@ -25,11 +25,12 @@ public final class LinearVelocityModule extends Module {
      * Creates a linear velocity module.
      *
      * @param name name used to identify and log this module
-     * @param motor interface used to communicate with the motor
+     * @param leader interface used to communicate with the leader
+     * @param followers interfaces used to communicate with the followers
      */
-    public LinearVelocityModule(String name, MotorIO motor) {
-        super(name, motor);
-        radianToMeterRatio = this.motor.getConfig().radianToMeterRatio();
+    public LinearVelocityModule(String name, MotorIO leader, MotorIO... followers) {
+        super(name, leader, followers);
+        radianToMeterRatio = this.leader.getConfig().radianToMeterRatio();
     }
 
     /**
@@ -45,7 +46,7 @@ public final class LinearVelocityModule extends Module {
      */
     public void setVelocitySetpoint(Velocity velocity) {
         desiredVelocity = velocity;
-        motor.setVelocitySetpoint(RadiansPerSecond.of(desiredVelocity.in(MetersPerSecond) * radianToMeterRatio));
+        leader.setVelocitySetpoint(RadiansPerSecond.of(desiredVelocity.in(MetersPerSecond) * radianToMeterRatio));
     }
 
     /**
@@ -61,7 +62,13 @@ public final class LinearVelocityModule extends Module {
      */
     public void setDynamicVelocity(Velocity velocity) {
         desiredVelocity = velocity;
-        motor.setDynamicVelocity(RadiansPerSecond.of(desiredVelocity.in(MetersPerSecond) * radianToMeterRatio));
+        leader.setDynamicVelocity(RadiansPerSecond.of(desiredVelocity.in(MetersPerSecond) * radianToMeterRatio));
+    }
+
+    /** Sets the voltage output of the motor to zero. */
+    public void off() {
+        desiredVelocity = Velocity.ZERO;
+        super.off();
     }
 
     /**

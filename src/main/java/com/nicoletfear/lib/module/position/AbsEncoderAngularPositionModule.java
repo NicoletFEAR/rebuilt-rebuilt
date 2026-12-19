@@ -24,15 +24,16 @@ public final class AbsEncoderAngularPositionModule extends AngularPositionModule
     /**
      * Creates an angular position module using an absolute encoder for position feedback.
      *
-     * @param name name used to identify and log this module
-     * @param motor interface used to communicate with the motor
+     * @param name name used to identify and log this modul
      * @param absEncoder interface used to communicate with the absolute encoder
+     * @param leader interface used to communicate with the leader
+     * @param followers interfaces used to communicate with the followers
      */
-    public AbsEncoderAngularPositionModule(String name, MotorIO motor, AbsEncoderIO absEncoder) {
-        super(name, motor);
+    public AbsEncoderAngularPositionModule(String name, AbsEncoderIO absEncoder, MotorIO leader, MotorIO... followers) {
+        super(name, leader, followers);
         this.absEncoder = absEncoder;
         this.absEncoder.updateInputs(absEncoderInputs);
-        motor.setEncoderPosition(absEncoderInputs.position);
+        leader.setEncoderPosition(absEncoderInputs.position);
     }
 
     /**

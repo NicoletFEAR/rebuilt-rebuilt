@@ -22,11 +22,12 @@ public class LinearPositionModule extends Module {
      * Creates a linear position module.
      *
      * @param name name used to identify and log this module
-     * @param motor interface used to communicate with the motor
+     * @param leader interface used to communicate with the leader
+     * @param followers interfaces used to communicate with the followers
      */
-    public LinearPositionModule(String name, MotorIO motor) {
-        super(name, motor);
-        radianToMeterRatio = this.motor.getConfig().radianToMeterRatio();
+    public LinearPositionModule(String name, MotorIO leader, MotorIO... followers) {
+        super(name, leader);
+        radianToMeterRatio = this.leader.getConfig().radianToMeterRatio();
     }
 
     /**
@@ -41,7 +42,7 @@ public class LinearPositionModule extends Module {
      */
     public void setPositionSetpoint(Distance position) {
         desiredPosition = position;
-        motor.setPositionSetpoint(Radians.of(desiredPosition.in(Meters) * radianToMeterRatio));
+        leader.setPositionSetpoint(Radians.of(desiredPosition.in(Meters) * radianToMeterRatio));
     }
 
     /**
@@ -56,7 +57,7 @@ public class LinearPositionModule extends Module {
      */
     public void setDynamicPosition(Distance position) {
         desiredPosition = position;
-        motor.setDynamicPosition(Radians.of(desiredPosition.in(Meters) * radianToMeterRatio));
+        leader.setDynamicPosition(Radians.of(desiredPosition.in(Meters) * radianToMeterRatio));
     }
 
     /**
