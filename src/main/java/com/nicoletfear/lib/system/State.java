@@ -47,10 +47,12 @@ public interface State extends LoggableOutputs {
                     } else if (value instanceof Double loggable) {
                         Logger.recordOutput(key + "/" + fieldName + " (" + stateName + ")", loggable);
                     } else {
-                        throw new RuntimeException("Field `" + fieldName + "` of state `" + stateName + "` is not loggable");
+                        throw new RuntimeException(
+                                "Field `" + fieldName + "` of state `" + stateName + "` is not loggable");
                     }
                 } catch (Exception e) {
-                    throw new RuntimeException("Failed to extract field `" + fieldName + "` of state `" + stateName + "`", e);
+                    throw new RuntimeException(
+                            "Failed to extract field `" + fieldName + "` of state `" + stateName + "`", e);
                 }
             }
         } else if (this instanceof Enum<?> e) {

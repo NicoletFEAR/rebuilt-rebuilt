@@ -34,8 +34,8 @@ public abstract class Module {
     private final MotorIOInputsAutoLogged[] followerInputs;
 
     /**
-     * Creates a module using the provided leader and followers, then updates inputs so that subclass constructors
-     * can depend on the motors' initial inputs.
+     * Creates a module using the provided leader and followers, then updates inputs so that subclass constructors can
+     * depend on the motors' initial inputs.
      *
      * @param name name used to identify and log this module
      * @param leader interface used to communicate with the leader

@@ -3,7 +3,6 @@ package com.nicoletfear.lib.module.position;
 import com.nicoletfear.lib.module.Module;
 import com.nicoletfear.lib.motor.MotorIO;
 import com.nicoletfear.lib.units.Angle;
-
 import org.wpilib.math.geometry.Rotation2d;
 
 /**

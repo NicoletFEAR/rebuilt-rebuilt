@@ -16,8 +16,8 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
 /**
  * Launcher flywheels.
  *
- * <p>A leader motor drives the flywheels; one or follower motor is configured to follow it. Each state maps to
- * either zero voltage, the idle velocity, or a commanded launch velocity.
+ * <p>A leader motor drives the flywheels; one or follower motor is configured to follow it. Each state maps to either
+ * zero voltage, the idle velocity, or a commanded launch velocity.
  */
 final class Flywheels extends Mechanism<Flywheels.FlywheelState, AngularVelocityModule> {
 
@@ -33,13 +33,11 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, AngularVelocity
                                 DeviceIds.LEFT_LAUNCHER,
                                 FlywheelConstants.SENSOR_TO_MECHANISM_RATIO,
                                 FlywheelConstants.FEEDFORWARD_VALUES)),
-                        MotorIO.buildMotor(
-                            new MotorConfig(
-                                    DeviceIds.RIGHT_LAUNCHER,
-                                    FlywheelConstants.SENSOR_TO_MECHANISM_RATIO,
-                                    FlywheelConstants.FEEDFORWARD_VALUES,
-                                    MotorAlignmentValue.Opposed)
-                        )));
+                        MotorIO.buildMotor(new MotorConfig(
+                                DeviceIds.RIGHT_LAUNCHER,
+                                FlywheelConstants.SENSOR_TO_MECHANISM_RATIO,
+                                FlywheelConstants.FEEDFORWARD_VALUES,
+                                MotorAlignmentValue.Opposed))));
     }
 
     /** States of the flywheels. */
@@ -99,8 +97,7 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, AngularVelocity
     private static final class FlywheelConstants {
 
         /** Feedforward and feedback gains for the flywheel motors. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(2.0, 0.0, 0.0, 0.0, 0.1, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(2.0, 0.0, 0.0, 0.0, 0.1, 0.0);
 
         /** Sensor-to-mechanism ratio for the flywheels. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 0.8;

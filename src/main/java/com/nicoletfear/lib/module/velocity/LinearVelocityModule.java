@@ -66,6 +66,7 @@ public final class LinearVelocityModule extends Module {
     }
 
     /** Sets the voltage output of the motor to zero. */
+    @Override
     public void off() {
         desiredVelocity = Velocity.ZERO;
         super.off();

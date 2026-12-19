@@ -4,8 +4,8 @@ import org.wpilib.framework.RobotBase;
 
 /**
  * Entry point of the robot program.
- * 
- * Modifying this file should never be necessary.
+ *
+ * <p>Modifying this file should never be necessary.
  */
 public final class Main {
 
