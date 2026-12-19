@@ -1,0 +1,36 @@
+name: Set Low Priority for Documentation Issues
+
+on:
+  issues:
+    types: [opened, typed]
+
+permissions:
+  issues: write
+
+jobs:
+  set-low-priority:
+    if: github.event.issue.type.name == 'Documentation'
+    name: Set Priority field to Low
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Set Low Priority
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FIELD_ID: 1086348
+        run: |
+          gh api \
+            --method POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2026-03-10" \
+            "/repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/issue-field-values" \
+            --input - <<EOF
+          {
+            "issue_field_values": [
+              {
+                "field_id": ${FIELD_ID},
+                "value": "Low"
+              }
+            ]
+          }
+          EOF

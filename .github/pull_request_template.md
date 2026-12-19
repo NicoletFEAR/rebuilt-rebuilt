@@ -1,6 +1,6 @@
 ## Summary
 
-<!-- What changed and why? Keep this focused. -->
+<!-- What changed and why? -->
 
 ## Related issue
 
@@ -13,11 +13,8 @@
 - [ ] Refactor (behavior-preserving change)
 - [ ] Build / CI / tooling
 - [ ] Documentation
-- [ ] Breaking change
 
 ## How was this tested?
-
-<!-- Describe the tests, simulation runs, replay logs, or hardware checks. -->
 
 - [ ] `./gradlew check` passes locally
 - [ ] New or updated unit tests cover the change
