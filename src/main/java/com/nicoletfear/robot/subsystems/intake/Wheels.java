@@ -2,10 +2,9 @@ package com.nicoletfear.robot.subsystems.intake;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
 
-import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
+import com.nicoletfear.lib.module.AngularVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.motor.MotorBuilder;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.AngularVelocity;
@@ -27,10 +26,8 @@ final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
                 WheelState.OFF,
                 new AngularVelocityModule(
                         name,
-                        MotorIO.buildMotor(new MotorConfig(
-                                DeviceIds.INTAKE_WHEELS,
-                                WheelConstants.SENSOR_TO_MECHANISM_RATIO,
-                                WheelConstants.FEEDFORWARD_VALUES))));
+                        new MotorBuilder(DeviceIds.INTAKE_WHEELS, WheelConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(WheelConstants.SENSOR_TO_MECHANISM_RATIO)));
     }
 
     /** States of the wheels. */

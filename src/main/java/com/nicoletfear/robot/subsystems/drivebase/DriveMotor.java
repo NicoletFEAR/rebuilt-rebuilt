@@ -3,11 +3,9 @@ package com.nicoletfear.robot.subsystems.drivebase;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 
-import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.nicoletfear.lib.module.velocity.LinearVelocityModule;
+import com.nicoletfear.lib.module.LinearVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.motor.MotorBuilder;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Distance;
@@ -33,13 +31,9 @@ final class DriveMotor extends Mechanism<DriveMotor.DriveMotorState, LinearVeloc
                 DriveMotorState.OFF,
                 new LinearVelocityModule(
                         name,
-                        MotorIO.buildMotor(new MotorConfig(
-                                moduleName.drive(),
-                                DriveMotorConstants.SENSOR_TO_MECHANISM_RATIO,
-                                1.0,
-                                DriveMotorConstants.RADIAN_TO_METER_RATIO,
-                                NeutralModeValue.Brake,
-                                DriveMotorConstants.FEEDFORWARD_VALUES))));
+                        new MotorBuilder(moduleName.drive(), DriveMotorConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(DriveMotorConstants.SENSOR_TO_MECHANISM_RATIO)
+                                .withRadianToMeterRatio(DriveMotorConstants.RADIAN_TO_METER_RATIO)));
     }
 
     /** States of the drive motor. */

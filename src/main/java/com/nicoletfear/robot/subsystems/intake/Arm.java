@@ -2,11 +2,9 @@ package com.nicoletfear.robot.subsystems.intake;
 
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 
-import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.nicoletfear.lib.module.position.LinearPositionModule;
+import com.nicoletfear.lib.module.LinearPositionModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.motor.MotorBuilder;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Distance;
@@ -27,13 +25,9 @@ final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
                 ArmState.RETRACT,
                 new LinearPositionModule(
                         name,
-                        MotorIO.buildMotor(new MotorConfig(
-                                DeviceIds.INTAKE_ARM,
-                                ArmConstants.SENSOR_TO_MECHANISM_RATIO,
-                                1.0,
-                                ArmConstants.RADIAN_TO_METER_RATIO,
-                                NeutralModeValue.Brake,
-                                ArmConstants.FEEDFORWARD_VALUES))));
+                        new MotorBuilder(DeviceIds.INTAKE_ARM, ArmConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(ArmConstants.SENSOR_TO_MECHANISM_RATIO)
+                                .withRadianToMeterRatio(ArmConstants.RADIAN_TO_METER_RATIO)));
     }
 
     /** States of the arm. */

@@ -1,9 +1,7 @@
 package com.nicoletfear.lib.sensor.tof;
 
-import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.units.Distance;
 import org.littletonrobotics.junction.AutoLog;
-import org.wpilib.framework.RobotBase;
 
 /**
  * Provides an interface for communicating with a time-of-flight sensor.
@@ -14,18 +12,7 @@ import org.wpilib.framework.RobotBase;
  * <p>Implementations of this interface are responsible for updating the sensor's connection status and measured
  * distance.
  */
-public interface TofIO {
-
-    /**
-     * Creates a real CANrange time-of-flight sensor or a simulated CANrange time-of-flight sensor depending on whether
-     * the robot is being simulated or not.
-     *
-     * @param id ID of the time-of-flight sensor
-     * @return the correct time-of-flight sensor implementation
-     */
-    static TofIO buildTof(CanId id) {
-        return RobotBase.isReal() ? new CanRangeTof(id) : new SimCanRangeTof(id);
-    }
+public interface TimeOfFlight {
 
     /**
      * Stores the inputs and status information reported by a time-of-flight sensor.
@@ -34,7 +21,7 @@ public interface TofIO {
      * {@code TofIOInputsAutoLogged} class for logging these inputs.
      */
     @AutoLog
-    public static class TofIOInputs {
+    static class TimeOfFlightInputs {
 
         /** Whether the time-of-flight sensor is currently connected. */
         public boolean connected = false;
@@ -51,5 +38,5 @@ public interface TofIO {
      *
      * @param input object that should be populated with the sensor's current inputs
      */
-    void updateInputs(TofIOInputs input);
+    void updateInputs(TimeOfFlightInputs input);
 }

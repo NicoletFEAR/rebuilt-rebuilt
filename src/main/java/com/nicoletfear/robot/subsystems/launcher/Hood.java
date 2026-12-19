@@ -2,14 +2,11 @@ package com.nicoletfear.robot.subsystems.launcher;
 
 import static com.nicoletfear.lib.units.AngleUnit.Rotations;
 
-import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.ToleranceConstants;
-import com.nicoletfear.lib.module.position.AbsEncoderAngularPositionModule;
+import com.nicoletfear.lib.module.AngularPositionModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
-import com.nicoletfear.lib.sensor.absencoder.AbsEncoderConfig;
-import com.nicoletfear.lib.sensor.absencoder.AbsEncoderIO;
+import com.nicoletfear.lib.motor.MotorBuilder;
+import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Angle;
@@ -21,7 +18,7 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  * <p>The hood angle is controlled by an angular position module whose feedback comes from an absolute encoder (falling
  * back to the motor's relative position when the encoder is disconnected).
  */
-final class Hood extends Mechanism<Hood.HoodState, AbsEncoderAngularPositionModule> {
+final class Hood extends Mechanism<Hood.HoodState, AngularPositionModule> {
 
     /** Creates the hood. */
     Hood() {
@@ -29,16 +26,11 @@ final class Hood extends Mechanism<Hood.HoodState, AbsEncoderAngularPositionModu
         super(
                 name,
                 HoodState.OFF,
-                new AbsEncoderAngularPositionModule(
+                new AngularPositionModule(
                         name,
-                        AbsEncoderIO.buildAbsEncoder(
-                                new AbsEncoderConfig(DeviceIds.HOOD_ENCODER, HoodConstants.HOOD_OFFSET)),
-                        MotorIO.buildMotor(new MotorConfig(
-                                DeviceIds.HOOD,
-                                1.0,
-                                HoodConstants.SENSOR_TO_MECHANISM_RATIO,
-                                NeutralModeValue.Brake,
-                                HoodConstants.FEEDFORWARD_VALUES))));
+                        new MotorBuilder(DeviceIds.HOOD, HoodConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(HoodConstants.SENSOR_TO_MECHANISM_RATIO),
+                        new AbsoluteEncoderBuilder(DeviceIds.HOOD_ENCODER, HoodConstants.HOOD_OFFSET)));
     }
 
     /** States of the hood. */

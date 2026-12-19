@@ -3,6 +3,7 @@ package com.nicoletfear.lib.motor;
 import static com.nicoletfear.lib.units.TemperatureUnit.Kelvin;
 
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
+import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.lib.units.AngularAcceleration;
 import com.nicoletfear.lib.units.AngularVelocity;
@@ -10,58 +11,26 @@ import com.nicoletfear.lib.units.Current;
 import com.nicoletfear.lib.units.Temperature;
 import com.nicoletfear.lib.units.Voltage;
 import org.littletonrobotics.junction.AutoLog;
-import org.wpilib.framework.RobotBase;
 
 /**
  * Provides an interface for communicating with a motor controller.
  *
- * <p>{@code MotorIO} abstracts the hardware-specific implementation of a motor controller. This allows the rest of the
+ * <p>{@code Motor} abstracts the hardware-specific implementation of a motor controller. This allows the rest of the
  * robot code to interact with motors without depending on a specific motor controller implementation.
  *
  * <p>Implementations of this class are responsible for updating motor inputs, configuring follower motors, setting
  * motor control modes, and applying position, velocity, and voltage commands.
  */
-public abstract class MotorIO {
-
-    /** Configuration associated with this motor. */
-    final MotorConfig config;
-
-    /**
-     * Creates a motor IO interface using the provided motor configuration.
-     *
-     * @param config configuration for the motor
-     */
-    public MotorIO(MotorConfig config) {
-        this.config = config;
-    }
-
-    /**
-     * Get the configuration for this motor.
-     *
-     * @return the motor's configuration
-     */
-    public MotorConfig getConfig() {
-        return config;
-    }
-
-    /**
-     * Creates a real TalonFX or a simulated TalonFX depending on whether the robot is being simulated or not.
-     *
-     * @param config configuration for the motor
-     * @return the correct motor implementation
-     */
-    public static MotorIO buildMotor(MotorConfig config) {
-        return RobotBase.isReal() ? new TalonFxMotor(config) : new SimTalonFxMotor(config);
-    }
+public interface Motor {
 
     /**
      * Stores the inputs and status information reported by a motor.
      *
      * <p>This class is annotated with {@link AutoLog}, allowing AdvantageKit to automatically generate an
-     * {@code MotorIOInputsAutoLogged} class for logging these inputs.
+     * {@code MotorInputsAutoLogged} class for logging these inputs.
      */
     @AutoLog
-    public static class MotorIOInputs {
+    static class MotorInputs {
 
         /** Whether the motor controller is currently connected. */
         public boolean connected = false;
@@ -96,7 +65,7 @@ public abstract class MotorIO {
      *
      * @param inputs object that should be populated with the motor's current inputs
      */
-    public abstract void updateInputs(MotorIOInputs inputs);
+    void updateInputs(MotorInputs inputs);
 
     /**
      * Configures this motor to follow another motor.
@@ -104,7 +73,7 @@ public abstract class MotorIO {
      * @param leader the motor to follow
      * @param alignment alignment of this motor relative to the leader
      */
-    public abstract void follow(MotorIO leader, MotorAlignmentValue alignment);
+    void follow(Motor leader, MotorAlignmentValue alignment);
 
     /**
      * Sets the desired angular position of the motor rotor.
@@ -114,7 +83,7 @@ public abstract class MotorIO {
      *
      * @param position desired rotor position
      */
-    public void setPositionSetpoint(Angle position) {
+    default void setPositionSetpoint(Angle position) {
         setDynamicPosition(position);
     }
 
@@ -126,7 +95,7 @@ public abstract class MotorIO {
      *
      * @param position desired rotor position
      */
-    public abstract void setDynamicPosition(Angle position);
+    void setDynamicPosition(Angle position);
 
     /**
      * Sets the desired angular velocity of the motor rotor.
@@ -136,7 +105,7 @@ public abstract class MotorIO {
      *
      * @param velocity desired rotor angular velocity
      */
-    public void setVelocitySetpoint(AngularVelocity velocity) {
+    default void setVelocitySetpoint(AngularVelocity velocity) {
         setDynamicVelocity(velocity);
     }
 
@@ -148,14 +117,14 @@ public abstract class MotorIO {
      *
      * @param velocity desired rotor angular velocity
      */
-    public abstract void setDynamicVelocity(AngularVelocity velocity);
+    void setDynamicVelocity(AngularVelocity velocity);
 
     /**
      * Sets the voltage output of the motor.
      *
      * @param voltage voltage to apply to the motor
      */
-    public abstract void setVoltage(Voltage voltage);
+    void setVoltage(Voltage voltage);
 
     /**
      * Sets the motor relative encoder to be at the desired position. This should be used when mapping a relative
@@ -163,5 +132,12 @@ public abstract class MotorIO {
      *
      * @param position position to which to set the relative encoder
      */
-    public abstract void setEncoderPosition(Angle position);
+    void setEncoderPosition(Angle position);
+
+    /**
+     * Gets the CAN ID of the motor; useful for setting up leaders and followers.
+     *
+     * @return ID of this motor
+     */
+    CanId getId();
 }

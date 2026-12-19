@@ -3,7 +3,7 @@ package com.nicoletfear.lib.sensor.beambreak;
 import org.wpilib.hardware.discrete.DigitalInput;
 
 /**
- * Real hardware implementation of {@link BeamBreakIO} using a WPILib {@link DigitalInput}.
+ * Real hardware implementation of {@link BeamBreak} using a WPILib {@link DigitalInput}.
  *
  * <p>This class provides an interface between the library's beam break sensor abstraction and a beam break sensor
  * connected to a roboRIO digital input. It retrieves the state of the digital input and reports whether the beam is
@@ -12,7 +12,7 @@ import org.wpilib.hardware.discrete.DigitalInput;
  * <p>Unlike CAN-based sensors, a {@link DigitalInput} does not provide a connection status, so this implementation
  * always reports the sensor as connected.
  */
-public class DigitalInputBeamBreak extends BeamBreakIO {
+public class DigitalInputBeamBreak implements BeamBreak {
 
     /** Digital input connected to the beam break sensor. */
     private final DigitalInput beamBreak;
@@ -20,14 +20,12 @@ public class DigitalInputBeamBreak extends BeamBreakIO {
     /**
      * Creates a beam break sensor using the specified configuration
      *
-     * @param config configuration for the beam break sensor
+     * @param builder builder with configuration for the beam break sensor
      * @throws IllegalArgumentException if the configuration specifies any device type other than
      *     {@link BeamBreakDevice.DigitalInput}.
      */
-    public DigitalInputBeamBreak(BeamBreakConfig config) {
-        super(config);
-
-        beamBreak = switch (this.config.device()) {
+    public DigitalInputBeamBreak(BeamBreakBuilder builder) {
+        beamBreak = switch (builder.device()) {
             case BeamBreakDevice.CanRange _ ->
                 throw new IllegalArgumentException(
                         "Configuration for a digital input beam break cannot specify a CANrange");

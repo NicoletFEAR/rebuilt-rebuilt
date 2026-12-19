@@ -2,12 +2,10 @@ package com.nicoletfear.robot.subsystems.launcher;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
 
-import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.nicoletfear.lib.ToleranceConstants;
-import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
+import com.nicoletfear.lib.module.AngularVelocityModule;
 import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.motor.MotorBuilder;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.AngularVelocity;
@@ -29,15 +27,10 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, AngularVelocity
                 FlywheelState.OFF,
                 new AngularVelocityModule(
                         name,
-                        MotorIO.buildMotor(new MotorConfig(
-                                DeviceIds.LEFT_LAUNCHER,
-                                FlywheelConstants.SENSOR_TO_MECHANISM_RATIO,
-                                FlywheelConstants.FEEDFORWARD_VALUES)),
-                        MotorIO.buildMotor(new MotorConfig(
-                                DeviceIds.RIGHT_LAUNCHER,
-                                FlywheelConstants.SENSOR_TO_MECHANISM_RATIO,
-                                FlywheelConstants.FEEDFORWARD_VALUES,
-                                MotorAlignmentValue.Opposed))));
+                        new MotorBuilder(DeviceIds.LEFT_LAUNCHER, FlywheelConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(FlywheelConstants.SENSOR_TO_MECHANISM_RATIO),
+                        new MotorBuilder(DeviceIds.LEFT_LAUNCHER, FlywheelConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(FlywheelConstants.SENSOR_TO_MECHANISM_RATIO)));
     }
 
     /** States of the flywheels. */

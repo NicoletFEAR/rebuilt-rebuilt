@@ -14,13 +14,13 @@ import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularVelocity;
 
 /**
- * Real hardware implementation of {@link AbsEncoderIO} using a CTRE CANcoder.
+ * Real hardware implementation of {@link AbsoluteEncoder} using a CTRE CANcoder.
  *
  * <p>This class provides an interface between the library's absolute encoder abstraction and a physical CANcoder. The
  * position and velocity signals are updated at 100 Hz, and CAN bus utilization is optimized.
  */
-public class CanCoder extends AbsEncoderIO {
-    private final CANcoder absEncoder;
+public class CanCoder implements AbsoluteEncoder {
+    private final CANcoder absoluteEncoder;
 
     /** Position and velocity signals from the CANcoder. */
     private final StatusSignalCollection signals = new StatusSignalCollection(2);
@@ -32,21 +32,20 @@ public class CanCoder extends AbsEncoderIO {
     private final StatusSignal<AngularVelocity> velocitySignal;
 
     /**
-     * Configures the CANcoder with the values given in the config.
+     * Configures the CANcoder with the values given in the builder.
      *
-     * @param config configuration for the CANcoder
+     * @param builder builder with configuration for the CANcoder
      */
-    public CanCoder(AbsEncoderConfig config) {
-        super(config);
-        absEncoder = new CANcoder(this.config.id().id(), this.config.id().bus());
-        Configurator.applyCanCoderConfiguration(absEncoder, this.config.getCanCoderConfiguration());
+    public CanCoder(AbsoluteEncoderBuilder builder) {
+        absoluteEncoder = new CANcoder(builder.id().id(), builder.id().bus());
+        Configurator.applyCanCoderConfiguration(absoluteEncoder, builder.getCanCoderConfiguration());
 
-        positionSignal = absEncoder.getAbsolutePosition();
-        velocitySignal = absEncoder.getVelocity();
+        positionSignal = absoluteEncoder.getAbsolutePosition();
+        velocitySignal = absoluteEncoder.getVelocity();
 
         signals.addSignals(positionSignal, velocitySignal);
         signals.setUpdateFrequencyForAll(DeviceConstants.STATUS_SIGNAL_UPDATE_FREQUENCY.in(Hertz));
-        absEncoder.optimizeBusUtilization();
+        absoluteEncoder.optimizeBusUtilization();
     }
 
     /**
@@ -55,7 +54,7 @@ public class CanCoder extends AbsEncoderIO {
      * @param inputs object to populate with the CANcoder's current inputs
      */
     @Override
-    public void updateInputs(AbsEncoderIOInputs inputs) {
+    public void updateInputs(AbsoluteEncoderInputs inputs) {
         signals.refreshAll();
         inputs.connected = signals.isAllGood();
         inputs.position = AngleUnit.ofWpi(positionSignal.getValue());
@@ -65,6 +64,6 @@ public class CanCoder extends AbsEncoderIO {
     /** Sets the CANcoder's reported position to zero. */
     @Override
     public void setZeroPoint() {
-        absEncoder.setPosition(Radians.raw(0.0));
+        absoluteEncoder.setPosition(Radians.raw(0.0));
     }
 }

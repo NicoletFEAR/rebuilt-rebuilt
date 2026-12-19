@@ -7,6 +7,7 @@ import com.ctre.phoenix6.configs.MagnetSensorConfigs;
 import com.ctre.phoenix6.signals.SensorDirectionValue;
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.units.Angle;
+import org.wpilib.framework.RobotBase;
 
 /**
  * Used to represent a vendor-agnostic absolute encoder configuration.
@@ -14,7 +15,25 @@ import com.nicoletfear.lib.units.Angle;
  * @param id the CAN ID of the absolute encoder
  * @param offset the zero offset of the absolute encoder
  */
-public record AbsEncoderConfig(CanId id, Angle offset) {
+public record AbsoluteEncoderBuilder(CanId id, Angle offset) {
+
+    /**
+     * Creates a new absolute encoder builder with all the values of the current one, except with a new ID.
+     *
+     * @param id new ID
+     */
+    public AbsoluteEncoderBuilder withId(CanId id) {
+        return new AbsoluteEncoderBuilder(id, offset);
+    }
+
+    /**
+     * Creates a new absolute encoder builder with all the values of the current one, except with a new offset.
+     *
+     * @param offset new offset
+     */
+    public AbsoluteEncoderBuilder withOffset(Angle offset) {
+        return new AbsoluteEncoderBuilder(id, offset);
+    }
 
     /**
      * Gets the CTRE CANcoderConfiguration according to this object's fields. Sets a default discontinuity point at 1
@@ -29,5 +48,14 @@ public record AbsEncoderConfig(CanId id, Angle offset) {
                         .withAbsoluteSensorDiscontinuityPoint(Rotations.raw(1.0))
                         .withMagnetOffset(offset.in(Rotations))
                         .withSensorDirection(SensorDirectionValue.CounterClockwise_Positive));
+    }
+
+    /**
+     * Creates a real CANcoder or a simulated CANcoder depending on whether the robot is being simulated or not.
+     *
+     * @return the correct absolute encoder implementation
+     */
+    public AbsoluteEncoder build() {
+        return RobotBase.isReal() ? new CanCoder(this) : new SimCanCoder(this);
     }
 }

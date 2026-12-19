@@ -14,10 +14,12 @@ import org.wpilib.units.measure.Temperature;
 import org.wpilib.units.measure.Voltage;
 import org.wpilib.util.Color;
 
-/** Implementation of {@link LedIO} using a CTRE CANdle. */
-public final class Candle extends LedIO {
+/** Implementation of {@link Led} using a CTRE CANdle. */
+public final class Candle implements Led {
 
     private CANdle led;
+
+    private double ledCount;
 
     private final StatusSignalCollection signals = new StatusSignalCollection(2);
     private final StatusSignal<Voltage> voltageSignal;
@@ -30,12 +32,12 @@ public final class Candle extends LedIO {
      * Creates a CANdle object based on the provided configuration. Status signals are set to update at 100 Hz and
      * optimized for reduced CAN bus utilization.
      *
-     * @param config configuration for the CANdle
+     * @param builder builder with configuration for the CANdle
      */
-    public Candle(LedConfig config) {
-        super(config);
-        led = new CANdle(this.config.id().id(), this.config.id().bus());
-        colorControl = new SolidColor(8, 7 + this.config.ledCount());
+    public Candle(LedBuilder builder) {
+        led = new CANdle(builder.id().id(), builder.id().bus());
+        ledCount = builder.ledCount();
+        colorControl = new SolidColor(8, 7 + builder.ledCount());
         statusColorControl = new SolidColor(0, 0);
 
         voltageSignal = led.getSupplyVoltage();
@@ -51,7 +53,7 @@ public final class Candle extends LedIO {
      * @param inputs the inputs object to populate with the new data
      */
     @Override
-    public void updateInputs(LedIOInputs inputs) {
+    public void updateInputs(LedInputs inputs) {
         signals.refreshAll();
         inputs.connected = signals.isAllGood();
         inputs.voltage = VoltageUnit.ofWpi(voltageSignal.getValue());
@@ -65,7 +67,7 @@ public final class Candle extends LedIO {
      */
     @Override
     public void setColor(Color color) {
-        if (this.config.ledCount() > 0) {
+        if (ledCount > 0) {
             led.setControl(colorControl.withColor(new RGBWColor(color)));
         }
     }

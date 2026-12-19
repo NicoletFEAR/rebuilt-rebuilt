@@ -1,10 +1,10 @@
-package com.nicoletfear.lib.module.position;
+package com.nicoletfear.lib.module;
 
 import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 
-import com.nicoletfear.lib.module.Module;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.motor.MotorBuilder;
+import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.units.Distance;
 
 /**
@@ -22,12 +22,26 @@ public class LinearPositionModule extends Module {
      * Creates a linear position module.
      *
      * @param name name used to identify and log this module
-     * @param leader interface used to communicate with the leader
-     * @param followers interfaces used to communicate with the followers
+     * @param leader builder for the leader motor
+     * @param followers builders for the follower motors
      */
-    public LinearPositionModule(String name, MotorIO leader, MotorIO... followers) {
+    public LinearPositionModule(String name, MotorBuilder leader, MotorBuilder... followers) {
         super(name, leader);
-        radianToMeterRatio = this.leader.getConfig().radianToMeterRatio();
+        radianToMeterRatio = leader.radianToMeterRatio();
+    }
+
+    /**
+     * Creates a linear position module with an absolute encoder.
+     *
+     * @param name name used to identify and log this module
+     * @param leader builder for the leader motor
+     * @param absoluteEncoder builder for the absolute encoder
+     * @param followers builders for the follower motors
+     */
+    public LinearPositionModule(
+            String name, MotorBuilder leader, AbsoluteEncoderBuilder absoluteEncoder, MotorBuilder... followers) {
+        super(name, leader, absoluteEncoder, followers);
+        radianToMeterRatio = leader.radianToMeterRatio();
     }
 
     /**
@@ -63,7 +77,8 @@ public class LinearPositionModule extends Module {
     /**
      * Gets the current linear position of the mechanism.
      *
-     * <p>The motor's sensor position is converted to meters.
+     * <p>The motor's sensor position is acquired from the absolute encoder if it exists; otherwise the motor's built-in
+     * encoder. Then, it is converted to meters.
      *
      * @return current mechanism position as a {@link Distance}
      */

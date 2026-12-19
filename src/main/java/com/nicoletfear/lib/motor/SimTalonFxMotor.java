@@ -22,7 +22,7 @@ import org.wpilib.system.RobotController;
 import org.wpilib.system.Timer;
 
 /**
- * Simulation implementation of {@link MotorIO} that models a TalonFX motor using WPILib's {@link DCMotorSim}.
+ * Simulation implementation of {@link Motor} that models a TalonFX motor using WPILib's {@link DCMotorSim}.
  *
  * <p>This class extends {@link TalonFxMotor} so that the simulated motor uses the same TalonFX interface and control
  * methods as a real motor. The motor's physical behavior is simulated using the Kraken X60's {@link DCMotor} model.
@@ -43,9 +43,9 @@ public final class SimTalonFxMotor extends TalonFxMotor {
      *
      * @param config configuration for the motor
      */
-    public SimTalonFxMotor(MotorConfig config) {
+    public SimTalonFxMotor(MotorBuilder config) {
         super(config);
-        rotorToMechanismRatio = this.config.rotorToSensorRatio() * this.config.sensorToMechanismRatio();
+        rotorToMechanismRatio = config.rotorToSensorRatio() * config.sensorToMechanismRatio();
         motorModel = new DCMotorSim(
                 Models.singleJointedArmFromPhysicalConstants(
                         DCMotor.getKrakenX60(1), KilogramSquareMeters.raw(0.004), rotorToMechanismRatio),
@@ -63,7 +63,7 @@ public final class SimTalonFxMotor extends TalonFxMotor {
      * @param inputs object to populate with the motor's current simulated inputs
      */
     @Override
-    public void updateInputs(MotorIOInputs inputs) {
+    public void updateInputs(MotorInputs inputs) {
         motorSim.setSupplyVoltage(RobotController.getBatteryVoltage());
         motorModel.setInputVoltage(motorSim.getMotorVoltageMeasure().in(Volts));
 

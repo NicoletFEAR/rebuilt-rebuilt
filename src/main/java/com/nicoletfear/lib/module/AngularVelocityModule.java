@@ -1,7 +1,8 @@
-package com.nicoletfear.lib.module.velocity;
+package com.nicoletfear.lib.module;
 
-import com.nicoletfear.lib.module.Module;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.nicoletfear.lib.motor.MotorBuilder;
+import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.units.AngularVelocity;
 
 /**
@@ -15,14 +16,39 @@ public class AngularVelocityModule extends Module {
     private AngularVelocity desiredVelocity = AngularVelocity.ZERO;
 
     /**
-     * Creates an angular velocity module.
+     * Creates an angular velocity module, reconfiguring all involved motors to coast instead of brake.
      *
      * @param name name used to identify and log this module
-     * @param leader interface used to communicate with the leader
-     * @param followers interfaces used to communicate with the followers
+     * @param leader builder for the leader motor
+     * @param followers builders for the follower motors
      */
-    public AngularVelocityModule(String name, MotorIO leader, MotorIO... followers) {
+    public AngularVelocityModule(String name, MotorBuilder leader, MotorBuilder... followers) {
+        leader = leader.withNeutralMode(NeutralModeValue.Coast);
+
+        for (int i = 0; i < followers.length; i++) {
+            followers[i] = followers[i].withNeutralMode(NeutralModeValue.Coast);
+        }
+
         super(name, leader, followers);
+    }
+
+    /**
+     * Creates an angular velocity module with an absolute encoder, reconfiguring all involved motors to coast instead
+     * of brake.
+     *
+     * @param name name used to identify and log this module
+     * @param leader builder for the leader motor
+     * @param followers builders for the follower motors
+     */
+    public AngularVelocityModule(
+            String name, MotorBuilder leader, AbsoluteEncoderBuilder absoluteEncoder, MotorBuilder... followers) {
+        leader = leader.withNeutralMode(NeutralModeValue.Coast);
+
+        for (int i = 0; i < followers.length; i++) {
+            followers[i] = followers[i].withNeutralMode(NeutralModeValue.Coast);
+        }
+
+        super(name, leader, absoluteEncoder, followers);
     }
 
     /**
@@ -60,6 +86,8 @@ public class AngularVelocityModule extends Module {
 
     /**
      * Gets the current angular velocity of the mechanism.
+     *
+     * <p>The value is acquired from the absolute encoder if it exists; otherwise the motor's built-in encoder.
      *
      * @return current mechanism angular velocity
      */

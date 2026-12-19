@@ -12,10 +12,10 @@ public final class SimCanRangeBeamBreak extends CanRangeBeamBreak {
     /**
      * Creates a simulated CANrange beam break sensor.
      *
-     * @param config Configuration for the CANrange sensor
+     * @param builder builder with configuration for the CANrange sensor
      */
-    public SimCanRangeBeamBreak(BeamBreakConfig config) {
-        super(config);
+    public SimCanRangeBeamBreak(BeamBreakBuilder builder) {
+        super(builder);
     }
 
     /**

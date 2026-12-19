@@ -6,10 +6,10 @@ public final class SimCanCoder extends CanCoder {
     /**
      * Sets up the simulated CANcoder the same way a real CANcoder would be set up.
      *
-     * @param config the configuration for the CANcoder
+     * @param builder the configuration for the CANcoder
      */
-    public SimCanCoder(AbsEncoderConfig config) {
-        super(config);
+    public SimCanCoder(AbsoluteEncoderBuilder builder) {
+        super(builder);
     }
 
     /**
@@ -20,7 +20,7 @@ public final class SimCanCoder extends CanCoder {
      * @param inputs object to populate with the CANcoder's current inputs
      */
     @Override
-    public void updateInputs(AbsEncoderIOInputs inputs) {
+    public void updateInputs(AbsoluteEncoderInputs inputs) {
         inputs.connected = false;
     }
 }

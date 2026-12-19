@@ -17,6 +17,7 @@ import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
+import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.Configurator;
 import com.nicoletfear.lib.DeviceConstants;
 import com.nicoletfear.lib.units.Angle;
@@ -28,12 +29,13 @@ import com.nicoletfear.lib.units.CurrentUnit;
 import com.nicoletfear.lib.units.TemperatureUnit;
 import com.nicoletfear.lib.units.Voltage;
 import com.nicoletfear.lib.units.VoltageUnit;
+import org.jspecify.annotations.Nullable;
 import org.wpilib.units.measure.AngularAcceleration;
 import org.wpilib.units.measure.Current;
 import org.wpilib.units.measure.Temperature;
 
 /**
- * Real hardware implementation of {@link MotorIO} for a CTRE TalonFX motor controller.
+ * Real hardware implementation of {@link Motor} for a CTRE TalonFX motor controller.
  *
  * <p>This class provides an interface between the library's motor abstraction and a physical TalonFX. It handles
  * retrieving motor status information, configuring follower motors, and controlling the motor using position, velocity,
@@ -41,10 +43,14 @@ import org.wpilib.units.measure.Temperature;
  *
  * <p>Motor status signals are updated at 100 Hz and are optimized for reduced CAN bus utilization.
  */
-public class TalonFxMotor extends MotorIO {
+public class TalonFxMotor implements Motor {
 
     /** Physical TalonFX motor controller. */
     final TalonFX motor;
+
+    private final CanId id;
+
+    private final @Nullable MotorAlignmentValue alignment;
 
     /** Collection of status signals used to retrieve motor inputs. */
     final StatusSignalCollection signals = new StatusSignalCollection(6);
@@ -93,16 +99,17 @@ public class TalonFxMotor extends MotorIO {
      * Creates a real TalonFX motor using the provided configuration.
      *
      * <p>The TalonFX is initialized using the CAN ID, CAN bus, neutral mode, and Slot 0 configuration specified by the
-     * {@link MotorConfig}.
+     * {@link MotorBuilder}.
      *
      * <p>The motor's status signals are configured to update at 100 Hz.
      *
      * @param config configuration for the motor
      */
-    public TalonFxMotor(MotorConfig config) {
-        super(config);
-        motor = new TalonFX(this.config.id().id(), this.config.id().bus());
-        Configurator.applyTalonFxConfiguration(motor, this.config.getTalonFXConfiguration());
+    public TalonFxMotor(MotorBuilder config) {
+        id = config.id();
+        motor = new TalonFX(id.id(), id.bus());
+        alignment = config.alignment();
+        Configurator.applyTalonFxConfiguration(motor, config.getTalonFXConfiguration());
 
         positionSignal = motor.getPosition();
         velocitySignal = motor.getVelocity();
@@ -127,13 +134,13 @@ public class TalonFxMotor extends MotorIO {
     /**
      * Updates the provided inputs with the motor's current status.
      *
-     * <p>The motor's status signals are refreshed and their values are copied into the provided {@link MotorIOInputs}
+     * <p>The motor's status signals are refreshed and their values are copied into the provided {@link MotorInputs}
      * object.
      *
      * @param inputs object to populate with the motor's current inputs
      */
     @Override
-    public void updateInputs(MotorIOInputs inputs) {
+    public void updateInputs(MotorInputs inputs) {
         signals.refreshAll();
         inputs.connected = signals.isAllGood();
         inputs.position = AngleUnit.ofWpi(positionSignal.getValue());
@@ -152,8 +159,8 @@ public class TalonFxMotor extends MotorIO {
      * @param alignment alignment of this motor relative to the leader
      */
     @Override
-    public void follow(MotorIO leader, MotorAlignmentValue alignment) {
-        motor.setControl(followerControl.withLeaderID(leader.config.id().id()).withMotorAlignment(alignment));
+    public void follow(Motor leader, MotorAlignmentValue alignment) {
+        motor.setControl(followerControl.withLeaderID(leader.getId().id()).withMotorAlignment(alignment));
     }
 
     /**
@@ -222,5 +229,15 @@ public class TalonFxMotor extends MotorIO {
     @Override
     public void setEncoderPosition(Angle position) {
         motor.setPosition(position.in(Rotations));
+    }
+
+    /**
+     * Gets the CAN ID of the motor; useful for setting up leaders and followers.
+     *
+     * @return ID of this motor
+     */
+    @Override
+    public CanId getId() {
+        return id;
     }
 }

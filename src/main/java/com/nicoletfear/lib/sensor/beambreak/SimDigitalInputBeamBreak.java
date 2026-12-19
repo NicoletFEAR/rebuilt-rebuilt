@@ -11,10 +11,10 @@ public final class SimDigitalInputBeamBreak extends DigitalInputBeamBreak {
     /**
      * Creates a simulated beam break sensor.
      *
-     * @param config configuration for the beam break
+     * @param builder builder with configuration for the beam break
      */
-    public SimDigitalInputBeamBreak(BeamBreakConfig config) {
-        super(config);
+    public SimDigitalInputBeamBreak(BeamBreakBuilder builder) {
+        super(builder);
     }
 
     /**

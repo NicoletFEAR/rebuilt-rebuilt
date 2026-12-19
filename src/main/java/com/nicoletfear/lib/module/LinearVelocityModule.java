@@ -1,12 +1,12 @@
-package com.nicoletfear.lib.module.velocity;
+package com.nicoletfear.lib.module;
 
 import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 
-import com.nicoletfear.lib.module.Module;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.motor.MotorBuilder;
+import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.units.Distance;
 import com.nicoletfear.lib.units.Velocity;
 
@@ -25,12 +25,26 @@ public final class LinearVelocityModule extends Module {
      * Creates a linear velocity module.
      *
      * @param name name used to identify and log this module
-     * @param leader interface used to communicate with the leader
-     * @param followers interfaces used to communicate with the followers
+     * @param leader builder for the leader motor
+     * @param followers builders for the follower motors
      */
-    public LinearVelocityModule(String name, MotorIO leader, MotorIO... followers) {
+    public LinearVelocityModule(String name, MotorBuilder leader, MotorBuilder... followers) {
         super(name, leader, followers);
-        radianToMeterRatio = this.leader.getConfig().radianToMeterRatio();
+        radianToMeterRatio = leader.radianToMeterRatio();
+    }
+
+    /**
+     * Creates a linear velocity module.
+     *
+     * @param name name used to identify and log this module
+     * @param leader builder for the leader motor
+     * @param absoluteEncoder builder for the absolute encoder
+     * @param followers builders for the follower motors
+     */
+    public LinearVelocityModule(
+            String name, MotorBuilder leader, AbsoluteEncoderBuilder absoluteEncoder, MotorBuilder... followers) {
+        super(name, leader, absoluteEncoder, followers);
+        radianToMeterRatio = leader.radianToMeterRatio();
     }
 
     /**
@@ -75,7 +89,8 @@ public final class LinearVelocityModule extends Module {
     /**
      * Gets the current linear position of the mechanism.
      *
-     * <p>The motor's rotor position is converted to meters.
+     * <p>The value is acquired from the absolute encoder if it exists; otherwise the motor's built-in encoder. Then,
+     * the mechanism position is converted to meters.
      *
      * @return current mechanism position as a {@link Distance}
      */

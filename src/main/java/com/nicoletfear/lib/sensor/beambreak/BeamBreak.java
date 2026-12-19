@@ -1,7 +1,6 @@
 package com.nicoletfear.lib.sensor.beambreak;
 
 import org.littletonrobotics.junction.AutoLog;
-import org.wpilib.framework.RobotBase;
 
 /**
  * Provides an interface for communicating with a beam break sensor.
@@ -12,44 +11,7 @@ import org.wpilib.framework.RobotBase;
  * <p>Implementations of this interface are responsible for updating the sensor's connection status and whether the beam
  * is currently tripped.
  */
-public abstract class BeamBreakIO {
-
-    /** Configuration associated with this beam break. */
-    final BeamBreakConfig config;
-
-    /**
-     * Creates a beam break IO interface using the provided configuration.
-     *
-     * @param config configuration for the beam break
-     */
-    public BeamBreakIO(BeamBreakConfig config) {
-        this.config = config;
-    }
-
-    /**
-     * Get the configuration for this beam break.
-     *
-     * @return the beam break's configuration
-     */
-    public BeamBreakConfig getConfig() {
-        return config;
-    }
-
-    /**
-     * Creates the correct beam break based on the device type in the provided configuration and whether the robot is
-     * being simulated or not.
-     *
-     * @param config configuration for the beam break
-     * @return the correct beam break implementation
-     */
-    public static BeamBreakIO buildBeamBreak(BeamBreakConfig config) {
-        return switch (config.device()) {
-            case BeamBreakDevice.CanRange _ ->
-                RobotBase.isReal() ? new CanRangeBeamBreak(config) : new SimCanRangeBeamBreak(config);
-            case BeamBreakDevice.DigitalInput _ ->
-                RobotBase.isReal() ? new DigitalInputBeamBreak(config) : new SimDigitalInputBeamBreak(config);
-        };
-    }
+public interface BeamBreak {
 
     /**
      * Stores the inputs and status information reported by a beam break sensor.
@@ -58,7 +20,7 @@ public abstract class BeamBreakIO {
      * {@code BeamBreakIOInputsAutoLogged} class for logging these inputs.
      */
     @AutoLog
-    public static class BeamBreakIOInputs {
+    static class BeamBreakIOInputs {
 
         /** Whether the beam break sensor is currently connected. */
         public boolean connected = false;
@@ -75,5 +37,5 @@ public abstract class BeamBreakIO {
      *
      * @param inputs object that should be populated with the sensor's current inputs
      */
-    public abstract void updateInputs(BeamBreakIOInputs inputs);
+    void updateInputs(BeamBreakIOInputs inputs);
 }

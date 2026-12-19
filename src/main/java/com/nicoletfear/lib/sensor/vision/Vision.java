@@ -4,11 +4,11 @@ import org.littletonrobotics.junction.AutoLog;
 import org.wpilib.math.geometry.Pose2d;
 
 /** Provides an interface for communicating with a camera, like a Limelight or a PhotonVision. */
-public interface VisionIO {
+public interface Vision {
 
     /** Stores the information reported by a camera. */
     @AutoLog
-    public static class VisionInputs {
+    static class VisionInputs {
 
         /** Whether the camera is connected. */
         public boolean connected = false;

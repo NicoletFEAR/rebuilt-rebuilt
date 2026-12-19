@@ -10,7 +10,7 @@ import com.nicoletfear.lib.Configurator;
 import com.nicoletfear.lib.DeviceConstants;
 
 /**
- * Real hardware implementation of {@link BeamBreakIO} using a CTRE CANrange sensor.
+ * Real hardware implementation of {@link BeamBreak} using a CTRE CANrange sensor.
  *
  * <p>This class provides an interface between the library's beam break abstraction and a physical CANrange sensor. It
  * retrieves the sensor's detection status and reports whether the sensor is connected and whether the beam is currently
@@ -18,7 +18,7 @@ import com.nicoletfear.lib.DeviceConstants;
  *
  * <p>The detection status is updated at 100 Hz to provide frequent sensor updates while optimizing CAN bus utilization.
  */
-public class CanRangeBeamBreak extends BeamBreakIO {
+public class CanRangeBeamBreak implements BeamBreak {
 
     /** Physical CANrange sensor. */
     private final CANrange canRange;
@@ -31,21 +31,19 @@ public class CanRangeBeamBreak extends BeamBreakIO {
      *
      * <p>The sensor's detection status is configured to update at 100 Hz, and CAN bus utilization is optimized.
      *
-     * @param config Configuration for the CANrange sensor
+     * @param builder builder with configuration for the CANrange sensor
      * @throws IllegalArgumentException if the configuration specifies any device type other than
      *     {@link BeamBreakDevice.CanRange}.
      */
-    public CanRangeBeamBreak(BeamBreakConfig config) {
-        super(config);
-
-        canRange = switch (this.config.device()) {
+    public CanRangeBeamBreak(BeamBreakBuilder builder) {
+        canRange = switch (builder.device()) {
             case BeamBreakDevice.CanRange(CanId id) -> new CANrange(id.id(), id.bus());
             case BeamBreakDevice.DigitalInput _ ->
                 throw new IllegalArgumentException(
                         "Configuration for a CANrange beam break cannot specify a digital input");
         };
 
-        Configurator.applyCanRangeConfiguration(canRange, this.config.getCanRangeConfiguration());
+        Configurator.applyCanRangeConfiguration(canRange, builder.getCanRangeConfiguration());
 
         trippedSignal = canRange.getIsDetected();
         trippedSignal.setUpdateFrequency(DeviceConstants.STATUS_SIGNAL_UPDATE_FREQUENCY.in(Hertz));

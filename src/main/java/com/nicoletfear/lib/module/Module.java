@@ -1,8 +1,14 @@
 package com.nicoletfear.lib.module;
 
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.motor.Motor;
+import com.nicoletfear.lib.motor.MotorBuilder;
 import com.nicoletfear.lib.motor.MotorIOInputsAutoLogged;
+import com.nicoletfear.lib.sensor.absencoder.AbsEncoderIOInputsAutoLogged;
+import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoder;
+import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.units.Voltage;
+import java.util.Optional;
+import org.jspecify.annotations.Nullable;
 import org.littletonrobotics.junction.Logger;
 
 /**
@@ -16,7 +22,7 @@ import org.littletonrobotics.junction.Logger;
 public abstract class Module {
 
     /** The main motor of the module. */
-    protected final MotorIO leader;
+    protected final Motor leader;
 
     /** Logged inputs containing the current state of the motor. */
     protected final MotorIOInputsAutoLogged inputs = new MotorIOInputsAutoLogged();
@@ -24,11 +30,17 @@ public abstract class Module {
     /** Name used to identify and log this module. */
     protected final String name;
 
+    /** Interface used to communicate with and retrieve data from the absolute encoder. */
+    protected final @Nullable AbsoluteEncoder absoluteEncoder;
+
+    /** Logged inputs containing the current state and position of the absolute encoder. */
+    protected final AbsEncoderIOInputsAutoLogged absoluteEncoderInputs = new AbsEncoderIOInputsAutoLogged();
+
     /** Number of follower motors controlled by this module. */
     private final int numberOfFollowers;
 
     /** Motor IO interfaces for the follower motors. */
-    private final MotorIO[] followers;
+    private final Motor[] followers;
 
     /** Logged inputs for each follower motor. */
     private final MotorIOInputsAutoLogged[] followerInputs;
@@ -38,23 +50,58 @@ public abstract class Module {
      * depend on the motors' initial inputs.
      *
      * @param name name used to identify and log this module
-     * @param leader interface used to communicate with the leader
-     * @param followers interfaces used to communicate with the followers
+     * @param leader builder for the leader motor
+     * @param followers builders for the follower motors
      */
-    public Module(String name, MotorIO leader, MotorIO... followers) {
+    public Module(String name, MotorBuilder leader, MotorBuilder... followers) {
         this.name = name;
-        this.leader = leader;
+        this.leader = leader.build();
         this.leader.updateInputs(inputs);
+
+        absoluteEncoder = null;
+
         numberOfFollowers = followers.length;
-        this.followers = followers;
+        this.followers = new Motor[numberOfFollowers];
         followerInputs = new MotorIOInputsAutoLogged[numberOfFollowers];
 
         for (int i = 0; i < numberOfFollowers; i++) {
+            this.followers[i] = followers[i].build();
             this.followers[i].follow(
-                    leader,
-                    this.followers[i]
-                            .getConfig()
-                            .alignment()
+                    this.leader,
+                    Optional.ofNullable(followers[i].alignment())
+                            .orElseThrow(() -> new IllegalArgumentException(
+                                    "Every follower config must have the `alignment` field set")));
+            followerInputs[i] = new MotorIOInputsAutoLogged();
+            this.followers[i].updateInputs(followerInputs[i]);
+        }
+    }
+
+    /**
+     * Creates a module using the provided leader and followers, as well as an absolute encoder.
+     *
+     * @param name name used to identify and log this module
+     * @param leader builder for the leader motor
+     * @param absoluteEncoder builder for the absolute encoder
+     * @param followers builders for the follower motors
+     */
+    public Module(String name, MotorBuilder leader, AbsoluteEncoderBuilder absoluteEncoder, MotorBuilder... followers) {
+        this.name = name;
+        leader = leader.withRemoteCanCoderId(absoluteEncoder.id());
+        this.leader = leader.build();
+
+        this.absoluteEncoder = absoluteEncoder.build();
+        this.absoluteEncoder.updateInputs(absoluteEncoderInputs);
+        this.leader.updateInputs(inputs);
+
+        numberOfFollowers = followers.length;
+        this.followers = new Motor[numberOfFollowers];
+        followerInputs = new MotorIOInputsAutoLogged[numberOfFollowers];
+
+        for (int i = 0; i < numberOfFollowers; i++) {
+            this.followers[i] = followers[i].build();
+            this.followers[i].follow(
+                    this.leader,
+                    Optional.ofNullable(followers[i].alignment())
                             .orElseThrow(() -> new IllegalArgumentException(
                                     "Every follower config must have the `alignment` field set")));
             followerInputs[i] = new MotorIOInputsAutoLogged();
@@ -65,11 +112,16 @@ public abstract class Module {
     /**
      * Updates the motor inputs and logs the current state of the module.
      *
-     * <p>The motor inputs are updated through the {@link MotorIO} interface and then sent to the AdvantageKit logger.
+     * <p>The motor inputs are updated through the {@link Motor} interface and then sent to the AdvantageKit logger.
      */
     public void updateInputs() {
         leader.updateInputs(inputs);
         Logger.processInputs(name, inputs);
+
+        if (absoluteEncoder != null) {
+            absoluteEncoder.updateInputs(absoluteEncoderInputs);
+            Logger.processInputs(name + "/Absolute Encoder", absoluteEncoderInputs);
+        }
 
         for (int i = 0; i < numberOfFollowers; i++) {
             followers[i].updateInputs(followerInputs[i]);
