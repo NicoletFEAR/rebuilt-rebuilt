@@ -2,18 +2,17 @@ package com.nicoletfear.robot.subsystems.launcher;
 
 import static com.nicoletfear.lib.units.AngleUnit.Rotations;
 
-import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.ToleranceConstants;
-import com.nicoletfear.lib.module.position.AbsEncoderAngularPositionModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
-import com.nicoletfear.lib.sensor.absencoder.AbsEncoderConfig;
-import com.nicoletfear.lib.sensor.absencoder.AbsEncoderIO;
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
+import com.nicoletfear.lib.module.AngularPositionModule;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.robot.subsystems.DeviceIds;
+import org.littletonrobotics.junction.Logger;
 
 /**
  * Launcher hood that adjusts the launch angle.
@@ -21,24 +20,24 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  * <p>The hood angle is controlled by an angular position module whose feedback comes from an absolute encoder (falling
  * back to the motor's relative position when the encoder is disconnected).
  */
-final class Hood extends Mechanism<Hood.HoodState, AbsEncoderAngularPositionModule> {
+final class Hood extends Mechanism<Hood.HoodState, AngularPositionModule> {
 
-    /** Creates the hood. */
-    Hood() {
+    /**
+     * Creates the hood.
+     *
+     * @param simulationManager shared simulation manager
+     */
+    Hood(SimulationManager simulationManager) {
         String name = "Launcher/Hood";
         super(
                 name,
                 HoodState.OFF,
-                new AbsEncoderAngularPositionModule(
+                new AngularPositionModule(
                         name,
-                        AbsEncoderIO.buildAbsEncoder(
-                                new AbsEncoderConfig(DeviceIds.HOOD_ENCODER, HoodConstants.HOOD_OFFSET)),
-                        MotorIO.buildMotor(new MotorConfig(
-                                DeviceIds.HOOD,
-                                1.0,
-                                HoodConstants.SENSOR_TO_MECHANISM_RATIO,
-                                NeutralModeValue.Brake,
-                                HoodConstants.FEEDFORWARD_VALUES))));
+                        new MotorBuilder(DeviceIds.HOOD, simulationManager, HoodConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(HoodConstants.SENSOR_TO_MECHANISM_RATIO),
+                        new AbsoluteEncoderBuilder(
+                                DeviceIds.HOOD_ENCODER, simulationManager, HoodConstants.HOOD_OFFSET, DeviceIds.HOOD)));
     }
 
     /** States of the hood. */
@@ -64,11 +63,18 @@ final class Hood extends Mechanism<Hood.HoodState, AbsEncoderAngularPositionModu
         }
     }
 
+    /** Logs any desired outputs from the launcher. */
+    @Override
+    protected void logOutputs() {
+        Logger.recordOutput(name + "/At Launch Position", atLaunchPosition());
+        super.logOutputs();
+    }
+
     /**
      * Returns whether the hood is in the {@link HoodState.HoldPosition} state and the measured angle is within
      * {@link ToleranceConstants#ANGULAR_POSITION_SETPOINT_TOLERANCE} of the commanded angle.
      */
-    boolean isAtLaunchPosition() {
+    boolean atLaunchPosition() {
         return switch (state) {
             case HoodState.HoldPosition(Angle position) ->
                 position.equal(module.getPosition(), ToleranceConstants.ANGULAR_POSITION_SETPOINT_TOLERANCE);
@@ -83,7 +89,7 @@ final class Hood extends Mechanism<Hood.HoodState, AbsEncoderAngularPositionModu
         private static final Angle HOOD_OFFSET = Rotations.of(-0.25439453125);
 
         /** Feedforward and feedback gains for the hood motor. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(6.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues().withP(6.0);
 
         /** Sensor-to-mechanism ratio for the hood. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 30.0;

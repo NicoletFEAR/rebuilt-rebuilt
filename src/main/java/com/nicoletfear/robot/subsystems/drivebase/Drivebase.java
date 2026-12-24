@@ -7,6 +7,7 @@ import static com.nicoletfear.lib.units.TimeUnit.Seconds;
 import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 
 import com.nicoletfear.lib.estimate.OdometryMeasurement;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.system.Subsystem;
 import com.nicoletfear.lib.units.Angle;
@@ -52,13 +53,14 @@ public final class Drivebase extends Subsystem<Drivebase.DrivebaseState> {
      * Creates the drive subsystem.
      *
      * @param robotState shared robot state that receives odometry measurements
+     * @param simulationManager shared simulation manager
      */
-    public Drivebase(RobotState robotState) {
+    public Drivebase(RobotState robotState, SimulationManager simulationManager) {
         SwerveModule[] modules = new SwerveModule[4];
-        modules[0] = new SwerveModule(SwerveModuleName.FRONT_LEFT);
-        modules[1] = new SwerveModule(SwerveModuleName.FRONT_RIGHT);
-        modules[2] = new SwerveModule(SwerveModuleName.BACK_LEFT);
-        modules[3] = new SwerveModule(SwerveModuleName.BACK_RIGHT);
+        modules[0] = new SwerveModule(SwerveModuleName.FRONT_LEFT, simulationManager);
+        modules[1] = new SwerveModule(SwerveModuleName.FRONT_RIGHT, simulationManager);
+        modules[2] = new SwerveModule(SwerveModuleName.BACK_LEFT, simulationManager);
+        modules[3] = new SwerveModule(SwerveModuleName.BACK_RIGHT, simulationManager);
         super("Drivebase", DrivebaseState.OFF, modules);
         this.modules[0] = modules[0];
         this.modules[1] = modules[1];

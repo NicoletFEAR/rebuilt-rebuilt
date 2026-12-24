@@ -2,11 +2,10 @@ package com.nicoletfear.robot.subsystems.intake;
 
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 
-import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.nicoletfear.lib.module.position.LinearPositionModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.module.LinearPositionModule;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Distance;
@@ -19,21 +18,21 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  * positions commanded by each state.
  */
 final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
-    /** Creates the arm. */
-    Arm() {
+    /**
+     * Creates the arm.
+     *
+     * @param simulationManager shared simulation manager
+     */
+    Arm(SimulationManager simulationManager) {
         String name = "Intake/Arm";
         super(
                 name,
                 ArmState.RETRACT,
                 new LinearPositionModule(
                         name,
-                        MotorIO.buildMotor(new MotorConfig(
-                                DeviceIds.INTAKE_ARM,
-                                ArmConstants.SENSOR_TO_MECHANISM_RATIO,
-                                1.0,
-                                ArmConstants.RADIAN_TO_METER_RATIO,
-                                NeutralModeValue.Brake,
-                                ArmConstants.FEEDFORWARD_VALUES))));
+                        new MotorBuilder(DeviceIds.INTAKE_ARM, simulationManager, ArmConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(ArmConstants.SENSOR_TO_MECHANISM_RATIO)
+                                .withRadianToMeterRatio(ArmConstants.RADIAN_TO_METER_RATIO)));
     }
 
     /** States of the arm. */
@@ -71,7 +70,7 @@ final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
 
         /** Feedforward and feedback gains for the arm motor. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(25.0, 0.0, 0.15, 0.0, 0.0, 0.0);
+                new FeedforwardValues().withP(25.0).withD(0.15);
 
         /** Sensor-to-mechanism ratio for the arm. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 20.0 / 3.0;

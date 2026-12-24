@@ -10,18 +10,18 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.nicoletfear.lib.ToleranceConstants;
-import com.nicoletfear.lib.led.LedIO;
-import com.nicoletfear.lib.sensor.absencoder.AbsEncoderIO;
-import com.nicoletfear.lib.sensor.beambreak.BeamBreakIO;
-import com.nicoletfear.lib.sensor.tof.TofIO;
-import com.nicoletfear.lib.sensor.vision.VisionIO;
+import com.nicoletfear.lib.device.led.Led;
+import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoder;
+import com.nicoletfear.lib.device.sensor.beambreak.BeamBreak;
+import com.nicoletfear.lib.device.sensor.tof.TimeOfFlight;
+import com.nicoletfear.lib.device.sensor.vision.Vision;
 import org.junit.jupiter.api.Test;
 import org.wpilib.math.geometry.Pose2d;
 
 class SensorInputsTest {
     @Test
     void beamBreakInputsHaveExpectedDefaults() {
-        BeamBreakIO.BeamBreakIOInputs inputs = new BeamBreakIO.BeamBreakIOInputs();
+        BeamBreak.BeamBreakIOInputs inputs = new BeamBreak.BeamBreakIOInputs();
 
         assertFalse(inputs.connected);
         assertFalse(inputs.tripped);
@@ -29,7 +29,7 @@ class SensorInputsTest {
 
     @Test
     void tofInputsHaveExpectedDefaults() {
-        TofIO.TofIOInputs inputs = new TofIO.TofIOInputs();
+        TimeOfFlight.TimeOfFlightInputs inputs = new TimeOfFlight.TimeOfFlightInputs();
 
         assertFalse(inputs.connected);
         assertEquals(0.0, inputs.distance.in(Meters), ToleranceConstants.EPSILON);
@@ -37,7 +37,7 @@ class SensorInputsTest {
 
     @Test
     void visionInputsHaveExpectedDefaults() {
-        VisionIO.VisionInputs inputs = new VisionIO.VisionInputs();
+        Vision.VisionInputs inputs = new Vision.VisionInputs();
 
         assertFalse(inputs.connected);
         assertFalse(inputs.hasValidPose);
@@ -47,7 +47,7 @@ class SensorInputsTest {
 
     @Test
     void ledInputsHaveExpectedDefaults() {
-        LedIO.LedIOInputs inputs = new LedIO.LedIOInputs();
+        Led.LedInputs inputs = new Led.LedInputs();
 
         assertFalse(inputs.connected);
         assertEquals(0.0, inputs.voltage.in(Volts), ToleranceConstants.EPSILON);
@@ -56,7 +56,7 @@ class SensorInputsTest {
 
     @Test
     void absEncoderInputsHaveExpectedDefaults() {
-        AbsEncoderIO.AbsEncoderIOInputs inputs = new AbsEncoderIO.AbsEncoderIOInputs();
+        AbsoluteEncoder.AbsoluteEncoderInputs inputs = new AbsoluteEncoder.AbsoluteEncoderInputs();
 
         assertFalse(inputs.connected);
         assertEquals(0.0, inputs.position.in(Radians), ToleranceConstants.EPSILON);

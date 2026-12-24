@@ -25,7 +25,7 @@ public final class Robot extends LoggedRobot {
      * constructs the robot container.
      */
     public Robot() {
-        initLogging();
+        setUpLogging();
 
         if (isSimulation()) {
             setUpSimulation();
@@ -35,7 +35,7 @@ public final class Robot extends LoggedRobot {
     }
 
     /** Records build metadata and system tags with AdvantageKit's logger. */
-    private void initLogging() {
+    private void setUpLogging() {
         Logger.recordMetadata("ProjectGroup", BuildConstants.PROJECT_GROUP);
         Logger.recordMetadata("ProjectName", BuildConstants.PROJECT_NAME);
         Logger.recordMetadata("ProjectVersion", BuildConstants.PROJECT_VERSION);

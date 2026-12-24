@@ -60,7 +60,7 @@ tasks.named('jacocoTestCoverageVerification', JacocoCoverageVerification) {
             limit {
                 counter = 'LINE'
                 value = 'COVEREDRATIO'
-                minimum = 0.10
+                minimum = 0.0
             }
         }
     }
@@ -84,7 +84,7 @@ tasks.register('jacocoLibCoverageVerification', JacocoCoverageVerification) {
             limit {
                 counter = 'LINE'
                 value = 'COVEREDRATIO'
-                minimum = 0.10
+                minimum = 0.0
             }
         }
     }

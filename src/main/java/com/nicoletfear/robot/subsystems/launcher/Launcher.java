@@ -1,5 +1,6 @@
 package com.nicoletfear.robot.subsystems.launcher;
 
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.system.Subsystem;
 import com.nicoletfear.lib.units.Angle;
@@ -7,6 +8,7 @@ import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.launcher.Flywheels.FlywheelState;
 import com.nicoletfear.robot.subsystems.launcher.Hood.HoodState;
 import com.nicoletfear.robot.subsystems.launcher.Indexer.IndexerState;
+import org.littletonrobotics.junction.Logger;
 
 /**
  * Launcher subsystem: two flywheel motors, a hood, and an indexer.
@@ -20,11 +22,15 @@ public final class Launcher extends Subsystem<Launcher.LauncherState> {
     private final Hood hood;
     private final Indexer indexer;
 
-    /** Creates the launcher. */
-    public Launcher() {
-        Flywheels flywheels = new Flywheels();
-        Hood hood = new Hood();
-        Indexer indexer = new Indexer();
+    /**
+     * Creates the launcher.
+     *
+     * @param simulationManager shared simulation manager
+     */
+    public Launcher(SimulationManager simulationManager) {
+        Flywheels flywheels = new Flywheels(simulationManager);
+        Hood hood = new Hood(simulationManager);
+        Indexer indexer = new Indexer(simulationManager);
         super("Launcher", LauncherState.OFF, flywheels, hood, indexer);
         this.flywheels = flywheels;
         this.hood = hood;
@@ -80,7 +86,7 @@ public final class Launcher extends Subsystem<Launcher.LauncherState> {
     @Override
     protected void applyState() {
         if (state instanceof LauncherState.Launch(AngularVelocity flywheelVelocity, Angle hoodAngle)
-                && !isReadyToLaunch()) {
+                && !readyToLaunch()) {
             state = new TransitionalLauncherState.SpinUp(flywheelVelocity, hoodAngle);
         }
 
@@ -123,8 +129,15 @@ public final class Launcher extends Subsystem<Launcher.LauncherState> {
         }
     }
 
+    /** Logs any desired outputs from the launcher. */
+    @Override
+    protected void logOutputs() {
+        Logger.recordOutput(name + "/Ready to Launch", readyToLaunch());
+        super.logOutputs();
+    }
+
     /** Returns whether the flywheels are at the launch velocity and the hood is at the launch position. */
-    private boolean isReadyToLaunch() {
-        return flywheels.isAtLaunchVelocity() && hood.isAtLaunchPosition();
+    private boolean readyToLaunch() {
+        return flywheels.atLaunchVelocity() && hood.atLaunchPosition();
     }
 }

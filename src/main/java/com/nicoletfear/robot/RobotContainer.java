@@ -3,6 +3,7 @@ package com.nicoletfear.robot;
 import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Component;
 import com.nicoletfear.robot.operator.OperatorConstants;
 import com.nicoletfear.robot.subsystems.Superstructure;
@@ -34,7 +35,7 @@ public final class RobotContainer extends Component {
     /** Applies deadbands to the driver controller. */
     public RobotContainer() {
         RobotState robotState = new RobotState();
-        Superstructure superstructure = new Superstructure(robotState);
+        Superstructure superstructure = new Superstructure(robotState, new SimulationManager());
         super("Robot Container", superstructure);
         this.robotState = robotState;
         this.superstructure = superstructure;

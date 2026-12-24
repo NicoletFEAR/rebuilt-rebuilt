@@ -2,10 +2,10 @@ package com.nicoletfear.robot.subsystems.intake;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
 
-import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.module.AngularVelocityModule;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.AngularVelocity;
@@ -19,18 +19,20 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  */
 final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
 
-    /** Creates the wheels. */
-    Wheels() {
+    /**
+     * Creates the wheels.
+     *
+     * @param simulationManager shared simulation manager
+     */
+    Wheels(SimulationManager simulationManager) {
         String name = "Intake/Wheels";
         super(
                 name,
                 WheelState.OFF,
                 new AngularVelocityModule(
                         name,
-                        MotorIO.buildMotor(new MotorConfig(
-                                DeviceIds.INTAKE_WHEELS,
-                                WheelConstants.SENSOR_TO_MECHANISM_RATIO,
-                                WheelConstants.FEEDFORWARD_VALUES))));
+                        new MotorBuilder(DeviceIds.INTAKE_WHEELS, simulationManager, WheelConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(WheelConstants.SENSOR_TO_MECHANISM_RATIO)));
     }
 
     /** States of the wheels. */
@@ -84,7 +86,7 @@ final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
 
         /** Feedforward and feedback gains for the wheel motor. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(3.0, 0.0, 0.0, 0.0, 0.07, 0.0);
+                new FeedforwardValues().withP(3.0).withV(0.07);
 
         /** Sensor-to-mechanism ratio for the wheels. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 0.6;

@@ -2,13 +2,11 @@ package com.nicoletfear.robot.subsystems.drivebase;
 
 import static com.nicoletfear.lib.units.AngleUnit.Rotations;
 
-import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.nicoletfear.lib.module.position.AbsEncoderAngularPositionModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
-import com.nicoletfear.lib.sensor.absencoder.AbsEncoderConfig;
-import com.nicoletfear.lib.sensor.absencoder.AbsEncoderIO;
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
+import com.nicoletfear.lib.module.AngularPositionModule;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Angle;
@@ -18,31 +16,28 @@ import org.wpilib.math.geometry.Rotation2d;
 /**
  * Turn (azimuth) motor component of a swerve module.
  *
- * <p>Wraps an {@link AbsEncoderAngularPositionModule} in a state machine that either holds zero voltage or commands an
- * angular position setpoint. Position feedback comes from the absolute encoder when it is connected, falling back to
- * the motor's relative position otherwise.
+ * <p>Wraps an {@link AngularPositionModule} in a state machine that either holds zero voltage or commands an angular
+ * position setpoint. Position feedback comes from the absolute encoder when it is connected, falling back to the
+ * motor's relative position otherwise.
  */
-final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AbsEncoderAngularPositionModule> {
+final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AngularPositionModule> {
     /**
      * Creates the turn motor component.
      *
      * @param moduleName which swerve module this turn motor is associated with
+     * @param simulationManager shared simulation manager
      */
-    TurnMotor(SwerveModuleName moduleName) {
+    TurnMotor(SwerveModuleName moduleName, SimulationManager simulationManager) {
         String name = "Drivebase/" + moduleName + "/Turn";
         super(
                 name,
                 TurnMotorState.OFF,
-                new AbsEncoderAngularPositionModule(
+                new AngularPositionModule(
                         name,
-                        AbsEncoderIO.buildAbsEncoder(
-                                new AbsEncoderConfig(moduleName.absEncoder(), moduleName.offset())),
-                        MotorIO.buildMotor(new MotorConfig(
-                                moduleName.turn(),
-                                1.0,
-                                TurnMotorConstants.ROTOR_TO_SENSOR_RATIO,
-                                NeutralModeValue.Brake,
-                                TurnMotorConstants.FEEDFORWARD_VALUES))));
+                        new MotorBuilder(moduleName.turn(), simulationManager, TurnMotorConstants.FEEDFORWARD_VALUES)
+                                .withRotorToSensorRatio(TurnMotorConstants.ROTOR_TO_SENSOR_RATIO),
+                        new AbsoluteEncoderBuilder(
+                                moduleName.absEncoder(), simulationManager, moduleName.offset(), moduleName.turn())));
     }
 
     /** States of the turn motor. */
@@ -80,7 +75,7 @@ final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AbsEncoderAngu
 
         /** Feedforward and feedback gains for the turn motors. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(5.5, 0.0, 0.01, 0.0, 0.0, 0.0);
+                new FeedforwardValues().withP(5.5).withD(0.01);
 
         /**
          * Absolute encoder offset for each turn mechanism. Use {@link SwerveModuleName#offset()} instead of referencing

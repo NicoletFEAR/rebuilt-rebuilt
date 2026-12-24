@@ -2,10 +2,10 @@ package com.nicoletfear.robot.subsystems.launcher;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
 
-import com.nicoletfear.lib.module.velocity.AngularVelocityModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.module.AngularVelocityModule;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.AngularVelocity;
@@ -19,18 +19,20 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  */
 final class Indexer extends Mechanism<Indexer.IndexerState, AngularVelocityModule> {
 
-    /** Creates the indexer. */
-    Indexer() {
+    /**
+     * Creates the indexer.
+     *
+     * @param simulationManager shared simulation manager
+     */
+    Indexer(SimulationManager simulationManager) {
         String name = "Launcher/Indexer";
         super(
                 name,
                 IndexerState.OFF,
                 new AngularVelocityModule(
                         name,
-                        MotorIO.buildMotor(new MotorConfig(
-                                DeviceIds.INDEXER,
-                                IndexerConstants.SENSOR_TO_MECHANISM_RATIO,
-                                IndexerConstants.FEEDFORWARD_VALUES))));
+                        new MotorBuilder(DeviceIds.INDEXER, simulationManager, IndexerConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(IndexerConstants.SENSOR_TO_MECHANISM_RATIO)));
     }
 
     /** States of the indexer. */
@@ -77,7 +79,7 @@ final class Indexer extends Mechanism<Indexer.IndexerState, AngularVelocityModul
 
         /** Feedforward and feedback gains for the indexer motor. */
         private static final FeedforwardValues FEEDFORWARD_VALUES =
-                new FeedforwardValues(1.0, 0.0, 0.0, 0.0, 0.12, 0.0);
+                new FeedforwardValues().withP(1.0).withV(0.12);
 
         /** Sensor-to-mechanism ratio for the indexer. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 1.0;

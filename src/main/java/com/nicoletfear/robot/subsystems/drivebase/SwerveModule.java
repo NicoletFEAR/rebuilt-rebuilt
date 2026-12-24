@@ -3,6 +3,7 @@ package com.nicoletfear.robot.subsystems.drivebase;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.system.Subsystem;
 import com.nicoletfear.lib.units.Angle;
@@ -27,10 +28,11 @@ final class SwerveModule extends Subsystem<SwerveModule.SwerveModuleState> {
      * Creates the swerve module.
      *
      * @param name which swerve module this is
+     * @param simulationManager shared simulation manager
      */
-    SwerveModule(SwerveModuleName name) {
-        DriveMotor drive = new DriveMotor(name);
-        TurnMotor turn = new TurnMotor(name);
+    SwerveModule(SwerveModuleName name, SimulationManager simulationManager) {
+        DriveMotor drive = new DriveMotor(name, simulationManager);
+        TurnMotor turn = new TurnMotor(name, simulationManager);
         super("Drivebase/" + name, SwerveModuleState.OFF, drive, turn);
         this.drive = drive;
         this.turn = turn;

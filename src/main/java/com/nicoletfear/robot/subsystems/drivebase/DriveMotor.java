@@ -3,11 +3,10 @@ package com.nicoletfear.robot.subsystems.drivebase;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 
-import com.ctre.phoenix6.signals.NeutralModeValue;
-import com.nicoletfear.lib.module.velocity.LinearVelocityModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorConfig;
-import com.nicoletfear.lib.motor.MotorIO;
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.module.LinearVelocityModule;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Distance;
@@ -25,21 +24,18 @@ final class DriveMotor extends Mechanism<DriveMotor.DriveMotorState, LinearVeloc
      * Creates the drive motor component.
      *
      * @param moduleName which swerve module this drive motor is associated with
+     * @param simulationManager shared simulation manager
      */
-    DriveMotor(SwerveModuleName moduleName) {
+    DriveMotor(SwerveModuleName moduleName, SimulationManager simulationManager) {
         String name = "Drivebase/" + moduleName + "/Drive";
         super(
                 name,
                 DriveMotorState.OFF,
                 new LinearVelocityModule(
                         name,
-                        MotorIO.buildMotor(new MotorConfig(
-                                moduleName.drive(),
-                                DriveMotorConstants.SENSOR_TO_MECHANISM_RATIO,
-                                1.0,
-                                DriveMotorConstants.RADIAN_TO_METER_RATIO,
-                                NeutralModeValue.Brake,
-                                DriveMotorConstants.FEEDFORWARD_VALUES))));
+                        new MotorBuilder(moduleName.drive(), simulationManager, DriveMotorConstants.FEEDFORWARD_VALUES)
+                                .withSensorToMechanismRatio(DriveMotorConstants.SENSOR_TO_MECHANISM_RATIO)
+                                .withRadianToMeterRatio(DriveMotorConstants.RADIAN_TO_METER_RATIO)));
     }
 
     /** States of the drive motor. */
@@ -90,7 +86,7 @@ final class DriveMotor extends Mechanism<DriveMotor.DriveMotorState, LinearVeloc
         private static final double RADIAN_TO_METER_RATIO = 1 / DrivebaseConstants.WHEEL_RADIUS.in(Meters);
 
         /** Feedforward and feedback gains for the drive motors. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues(0.0, 0.0, 0.0, 0.0, 0.8, 0.0);
+        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues().withV(0.8);
 
         /** Maximum velocity of the drive motors. */
         static final Velocity MAX_VELOCITY = MetersPerSecond.of(4.8);

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.ctre.phoenix6.configs.Slot0Configs;
 import com.nicoletfear.lib.ToleranceConstants;
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
 import org.junit.jupiter.api.Test;
 
 class FeedforwardValuesTest {
@@ -18,13 +19,6 @@ class FeedforwardValuesTest {
         assertEquals(5.0, values.v(), ToleranceConstants.EPSILON);
         assertEquals(6.0, values.a(), ToleranceConstants.EPSILON);
         assertEquals(7.0, values.g(), ToleranceConstants.EPSILON);
-    }
-
-    @Test
-    void sixArgumentConstructorDefaultsGravityToZero() {
-        FeedforwardValues values = new FeedforwardValues(1.0, 2.0, 3.0, 4.0, 5.0, 6.0);
-
-        assertEquals(0.0, values.g(), ToleranceConstants.EPSILON);
     }
 
     @Test
