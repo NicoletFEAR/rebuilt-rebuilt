@@ -8,7 +8,7 @@ import org.littletonrobotics.junction.networktables.NT4Publisher;
 import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 import org.wpilib.hardware.hal.AllianceStationID;
 import org.wpilib.simulation.DriverStationSim;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 
 /**
  * Main robot class, extending AdvantageKit's {@link LoggedRobot}.
@@ -59,7 +59,7 @@ public final class Robot extends LoggedRobot {
 
     /** Sets the simulated team number and driver station alliance for simulation runs. */
     private void setUpSimulation() {
-        RoboRioSim.setTeamNumber(4786);
+        SystemcoreSim.setTeamNumber(4786);
         DriverStationSim.setAllianceStationId(AllianceStationID.BLUE_1);
         DriverStationSim.notifyNewData();
     }

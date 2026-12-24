@@ -5,7 +5,7 @@ pluginManagement {
         // The local WPILib installation is used when present. CI resolves the same
         // artifacts from the remote WPILib Maven repositories added by GradleRIO.
         // Override with WPILIB_YEAR when testing a different WPILib installation.
-        String wpilibYear = System.getenv('WPILIB_YEAR') ?: '2027_alpha8'
+        String wpilibYear = System.getenv('WPILIB_YEAR') ?: '2027'
         File wpilibHome
         def os = OperatingSystem.current()
         if (os.isWindows()) {

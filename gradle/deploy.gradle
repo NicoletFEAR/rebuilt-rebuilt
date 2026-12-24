@@ -9,7 +9,7 @@ def javaLauncher = javaToolchains.launcherFor {
 // This is added by GradleRIO's backing project DeployUtils.
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             // Team number is loaded from .wpilib/wpilib_preferences.json or the command line.
             team = project.wpilib.getTeamOrDefault(4786)
             // Use the default SystemCore host name. This must be called after setting team.

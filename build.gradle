@@ -50,8 +50,8 @@ dependencies {
     simulationRelease wpi.sim.enableRelease()
 
     // AdvantageKit annotation processor version is sourced from its vendordep.
-    def akitJson = new groovy.json.JsonSlurper().parseText(file('vendordeps/AdvantageKit.json').text)
-    annotationProcessor "org.littletonrobotics.akit:akit-autolog:${akitJson.version}"
+    def akitJson = new groovy.json.JsonSlurper().parseText(new File(projectDir.getAbsolutePath() + "/vendordeps/AdvantageKit.json").text)
+    annotationProcessor "org.littletonrobotics.akit:akit-processor:$akitJson.version"
 
     // Null-safety annotations and compile-time analysis.
     implementation libs.jspecify
