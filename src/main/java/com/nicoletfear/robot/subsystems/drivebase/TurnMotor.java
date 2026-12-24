@@ -2,10 +2,11 @@ package com.nicoletfear.robot.subsystems.drivebase;
 
 import static com.nicoletfear.lib.units.AngleUnit.Rotations;
 
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.module.AngularPositionModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorBuilder;
-import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderBuilder;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Angle;
@@ -24,15 +25,16 @@ final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AngularPositio
      * Creates the turn motor component.
      *
      * @param moduleName which swerve module this turn motor is associated with
+     * @param simulationManager shared simulation manager
      */
-    TurnMotor(SwerveModuleName moduleName) {
+    TurnMotor(SwerveModuleName moduleName, SimulationManager simulationManager) {
         String name = "Drivebase/" + moduleName + "/Turn";
         super(
                 name,
                 TurnMotorState.OFF,
                 new AngularPositionModule(
                         name,
-                        new MotorBuilder(moduleName.turn(), TurnMotorConstants.FEEDFORWARD_VALUES)
+                        new MotorBuilder(moduleName.turn(), simulationManager, TurnMotorConstants.FEEDFORWARD_VALUES)
                                 .withRotorToSensorRatio(TurnMotorConstants.ROTOR_TO_SENSOR_RATIO),
                         new AbsoluteEncoderBuilder(moduleName.absEncoder(), moduleName.offset())));
     }

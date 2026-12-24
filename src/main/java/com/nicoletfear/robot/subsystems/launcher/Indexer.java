@@ -2,9 +2,10 @@ package com.nicoletfear.robot.subsystems.launcher;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
 
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
 import com.nicoletfear.lib.module.AngularVelocityModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorBuilder;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.AngularVelocity;
@@ -18,15 +19,19 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  */
 final class Indexer extends Mechanism<Indexer.IndexerState, AngularVelocityModule> {
 
-    /** Creates the indexer. */
-    Indexer() {
+    /**
+     * Creates the indexer.
+     * 
+     * @param simulationManager shared simulation manager
+     */
+    Indexer(SimulationManager simulationManager) {
         String name = "Launcher/Indexer";
         super(
                 name,
                 IndexerState.OFF,
                 new AngularVelocityModule(
                         name,
-                        new MotorBuilder(DeviceIds.INDEXER, IndexerConstants.FEEDFORWARD_VALUES)
+                        new MotorBuilder(DeviceIds.INDEXER, simulationManager, IndexerConstants.FEEDFORWARD_VALUES)
                                 .withSensorToMechanismRatio(IndexerConstants.SENSOR_TO_MECHANISM_RATIO)));
     }
 

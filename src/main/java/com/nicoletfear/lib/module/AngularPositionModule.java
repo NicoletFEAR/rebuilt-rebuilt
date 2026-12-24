@@ -1,7 +1,7 @@
 package com.nicoletfear.lib.module;
 
-import com.nicoletfear.lib.motor.MotorBuilder;
-import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderBuilder;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.units.Angle;
 import org.wpilib.math.geometry.Rotation2d;
 

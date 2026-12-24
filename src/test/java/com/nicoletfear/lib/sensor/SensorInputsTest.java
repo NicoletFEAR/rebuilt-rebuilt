@@ -10,11 +10,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.nicoletfear.lib.ToleranceConstants;
-import com.nicoletfear.lib.led.Led;
-import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoder;
-import com.nicoletfear.lib.sensor.beambreak.BeamBreak;
-import com.nicoletfear.lib.sensor.tof.TimeOfFlight;
-import com.nicoletfear.lib.sensor.vision.Vision;
+import com.nicoletfear.lib.device.led.Led;
+import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoder;
+import com.nicoletfear.lib.device.sensor.beambreak.BeamBreak;
+import com.nicoletfear.lib.device.sensor.tof.TimeOfFlight;
+import com.nicoletfear.lib.device.sensor.vision.Vision;
+
 import org.junit.jupiter.api.Test;
 import org.wpilib.math.geometry.Pose2d;
 

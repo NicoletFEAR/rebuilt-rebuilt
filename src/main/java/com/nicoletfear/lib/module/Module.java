@@ -1,10 +1,10 @@
 package com.nicoletfear.lib.module;
 
-import com.nicoletfear.lib.motor.Motor;
-import com.nicoletfear.lib.motor.MotorBuilder;
+import com.nicoletfear.lib.device.motor.Motor;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoder;
+import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.motor.MotorInputsAutoLogged;
-import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoder;
-import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderInputsAutoLogged;
 import com.nicoletfear.lib.units.Voltage;
 import java.util.Optional;

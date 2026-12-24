@@ -1,5 +1,6 @@
 package com.nicoletfear.robot.subsystems.intake;
 
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.system.Subsystem;
 import com.nicoletfear.lib.units.Distance;
@@ -15,10 +16,14 @@ public final class Intake extends Subsystem<Intake.IntakeState> {
     private final Arm arm;
     private final Wheels wheels;
 
-    /** Creates the intake. */
-    public Intake() {
-        Arm arm = new Arm();
-        Wheels wheels = new Wheels();
+    /**
+     * Creates the intake.
+     * 
+     * @param simulationManager shared simulation manager
+     */
+    public Intake(SimulationManager simulationManager) {
+        Arm arm = new Arm(simulationManager);
+        Wheels wheels = new Wheels(simulationManager);
         super("Intake", IntakeState.RETRACT, arm, wheels);
         this.arm = arm;
         this.wheels = wheels;

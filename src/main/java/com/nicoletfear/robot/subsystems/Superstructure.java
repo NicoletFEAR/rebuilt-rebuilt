@@ -3,6 +3,7 @@ package com.nicoletfear.robot.subsystems;
 import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
 
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.system.Subsystem;
 import com.nicoletfear.lib.units.Angle;
@@ -30,12 +31,13 @@ public final class Superstructure extends Subsystem<Superstructure.SuperState> {
     /**
      * Creates the superstructure.
      *
-     * @param robotState the shared robot state object
+     * @param robotState shared robot state
+     * @param simulationManager shared simulation manager
      */
-    public Superstructure(RobotState robotState) {
-        Drivebase drivebase = new Drivebase(robotState);
-        Intake intake = new Intake();
-        Launcher launcher = new Launcher();
+    public Superstructure(RobotState robotState, SimulationManager simulationManager) {
+        Drivebase drivebase = new Drivebase(robotState, simulationManager);
+        Intake intake = new Intake(simulationManager);
+        Launcher launcher = new Launcher(simulationManager);
         super("Superstructure", SuperState.STOPPED, drivebase, intake, launcher);
         this.drivebase = drivebase;
         this.intake = intake;

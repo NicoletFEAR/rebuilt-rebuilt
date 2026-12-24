@@ -5,8 +5,8 @@ import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 
-import com.nicoletfear.lib.motor.MotorBuilder;
-import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderBuilder;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
 import com.nicoletfear.lib.units.Distance;
 import com.nicoletfear.lib.units.Velocity;
 

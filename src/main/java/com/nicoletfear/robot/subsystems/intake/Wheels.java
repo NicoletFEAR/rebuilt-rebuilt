@@ -2,9 +2,10 @@ package com.nicoletfear.robot.subsystems.intake;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
 
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
 import com.nicoletfear.lib.module.AngularVelocityModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorBuilder;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.AngularVelocity;
@@ -18,15 +19,19 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  */
 final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
 
-    /** Creates the wheels. */
-    Wheels() {
+    /**
+     * Creates the wheels.
+     * 
+     * @param simulationManager shared simulation manager
+     */
+    Wheels(SimulationManager simulationManager) {
         String name = "Intake/Wheels";
         super(
                 name,
                 WheelState.OFF,
                 new AngularVelocityModule(
                         name,
-                        new MotorBuilder(DeviceIds.INTAKE_WHEELS, WheelConstants.FEEDFORWARD_VALUES)
+                        new MotorBuilder(DeviceIds.INTAKE_WHEELS, simulationManager, WheelConstants.FEEDFORWARD_VALUES)
                                 .withSensorToMechanismRatio(WheelConstants.SENSOR_TO_MECHANISM_RATIO)));
     }
 

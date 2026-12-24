@@ -3,9 +3,10 @@ package com.nicoletfear.robot.subsystems.drivebase;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 import static com.nicoletfear.lib.units.VelocityUnit.MetersPerSecond;
 
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
 import com.nicoletfear.lib.module.LinearVelocityModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorBuilder;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Distance;
@@ -23,15 +24,16 @@ final class DriveMotor extends Mechanism<DriveMotor.DriveMotorState, LinearVeloc
      * Creates the drive motor component.
      *
      * @param moduleName which swerve module this drive motor is associated with
+     * @param simulationManager shared simulation manager
      */
-    DriveMotor(SwerveModuleName moduleName) {
+    DriveMotor(SwerveModuleName moduleName, SimulationManager simulationManager) {
         String name = "Drivebase/" + moduleName + "/Drive";
         super(
                 name,
                 DriveMotorState.OFF,
                 new LinearVelocityModule(
                         name,
-                        new MotorBuilder(moduleName.drive(), DriveMotorConstants.FEEDFORWARD_VALUES)
+                        new MotorBuilder(moduleName.drive(), simulationManager, DriveMotorConstants.FEEDFORWARD_VALUES)
                                 .withSensorToMechanismRatio(DriveMotorConstants.SENSOR_TO_MECHANISM_RATIO)
                                 .withRadianToMeterRatio(DriveMotorConstants.RADIAN_TO_METER_RATIO)));
     }

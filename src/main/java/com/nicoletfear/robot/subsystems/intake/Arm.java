@@ -2,9 +2,10 @@ package com.nicoletfear.robot.subsystems.intake;
 
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
 
+import com.nicoletfear.lib.device.motor.FeedforwardValues;
+import com.nicoletfear.lib.device.motor.MotorBuilder;
 import com.nicoletfear.lib.module.LinearPositionModule;
-import com.nicoletfear.lib.motor.FeedforwardValues;
-import com.nicoletfear.lib.motor.MotorBuilder;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Distance;
@@ -17,15 +18,19 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
  * positions commanded by each state.
  */
 final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
-    /** Creates the arm. */
-    Arm() {
+    /**
+     * Creates the arm.
+     * 
+     * @param simulationManager shared simulation manager
+     */
+    Arm(SimulationManager simulationManager) {
         String name = "Intake/Arm";
         super(
                 name,
                 ArmState.RETRACT,
                 new LinearPositionModule(
                         name,
-                        new MotorBuilder(DeviceIds.INTAKE_ARM, ArmConstants.FEEDFORWARD_VALUES)
+                        new MotorBuilder(DeviceIds.INTAKE_ARM, simulationManager, ArmConstants.FEEDFORWARD_VALUES)
                                 .withSensorToMechanismRatio(ArmConstants.SENSOR_TO_MECHANISM_RATIO)
                                 .withRadianToMeterRatio(ArmConstants.RADIAN_TO_METER_RATIO)));
     }
