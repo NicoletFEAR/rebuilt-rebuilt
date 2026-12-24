@@ -19,7 +19,7 @@ jspecify = "1.0.1"
 slf4j = "2.0.20"
 
 # Static analysis
-errorprone-core = "2.53.0"
+errorprone-core = "2.54.0"
 nullaway-core = "0.14.4"
 
 # Testing
