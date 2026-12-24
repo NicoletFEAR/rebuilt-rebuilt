@@ -60,7 +60,7 @@ public final class Robot extends LoggedRobot {
     /** Sets the simulated team number and driver station alliance for simulation runs. */
     private void setUpSimulation() {
         SystemcoreSim.setTeamNumber(4786);
-        DriverStationSim.setAllianceStationId(AllianceStationID.BLUE_1);
+        DriverStationSim.setAllianceStationId(AllianceStationID.RED_1);
         DriverStationSim.notifyNewData();
     }
 

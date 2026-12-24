@@ -1,5 +1,6 @@
 package com.nicoletfear.robot.subsystems.drivebase;
 
+import static com.nicoletfear.lib.units.AngleUnit.Radians;
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RadiansPerSecond;
 import static com.nicoletfear.lib.units.DistanceUnit.Inches;
 import static com.nicoletfear.lib.units.DistanceUnit.Meters;
@@ -82,8 +83,8 @@ public final class Drivebase extends Subsystem<Drivebase.DrivebaseState> {
         poseEstimator = new SwerveDrivePoseEstimator(
                 kinematics,
                 MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.BLUE
-                        ? Rotation2d.fromRadians(0.0)
-                        : Rotation2d.fromRadians(Math.PI),
+                        ? Radians.of(Math.PI).toRotation()
+                        : Angle.ZERO.toRotation(),
                 getModulePositions(),
                 new Pose2d(),
                 // These values mean we trust the gyroscope and wheel odometry much more

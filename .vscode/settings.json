@@ -63,5 +63,6 @@
     ],
     "java.debug.settings.enableRunDebugCodeLens": false,
     "java.dependency.enableDependencyCheckup": false,
-    "java.compile.nullAnalysis.mode": "disabled"
+    "java.compile.nullAnalysis.mode": "disabled",
+    "wpilib.skipSelectSimulateExtension": true
 }
