@@ -39,7 +39,7 @@ public final class SimulationManager {
         motorModels.put(
                 builder.id(),
                 new DCMotorSim(
-                        Models.singleJointedArmFromPhysicalConstants(
+                        Models.angularPositionFromPhysicalConstants(
                                 DCMotor.getKrakenX60(1), KilogramSquareMeters.raw(0.004), rotorToMechanismRatio),
                         DCMotor.getKrakenX60(1)));
     }
