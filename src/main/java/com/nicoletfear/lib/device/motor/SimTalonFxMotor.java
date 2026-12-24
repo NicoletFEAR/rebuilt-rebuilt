@@ -48,7 +48,7 @@ public final class SimTalonFxMotor extends TalonFxMotor {
     }
 
     /**
-     * * Updates the simulated motor and the provided motor inputs.
+     * Updates the simulated motor and the provided motor inputs.
      *
      * <p>The simulation uses the robot battery voltage and the voltage being commanded by the TalonFX to update the
      * motor's position and velocity.The resulting simulated values are then written back to the TalonFX simulation

@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import com.ctre.phoenix6.configs.Slot0Configs;
 import com.nicoletfear.lib.ToleranceConstants;
 import com.nicoletfear.lib.device.motor.FeedforwardValues;
-
 import org.junit.jupiter.api.Test;
 
 class FeedforwardValuesTest {

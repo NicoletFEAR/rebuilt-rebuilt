@@ -6,6 +6,7 @@ import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.MagnetSensorConfigs;
 import com.ctre.phoenix6.signals.SensorDirectionValue;
 import com.nicoletfear.lib.CanId;
+import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.units.Angle;
 import org.wpilib.framework.RobotBase;
 
@@ -13,9 +14,11 @@ import org.wpilib.framework.RobotBase;
  * Used to represent a vendor-agnostic absolute encoder configuration.
  *
  * @param id the CAN ID of the absolute encoder
+ * @param simulationManager simulation manager to use
  * @param offset the zero offset of the absolute encoder
+ * @param motorId the CAN ID of the motor turning what the absolute encoder measures
  */
-public record AbsoluteEncoderBuilder(CanId id, Angle offset) {
+public record AbsoluteEncoderBuilder(CanId id, SimulationManager simulationManager, Angle offset, CanId motorId) {
 
     /**
      * Creates a new absolute encoder builder with all the values of the current one, except with a new ID.
@@ -23,7 +26,17 @@ public record AbsoluteEncoderBuilder(CanId id, Angle offset) {
      * @param id new ID
      */
     public AbsoluteEncoderBuilder withId(CanId id) {
-        return new AbsoluteEncoderBuilder(id, offset);
+        return new AbsoluteEncoderBuilder(id, simulationManager, offset, motorId);
+    }
+
+    /**
+     * Creates a new absolute encoder builder with all the values of the current one, except with a new simulation
+     * manager.
+     *
+     * @param simulationManager new simulation manager
+     */
+    public AbsoluteEncoderBuilder withId(SimulationManager simulationManager) {
+        return new AbsoluteEncoderBuilder(id, simulationManager, offset, motorId);
     }
 
     /**
@@ -32,7 +45,16 @@ public record AbsoluteEncoderBuilder(CanId id, Angle offset) {
      * @param offset new offset
      */
     public AbsoluteEncoderBuilder withOffset(Angle offset) {
-        return new AbsoluteEncoderBuilder(id, offset);
+        return new AbsoluteEncoderBuilder(id, simulationManager, offset, motorId);
+    }
+
+    /**
+     * Creates a new absolute encoder builder with all the values of the current one, except with a new motor ID.
+     *
+     * @param motorId new motor ID
+     */
+    public AbsoluteEncoderBuilder withMotorId(CanId motorId) {
+        return new AbsoluteEncoderBuilder(id, simulationManager, offset, motorId);
     }
 
     /**

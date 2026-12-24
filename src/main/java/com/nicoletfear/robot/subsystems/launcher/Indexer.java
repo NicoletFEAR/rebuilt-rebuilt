@@ -21,7 +21,7 @@ final class Indexer extends Mechanism<Indexer.IndexerState, AngularVelocityModul
 
     /**
      * Creates the indexer.
-     * 
+     *
      * @param simulationManager shared simulation manager
      */
     Indexer(SimulationManager simulationManager) {

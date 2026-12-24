@@ -18,7 +18,7 @@ public final class Intake extends Subsystem<Intake.IntakeState> {
 
     /**
      * Creates the intake.
-     * 
+     *
      * @param simulationManager shared simulation manager
      */
     public Intake(SimulationManager simulationManager) {

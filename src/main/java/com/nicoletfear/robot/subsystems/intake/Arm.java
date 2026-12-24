@@ -20,7 +20,7 @@ import com.nicoletfear.robot.subsystems.DeviceIds;
 final class Arm extends Mechanism<Arm.ArmState, LinearPositionModule> {
     /**
      * Creates the arm.
-     * 
+     *
      * @param simulationManager shared simulation manager
      */
     Arm(SimulationManager simulationManager) {

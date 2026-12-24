@@ -38,6 +38,7 @@ public class AngularVelocityModule extends Module {
      *
      * @param name name used to identify and log this module
      * @param leader builder for the leader motor
+     * @param absoluteEncoder builder for the absolute encoder associated with the leader motor
      * @param followers builders for the follower motors
      */
     public AngularVelocityModule(

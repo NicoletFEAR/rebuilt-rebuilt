@@ -1,7 +1,5 @@
 package com.nicoletfear.robot.subsystems.launcher;
 
-import org.littletonrobotics.junction.Logger;
-
 import com.nicoletfear.lib.simulation.SimulationManager;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.system.Subsystem;
@@ -10,6 +8,7 @@ import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.launcher.Flywheels.FlywheelState;
 import com.nicoletfear.robot.subsystems.launcher.Hood.HoodState;
 import com.nicoletfear.robot.subsystems.launcher.Indexer.IndexerState;
+import org.littletonrobotics.junction.Logger;
 
 /**
  * Launcher subsystem: two flywheel motors, a hood, and an indexer.
@@ -25,7 +24,7 @@ public final class Launcher extends Subsystem<Launcher.LauncherState> {
 
     /**
      * Creates the launcher.
-     * 
+     *
      * @param simulationManager shared simulation manager
      */
     public Launcher(SimulationManager simulationManager) {

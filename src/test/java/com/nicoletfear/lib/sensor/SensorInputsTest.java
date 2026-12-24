@@ -15,7 +15,6 @@ import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoder;
 import com.nicoletfear.lib.device.sensor.beambreak.BeamBreak;
 import com.nicoletfear.lib.device.sensor.tof.TimeOfFlight;
 import com.nicoletfear.lib.device.sensor.vision.Vision;
-
 import org.junit.jupiter.api.Test;
 import org.wpilib.math.geometry.Pose2d;
 

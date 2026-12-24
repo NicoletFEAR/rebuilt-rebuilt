@@ -23,13 +23,13 @@ public class CanCoder implements AbsoluteEncoder {
     final CANcoder absoluteEncoder;
 
     /** Position and velocity signals from the CANcoder. */
-    private final StatusSignalCollection signals = new StatusSignalCollection(2);
+    final StatusSignalCollection signals = new StatusSignalCollection(2);
 
     /** The mechanism position currently read by the CANcoder. */
-    private final StatusSignal<Angle> positionSignal;
+    final StatusSignal<Angle> positionSignal;
 
     /** The mechanism velocity currently read by the CANcoder. */
-    private final StatusSignal<AngularVelocity> velocitySignal;
+    final StatusSignal<AngularVelocity> velocitySignal;
 
     /**
      * Configures the CANcoder with the values given in the builder.

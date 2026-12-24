@@ -21,7 +21,7 @@ final class Wheels extends Mechanism<Wheels.WheelState, AngularVelocityModule> {
 
     /**
      * Creates the wheels.
-     * 
+     *
      * @param simulationManager shared simulation manager
      */
     Wheels(SimulationManager simulationManager) {

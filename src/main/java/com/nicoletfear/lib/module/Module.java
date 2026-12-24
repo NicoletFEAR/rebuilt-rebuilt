@@ -2,10 +2,10 @@ package com.nicoletfear.lib.module;
 
 import com.nicoletfear.lib.device.motor.Motor;
 import com.nicoletfear.lib.device.motor.MotorBuilder;
+import com.nicoletfear.lib.device.motor.MotorInputsAutoLogged;
 import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoder;
 import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderBuilder;
-import com.nicoletfear.lib.motor.MotorInputsAutoLogged;
-import com.nicoletfear.lib.sensor.absencoder.AbsoluteEncoderInputsAutoLogged;
+import com.nicoletfear.lib.device.sensor.absencoder.AbsoluteEncoderInputsAutoLogged;
 import com.nicoletfear.lib.units.Voltage;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
@@ -81,7 +81,7 @@ public abstract class Module {
      *
      * @param name name used to identify and log this module
      * @param leader builder for the leader motor
-     * @param absoluteEncoder builder for the absolute encoder
+     * @param absoluteEncoder builder for the absolute encoder associated with the leader motor
      * @param followers builders for the follower motors
      */
     public Module(String name, MotorBuilder leader, AbsoluteEncoderBuilder absoluteEncoder, MotorBuilder... followers) {
@@ -90,8 +90,8 @@ public abstract class Module {
         this.leader = leader.build();
 
         this.absoluteEncoder = absoluteEncoder.build();
-        this.absoluteEncoder.updateInputs(absoluteEncoderInputs);
         this.leader.updateInputs(inputs);
+        this.absoluteEncoder.updateInputs(absoluteEncoderInputs);
 
         numberOfFollowers = followers.length;
         this.followers = new Motor[numberOfFollowers];

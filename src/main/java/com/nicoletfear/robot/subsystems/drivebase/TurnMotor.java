@@ -36,7 +36,8 @@ final class TurnMotor extends Mechanism<TurnMotor.TurnMotorState, AngularPositio
                         name,
                         new MotorBuilder(moduleName.turn(), simulationManager, TurnMotorConstants.FEEDFORWARD_VALUES)
                                 .withRotorToSensorRatio(TurnMotorConstants.ROTOR_TO_SENSOR_RATIO),
-                        new AbsoluteEncoderBuilder(moduleName.absEncoder(), moduleName.offset())));
+                        new AbsoluteEncoderBuilder(
+                                moduleName.absEncoder(), simulationManager, moduleName.offset(), moduleName.turn())));
     }
 
     /** States of the turn motor. */

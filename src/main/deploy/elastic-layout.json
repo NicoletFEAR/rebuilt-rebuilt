@@ -1,13 +1,13 @@
 {
-  "version": 1.0,
-  "grid_size": 128,
-  "tabs": [
-    {
-      "name": "Main",
-      "grid_layout": {
-        "layouts": [],
-        "containers": []
-      }
-    }
-  ]
+    "version": 1.0,
+    "grid_size": 128,
+    "tabs": [
+        {
+            "name": "Main",
+            "grid_layout": {
+                "layouts": [],
+                "containers": []
+            }
+        }
+    ]
 }

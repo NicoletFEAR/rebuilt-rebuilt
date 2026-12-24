@@ -2,8 +2,6 @@ package com.nicoletfear.robot.subsystems.launcher;
 
 import static com.nicoletfear.lib.units.AngleUnit.Rotations;
 
-import org.littletonrobotics.junction.Logger;
-
 import com.nicoletfear.lib.ToleranceConstants;
 import com.nicoletfear.lib.device.motor.FeedforwardValues;
 import com.nicoletfear.lib.device.motor.MotorBuilder;
@@ -14,6 +12,7 @@ import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.Angle;
 import com.nicoletfear.robot.subsystems.DeviceIds;
+import org.littletonrobotics.junction.Logger;
 
 /**
  * Launcher hood that adjusts the launch angle.
@@ -25,7 +24,7 @@ final class Hood extends Mechanism<Hood.HoodState, AngularPositionModule> {
 
     /**
      * Creates the hood.
-     * 
+     *
      * @param simulationManager shared simulation manager
      */
     Hood(SimulationManager simulationManager) {
@@ -37,7 +36,8 @@ final class Hood extends Mechanism<Hood.HoodState, AngularPositionModule> {
                         name,
                         new MotorBuilder(DeviceIds.HOOD, simulationManager, HoodConstants.FEEDFORWARD_VALUES)
                                 .withSensorToMechanismRatio(HoodConstants.SENSOR_TO_MECHANISM_RATIO),
-                        new AbsoluteEncoderBuilder(DeviceIds.HOOD_ENCODER, HoodConstants.HOOD_OFFSET)));
+                        new AbsoluteEncoderBuilder(
+                                DeviceIds.HOOD_ENCODER, simulationManager, HoodConstants.HOOD_OFFSET, DeviceIds.HOOD)));
     }
 
     /** States of the hood. */

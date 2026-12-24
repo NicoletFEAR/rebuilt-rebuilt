@@ -12,7 +12,6 @@ import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.nicoletfear.lib.CanId;
 import com.nicoletfear.lib.simulation.SimulationManager;
-
 import org.jspecify.annotations.Nullable;
 import org.wpilib.framework.RobotBase;
 
@@ -78,7 +77,8 @@ public record MotorBuilder(
     }
 
     /**
-     * Creates a new motor configuration with all the values of the current one except for a different simulation manager.
+     * Creates a new motor configuration with all the values of the current one except for a different simulation
+     * manager.
      *
      * @param simulationManager new simulation manager
      */

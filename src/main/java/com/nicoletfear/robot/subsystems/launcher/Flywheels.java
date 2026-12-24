@@ -2,8 +2,6 @@ package com.nicoletfear.robot.subsystems.launcher;
 
 import static com.nicoletfear.lib.units.AngularVelocityUnit.RotationsPerSecond;
 
-import org.littletonrobotics.junction.Logger;
-
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.nicoletfear.lib.ToleranceConstants;
 import com.nicoletfear.lib.device.motor.FeedforwardValues;
@@ -14,6 +12,7 @@ import com.nicoletfear.lib.system.Mechanism;
 import com.nicoletfear.lib.system.State;
 import com.nicoletfear.lib.units.AngularVelocity;
 import com.nicoletfear.robot.subsystems.DeviceIds;
+import org.littletonrobotics.junction.Logger;
 
 /**
  * Launcher flywheels.
@@ -25,7 +24,7 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, AngularVelocity
 
     /**
      * Creates the flywheels.
-     * 
+     *
      * @param simulationManager shared simulation manager
      */
     Flywheels(SimulationManager simulationManager) {
@@ -35,9 +34,15 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, AngularVelocity
                 FlywheelState.OFF,
                 new AngularVelocityModule(
                         name,
-                        new MotorBuilder(DeviceIds.LEFT_LAUNCHER, simulationManager, FlywheelConstants.FEEDFORWARD_VALUES)
+                        new MotorBuilder(
+                                        DeviceIds.LEFT_LAUNCHER,
+                                        simulationManager,
+                                        FlywheelConstants.FEEDFORWARD_VALUES)
                                 .withSensorToMechanismRatio(FlywheelConstants.SENSOR_TO_MECHANISM_RATIO),
-                        new MotorBuilder(DeviceIds.LEFT_LAUNCHER, simulationManager, FlywheelConstants.FEEDFORWARD_VALUES)
+                        new MotorBuilder(
+                                        DeviceIds.LEFT_LAUNCHER,
+                                        simulationManager,
+                                        FlywheelConstants.FEEDFORWARD_VALUES)
                                 .withSensorToMechanismRatio(FlywheelConstants.SENSOR_TO_MECHANISM_RATIO)
                                 .withAlignment(MotorAlignmentValue.Opposed)));
     }
@@ -106,7 +111,8 @@ final class Flywheels extends Mechanism<Flywheels.FlywheelState, AngularVelocity
     private static final class FlywheelConstants {
 
         /** Feedforward and feedback gains for the flywheel motors. */
-        private static final FeedforwardValues FEEDFORWARD_VALUES = new FeedforwardValues().withP(2.0).withV(0.1);
+        private static final FeedforwardValues FEEDFORWARD_VALUES =
+                new FeedforwardValues().withP(2.0).withV(0.1);
 
         /** Sensor-to-mechanism ratio for the flywheels. */
         private static final double SENSOR_TO_MECHANISM_RATIO = 0.8;
