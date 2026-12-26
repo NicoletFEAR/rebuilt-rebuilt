@@ -1,7 +1,7 @@
 package com.nicoletfear.lib.device.sensor.vision;
 
+import com.nicoletfear.lib.estimate.LoggablePoseEstimate;
 import org.littletonrobotics.junction.AutoLog;
-import org.wpilib.math.geometry.Pose2d;
 
 /** Provides an interface for communicating with a camera, like a Limelight or a PhotonVision Camera. */
 public interface Vision {
@@ -17,7 +17,7 @@ public interface Vision {
         public boolean hasValidPose = false;
 
         /** The pose the camera thinks the robot is at. */
-        public Pose2d estimatedPose = new Pose2d();
+        public LoggablePoseEstimate estimatedPose = new LoggablePoseEstimate();
     }
 
     /**

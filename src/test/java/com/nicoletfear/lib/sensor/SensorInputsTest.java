@@ -41,7 +41,7 @@ class SensorInputsTest {
 
         assertFalse(inputs.connected);
         assertFalse(inputs.hasValidPose);
-        assertEquals(Pose2d.ZERO, inputs.estimatedPose);
+        assertEquals(Pose2d.ZERO, inputs.estimatedPose.pose);
         assertNotNull(inputs.estimatedPose);
     }
 
