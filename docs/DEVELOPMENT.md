@@ -5,7 +5,7 @@ the units generator, and the checks that must pass before a pull request.
 
 ## 1. Install the toolchain
 
-1. Install **WPILib 2027 Alpha 8** with the official installer.
+1. Install **WPILib 2027.1-1.0-beta** with the official installer.
 2. Use the bundled **Java 25** JDK.
 3. Confirm Gradle can see the toolchain:
 
